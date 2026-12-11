@@ -7,6 +7,7 @@ window.ROME.museums.push({
   short: "Barberini",
   kicker: "Gallerie Nazionali di Arte Antica",
   tagline: "A pope's family palace, with Raphael's lover, Caravaggio's Judith and the biggest ceiling in Baroque Rome.",
+  span: "1623 to today",
   cover: "cover",
   inside: "inside",
   stone: "nero",
