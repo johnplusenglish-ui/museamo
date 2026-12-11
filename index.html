@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Museamo</title>
-<meta name="description" content="A phone guide to the museums of Rome, one room at a time. Starts with the Galleria Borghese: 34 works, close-ups and a floor plan. Works offline.">
+<meta name="description" content="A phone guide to the museums of Rome, one room at a time. The Galleria Borghese and Palazzo Barberini, with close-ups of every work. Works offline.">
 <meta name="theme-color" content="#171314">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -227,6 +227,9 @@ img{display:block;max-width:100%}
 <script src="data/borghese.js"></script>
 <script src="data/borghese-spots.js"></script>
 <script src="data/borghese-plan.js"></script>
+<script src="data/barberini-images.js"></script>
+<script src="data/barberini.js"></script>
+<script src="data/barberini-spots.js"></script>
 <script>
 (function(){
   var ROME = window.ROME, IMGS = window.ROME_IMAGES || {};
@@ -256,16 +259,17 @@ img{display:block;max-width:100%}
     return '<img src="' + esc(small ? o.sm : o.src) + '" width="' + o.w + '" height="' + o.h + '" alt="' + esc(alt) + '"' +
       (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async" onload="this.classList.add(\'on\')" onerror="this.classList.add(\'on\')">';
   }
+  function hasPlan(m){ return !!((window.ROME_PLANS || {})[m.id] || []).length; }
   function tabs(m, on){
     function t(id, label, href){ return '<a class="tab' + (on === id ? ' on' : '') + '" href="' + href + '">' + label + '</a>'; }
     return '<nav class="tabs s-' + m.stone + '"><div class="tabs-in">' +
-      t('art', 'Rooms', '#/' + m.id) + t('map', 'Map', '#/' + m.id + '/~map') + t('story', 'History', '#/' + m.id + '/~story') + t('visit', 'Your visit', '#/' + m.id + '/~visit') + '</div></nav>';
+      t('art', 'Rooms', '#/' + m.id) + (hasPlan(m) ? t('map', 'Map', '#/' + m.id + '/~map') : '') + t('story', 'History', '#/' + m.id + '/~story') + t('visit', 'Your visit', '#/' + m.id + '/~visit') + '</div></nav>';
   }
 
   /* ---------- home ---------- */
   function home(){
     var h = '<div class="view"><header class="mast"><h1>Museamo</h1><p>The great collections of Rome, one room at a time.</p></header>';
-    ROME.museums.forEach(function(m){
+    ROME.museums.filter(function(m){ return m.ready; }).concat(ROME.museums.filter(function(m){ return !m.ready; })).forEach(function(m){
       if (m.ready){
         var n = order(m).length, rooms = 0; m.floors.forEach(function(f){ rooms += f.rooms.length; });
         var s = Object.keys(seenAll()[m.id] || {}).length;
@@ -326,7 +330,9 @@ img{display:block;max-width:100%}
     var h = '<div class="view"><header class="top"><a class="back" href="#/">' + I.back + 'Museums</a><div class="ph">' + imgTag(img(m, m.inside), false, m.name, true) + '</div>' +
       '<div class="plate s-' + m.stone + '"><div class="plate-in"><h1>' + esc(m.name) + '</h1><p>' + esc(m.kicker) + ', Rome</p></div></div></header>' +
       '<p class="intro">' + esc(m.intro) + '</p><div class="tess">' + tessHTML(m) + '</div><div class="chips" id="chips">';
-    FILTERS.forEach(function(f){ h += '<button class="chip' + (state.filter === f[0] ? ' on' : '') + '" data-f="' + f[0] + '">' + f[1] + '</button>'; });
+    var fs = FILTERS.filter(function(f){ if (f[0] === 'all' || f[0] === 'todo') return true; var keep = state.filter; state.filter = f[0]; var any = order(m).some(function(o){ return match(m, o.id); }); state.filter = keep; return any; });
+    if (!fs.some(function(f){ return f[0] === state.filter; })) state.filter = 'all';
+    fs.forEach(function(f){ h += '<button class="chip' + (state.filter === f[0] ? ' on' : '') + '" data-f="' + f[0] + '">' + f[1] + '</button>'; });
     return h + '</div><div id="list">' + listHTML(m) + '</div>' +
       '<p class="foot">Rooms follow the usual hang. Works do move for loans and restoration, so ask a guard if something isn\'t where it should be.</p><div class="pad-b"></div>' + tabs(m, 'art') + '</div>';
   }
@@ -404,7 +410,7 @@ img{display:block;max-width:100%}
     else if (!p[1]){ html = museumView(m); title = m.name; }
     else if (p[1] === '~story'){ html = storyView(m); title = m.name; }
     else if (p[1] === '~visit'){ html = visitView(m); title = m.name; }
-    else if (p[1] === '~map'){ html = mapView(m); title = m.name; }
+    else if (p[1] === '~map' && hasPlan(m)){ html = mapView(m); title = m.name; }
     else if (p[1].charAt(0) === '@'){ state.filter = 'all'; html = museumView(m); title = m.name; }
     else if (m.works[p[1]]){ html = workView(m, p[1]); title = m.works[p[1]].title; }
     else { html = museumView(m); }

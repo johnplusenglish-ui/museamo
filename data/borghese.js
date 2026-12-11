@@ -783,8 +783,7 @@ window.ROME.museums.push({
 [
   ["vatican", "Vatican Museums", "Sistine Chapel, Raphael Rooms, Laocoön", "lapis"],
   ["capitoline", "Capitoline Museums", "The She-wolf, Marcus Aurelius, the Dying Gaul", "verde"],
-  ["doria", "Galleria Doria Pamphilj", "Velázquez's Innocent X, Caravaggio", "giallo"],
-  ["barberini", "Palazzo Barberini", "Raphael's Fornarina, Judith and Holofernes", "nero"]
+  ["doria", "Galleria Doria Pamphilj", "Velázquez's Innocent X, Caravaggio", "giallo"]
 ].forEach(function (m) {
   window.ROME.museums.push({ id: m[0], ready: false, name: m[1], tagline: m[2], stone: m[3] });
 });
