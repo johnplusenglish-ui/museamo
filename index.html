@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Museamo</title>
-<meta name="description" content="A phone guide to the museums of Rome, one room at a time. The Galleria Borghese and Palazzo Barberini, with close-ups of every work. Works offline.">
+<meta name="description" content="A phone guide to the museums of Rome, one room at a time. The Galleria Borghese, Palazzo Barberini and the Vatican Museums, with close-ups of every work. Works offline.">
 <meta name="theme-color" content="#171314">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -230,6 +230,10 @@ img{display:block;max-width:100%}
 <script src="data/barberini-images.js"></script>
 <script src="data/barberini.js"></script>
 <script src="data/barberini-spots.js"></script>
+<script src="data/vatican-images.js"></script>
+<script src="data/vatican.js"></script>
+<script src="data/vatican-spots.js"></script>
+<script src="data/vatican-plan.js"></script>
 <script>
 (function(){
   var ROME = window.ROME, IMGS = window.ROME_IMAGES || {};
@@ -339,7 +343,7 @@ img{display:block;max-width:100%}
 
   /* ---------- story + visit ---------- */
   function storyView(m){
-    var h = '<div class="view"><header class="head s-lapis"><a class="back" href="#/' + m.id + '">' + I.back + 'Rooms</a><div class="head-in"><h1>How it all got here</h1><p>' + esc(m.name) + ', 1605 to today</p></div></header><div class="tl">';
+    var h = '<div class="view"><header class="head s-lapis"><a class="back" href="#/' + m.id + '">' + I.back + 'Rooms</a><div class="head-in"><h1>How it all got here</h1><p>' + esc(m.name) + ', ' + (m.span || '1605 to today') + '</p></div></header><div class="tl">';
     m.story.forEach(function(s){ h += '<div class="tl-i"><div class="yr">' + esc(s.year) + '</div><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>'; });
     return h + '</div><div class="pad-b"></div>' + tabs(m, 'story') + '</div>';
   }
@@ -381,7 +385,7 @@ img{display:block;max-width:100%}
     var h = '<div class="view s-' + o.room.stone + '"><div class="wall"><a class="back" href="#/' + m.id + '">' + I.back + 'Rooms</a>' +
       '<button class="zoom" id="zoomb" aria-label="Zoom in">' + I.zoom + '</button>' +
       '<div class="piece' + (w.type === 'Painting' && !w.ownFrame ? ' framed' : '') + '" id="piece">' + imgTag(pic, false, w.title, true) + '</div></div>' +
-      '<article class="art"><p class="where">' + esc(roomLabel(o.room) + ', ' + o.floor.name.toLowerCase()) + '</p><h1>' + esc(w.title) + '</h1>' +
+      '<article class="art"><p class="where">' + esc(roomLabel(o.room) + ', ' + (o.floor.where || o.floor.name.toLowerCase())) + '</p><h1>' + esc(w.title) + '</h1>' +
       '<p class="artist">' + esc(w.artist) + '</p><p class="meta">' + esc(w.date + ', ' + w.medium.charAt(0).toLowerCase() + w.medium.slice(1)) + '</p>' +
       (w.roomNote ? '<p class="meta">' + esc(w.roomNote) + '</p>' : '') + '<p class="lead">' + esc(w.lead) + '</p>';
     w.facts.forEach(function(f){ h += '<div class="fact"><h3>' + esc(f.k) + '</h3><p>' + esc(f.t) + '</p></div>'; });
