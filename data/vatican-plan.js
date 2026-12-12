@@ -1,31 +1,243 @@
-/* Floor plans, simplified from the museums' official map (mappa_musei_vaticani.pdf, museivaticani.va).
-   North at the top. Units are a 100-wide grid. Only the wings on this guide's route are drawn. */
+/* Site plan of the Vatican Museums. Building outlines are real geometry from OpenStreetMap (ODbL), north at the top.
+   Each zone is one wing of the guide, numbered in visiting order. Built by a script; units are a 100-wide grid. */
 window.ROME_PLANS = window.ROME_PLANS || {};
-window.ROME_PLANS.vatican = [
-  { name: "First floor", sub: "Entrance, statues, and the way to the Sistine Chapel", rooms: [
-    { id: "apoxy", t: "Pio-Clementino", x: 0, y: 0, w: 26, h: 34 },
-    { t: "Chiaramonti corridor", x: 26, y: 0, w: 74, h: 7 },
-    { id: "niche", t: "Pinecone Courtyard", x: 26, y: 7, w: 30, h: 27, open: 1 },
-    { id: "newwing", t: "New Wing", x: 56, y: 7, w: 16, h: 27 },
-    { id: "saints", t: "Borgia", x: 82, y: 7, w: 18, h: 20 },
-    { t: "Library corridor", x: 26, y: 34, w: 74, h: 7 },
-    { id: "e2", t: "Egyptian", x: 0, y: 34, w: 26, h: 14 },
-    { id: "ceiling", t: "Sistine Chapel", x: 76, y: 44, w: 24, h: 22 },
-    { id: "spiral", t: "Spiral stair", x: 0, y: 48, w: 22, h: 12 },
-    { t: "Way in and out", x: 0, y: 60, w: 22, h: 20, open: 1 },
-    { id: "p8", t: "Pinacoteca", x: 22, y: 48, w: 18, h: 32 },
-    { t: "Square Garden", x: 42, y: 50, w: 28, h: 28, open: 1 }
-  ] },
-  { name: "Second floor", sub: "The long galleries and the Raphael Rooms", rooms: [
-    { t: "Stairs up", x: 0, y: 0, w: 14, h: 14 },
-    { id: "candelabra", t: "Candelabra", x: 14, y: 0, w: 19, h: 12 },
-    { id: "tapestries", t: "Tapestries", x: 33, y: 0, w: 19, h: 12 },
-    { id: "maps", t: "Gallery of Maps", x: 52, y: 0, w: 26, h: 12 },
-    { t: "Immaculate", x: 78, y: 0, w: 22, h: 30 },
-    { id: "fire", t: "Fire", x: 10, y: 30, w: 17, h: 14 },
-    { id: "segnatura", t: "Segnatura", x: 27, y: 30, w: 17, h: 14 },
-    { id: "heliodorus", t: "Heliodorus", x: 44, y: 30, w: 17, h: 14 },
-    { id: "constantine", t: "Constantine", x: 61, y: 30, w: 17, h: 14 },
-    { t: "Down to Borgia and Sistine", x: 10, y: 50, w: 50, h: 10, open: 1 }
-  ] }
-];
+window.ROME_PLANS.vatican = {
+ "v": 2,
+ "title": "The route",
+ "levels": [
+  {
+   "name": "Vatican Museums",
+   "sub": "One route, north to south",
+   "w": 100,
+   "h": 172,
+   "mass": [
+    "M91.4 17.7L91.3 19.3L91.6 24.6L91.7 26.3L93.8 64.3L94.3 72L94.6 77.8L94.9 83.5L95.8 104.4L95.9 107.8L96 109L96.2 112.1L98.3 131.3L94.8 133.2L96.3 136.8L91.2 138.8L84.7 141.7L84.2 140.6L81.4 141.8L81.7 143.4L75.1 144.8L74.8 143L67.1 144L66.3 144.1L65.9 134.9L65.6 131L62.4 69.9L62.2 68.1L62 64.7L61.6 57.9L60.3 31.6L60 26.1L59.6 20.9L58.1 21L58 17.1L57.8 14.9L57.3 14.3L56.9 13.6L56.6 12.8L56.5 12L56.5 11.1L56.7 10.3L57.1 9.6L57.5 9L58.5 8.2L59.4 7.7L60.3 7.5L61.4 7.6L62.5 7.9L63.2 8.3L63.8 8.9L64.4 9.7L64.8 10.7L65.1 11L67.3 11.5L68.1 11L71 11.6L71.5 12.4L73.1 12.8L72.2 16.4L70.7 16L69.8 16.5L67 15.8L66.2 14.9L64.3 14.5L63.4 15.2L63.5 16.7L64.8 16.7L65.1 19.9L71.5 19.6L71.6 20.2L85.7 23.1L86.7 18.9L89.1 19.6L89.2 19.2L89.4 16.3L91.5 16.3Z",
+    "M78.7 163.2L83 163.3L83.7 163.2L83.6 160.1L83.6 159.3L83.7 155.6L83.8 149.4L82.3 149.4L79 149.5L79.1 156.8L78.8 157.7L78.8 159.8Z",
+    "M83.8 149.4L83.7 155.6L92.7 153.1L93.4 153.1L94.3 152.8L95 152.5L95.7 152.1L96.5 151.8L97.2 151.5L97.8 151.3L95.7 145.6L92.5 146.7L91 147.2L86.5 148.6Z",
+    "M56.4 28.7L56.3 29.3L56.5 29.7L56.8 30.2L57.2 30.5L57.7 30.6L58.2 30.6L58.7 30.4L59.1 30.1L59.4 29.6L59.5 29.1L59.4 28.6L59.2 28.1L58.8 27.7L58.3 27.5L57.8 27.5L57.3 27.6L56.9 27.9L56.5 28.3Z",
+    "M55.6 28.4L55.6 30.3L55.8 31.9L57 31.7L57 32.1L59.3 32L59.3 31.6L60.3 31.6L60 26.1L55.8 26.3Z",
+    "M66.2 132.7L68.7 132.6L69.2 142.8L66.7 142.9Z",
+    "M73.7 139.2L74.1 141.8L69.4 142.6L69.2 140Z",
+    "M74.4 139.3L74.9 142.3L80.8 141.2L80.2 138.1Z",
+    "M77.9 142L78.4 143.9L81.1 143.3L80.7 141.4Z",
+    "M77.4 35.2L83.2 34.8L83.2 34.4L85.6 34.3L85.7 35.4L84.9 35.4L85.2 40.3L77.7 40.7Z"
+   ],
+   "green": [
+    "M44.2 47.7L6.1 51.9L7.1 61.4L8.3 71.7L24.5 69.9L46.4 67.6Z"
+   ],
+   "courts": [
+    "M90.1 61.4L87.8 30.2L87.6 25.6L75.6 26.3L63.3 26.9L65.3 62.5L74.5 62L74.4 60.1L81 59.7L81.2 62.1Z",
+    "M69.4 77.7L85.4 77L85.1 69.4L80.4 69.6L79.6 69.7L79 70.4L76.8 70.5L75.9 69.8L75.3 69.8L69.1 70.1Z",
+    "M72.9 131.7L72.9 132.9L73.4 134.1L74.7 135.5L76.5 136.8L78 137.2L81 136.7L83.1 136.2L84.4 135.8L85.9 135.4L88.4 134.5L89.4 134.1L90 133.1L90.5 131.1L93.5 130.9L91.9 107.9L90.4 84.6L87.2 84.8L70 85.7L67 85.9L69.2 131.9Z"
+   ],
+   "lines": [
+    "M77.8 108.8L78 108.9L78.2 109L78.3 110L79.4 110L79.4 110.1L79.5 110.2L79.6 110.4L79.8 110.6L80.1 110.6L80.3 110.6L80.5 110.5L80.7 110.4L80.8 110.2L80.8 110.1L80.9 110L82 109.9L82 108.9L82.1 108.9L82.3 108.7L82.5 108.5L82.5 108.3L82.5 108L82.4 107.8L82.2 107.6L82 107.5L82 107.5L81.9 106.4L80.7 106.4L80.6 106.2L80.5 106.1L80.3 105.9L80 105.9L79.8 105.9L79.6 106L79.4 106.2L79.3 106.4L78.2 106.4L78.2 107.5L78 107.6L77.8 107.7L77.7 107.9L77.6 108.2L77.6 108.4L77.7 108.6Z"
+   ],
+   "route": "M38.0 12.7L37.3 25.1L30.4 35.2L17.7 42.2L34.2 36.2L46.8 32.2L56.3 29.1L65.2 32.2L73.4 35.2L75.9 23.9L84.8 21.5L90.3 15.1L85.4 7.8L77.8 7.8L69.0 11.1L59.9 14.1L60.3 28.1L62.4 41.2L63.2 63.3L63.9 77.4L64.8 97.5L65.8 121.6L66.6 136.3L72.2 138.1L80.4 136.9L93.9 136.9L89.9 140.1L83.0 142.1L76.7 141.7L72.8 147.7L67.7 152.8",
+   "spur": "M75.9 23.9L84.2 25.5L89.4 28.1L90.6 60.9L83.5 65.7L74.7 66.5",
+   "zones": [
+    {
+     "rooms": [
+      "p2",
+      "p4",
+      "p8",
+      "p9",
+      "p12"
+     ],
+     "title": "Pinacoteca",
+     "sub": "The picture gallery",
+     "stone": "porfido",
+     "n": 1,
+     "x": 17.7,
+     "y": 42.2,
+     "d": [
+      "M4.8 41L6 51.8L12 51.1L11.6 47.9L22.3 46.7L22.4 47.5L28.3 46.8L28.2 46L38 44.8L38.4 48.1L44.5 47.4L43.5 38.9L43.4 37.9L43.2 36.5L37.3 37.2L37.4 37.4L27 38.6L26.9 38.2L21 38.9L21.1 39.3L10.6 40.5L10.6 40.3Z"
+     ]
+    },
+    {
+     "rooms": [
+      "niche"
+     ],
+     "title": "Pinecone Courtyard",
+     "sub": "The open court",
+     "stone": "giallo",
+     "n": 2,
+     "x": 73.4,
+     "y": 35.2,
+     "d": []
+    },
+    {
+     "rooms": [
+      "e2",
+      "e3",
+      "e5"
+     ],
+     "title": "Egyptian Museum",
+     "sub": "Around the great niche",
+     "stone": "lapis",
+     "n": 3,
+     "x": 75.9,
+     "y": 23.9,
+     "d": []
+    },
+    {
+     "rooms": [
+      "newwing"
+     ],
+     "title": "The New Wing",
+     "sub": "Chiaramonti Museum",
+     "stone": "verde",
+     "n": 4,
+     "x": 74.7,
+     "y": 66.5,
+     "d": [
+      "M65.3 62.5L65.4 64.5L65.5 65.3L67.9 65.1L68.1 67.7L68.2 68.5L68.2 69.1L68.2 69.5L68.3 70.2L69.1 70.1L75.3 69.8L75.9 69.8L76.8 70.5L79 70.4L79.6 69.7L80.4 69.6L85.1 69.4L87.5 69.3L87.4 68.3L87.4 67.6L87.4 66.7L87.3 65L90.6 64.9L90.1 61.4L81.2 62.1L81 59.7L74.4 60.1L74.5 62Z"
+     ]
+    },
+    {
+     "rooms": [
+      "apoxy",
+      "octagon",
+      "animals",
+      "statues",
+      "muses",
+      "round",
+      "cross"
+     ],
+     "title": "Pio-Clementino Museum",
+     "sub": "The great ancient statues",
+     "stone": "porfido",
+     "n": 5,
+     "x": 77.8,
+     "y": 7.8,
+     "d": [
+      "M74.1 5.8L73.3 9.2L73.9 9.4L73.1 12.8L72.2 16.4L71.5 19.6L71.6 20.2L85.7 23.1L86.7 18.9L89.1 19.6L89.2 19.2L89.4 16.3L91.5 16.3L94.5 15.9L94.4 10.7L94 10.7L94.1 11.7L92.1 11.7L91.9 10.2L91 10.1L91 8.8L88.8 8.3L81.6 6.8L82.2 4.2L78.2 3.3L77.4 6.5ZM81 13L80.2 13.5L79.4 14L79 16L79 16.1L78.5 18.4L78.9 19.2L79.3 19.9L83.9 21L84.6 20.6L85.4 20.1L85.9 18.1L86.5 15.6L86.1 14.9L85.6 14.2Z"
+     ]
+    },
+    {
+     "rooms": [
+      "candelabra",
+      "tapestries",
+      "maps"
+     ],
+     "title": "The Galleries",
+     "sub": "Upper floor of the long west corridor",
+     "stone": "lapis",
+     "n": 6,
+     "x": 63.9,
+     "y": 77.4,
+     "d": [
+      "M63.3 26.9L60.1 27.1L61.6 56.1L64.8 55.9Z",
+      "M62.8 71.6L63.6 85.1L66.2 85.1L65.3 71.4Z",
+      "M63.7 86.1L66.6 85.9L68.7 131.2L65.9 131.3Z"
+     ]
+    },
+    {
+     "rooms": [
+      "constantine",
+      "heliodorus",
+      "segnatura",
+      "fire"
+     ],
+     "title": "Raphael Rooms",
+     "sub": "The papal apartment, upper floor",
+     "stone": "giallo",
+     "n": 7,
+     "x": 89.9,
+     "y": 140.1,
+     "d": [
+      "M97.2 138.1L95.9 135.1L89.9 137.7L91.3 140.7Z",
+      "M90.9 140.9L89.6 137.8L87 138.9L88.3 141.9Z",
+      "M87.9 142.2L86.6 139.1L84.1 140.2L85.4 143.2Z",
+      "M84.9 143.5L83.6 140.4L81.1 141.5L82.4 144.6Z"
+     ]
+    },
+    {
+     "rooms": [
+      "saints"
+     ],
+     "title": "Borgia Apartment",
+     "sub": "One floor down, under the Raphael Rooms",
+     "stone": "verde",
+     "n": 8,
+     "x": 76.7,
+     "y": 141.7,
+     "d": [
+      "M73.8 138.5L74.8 143L75.1 144.8L81.7 143.4L81.4 141.8L80.4 137Z"
+     ]
+    },
+    {
+     "rooms": [
+      "ceiling",
+      "walls",
+      "altar"
+     ],
+     "title": "Sistine Chapel",
+     "sub": "The end of the route",
+     "stone": "porfido",
+     "n": 9,
+     "x": 67.7,
+     "y": 152.8,
+     "d": [
+      "M63.2 157L63.1 149.7L65.9 149.7L66.2 149.7L67.2 149.6L76.8 149.5L79 149.5L79.1 156.8L66.4 157Z"
+     ]
+    },
+    {
+     "rooms": [
+      "spiral"
+     ],
+     "title": "The way out",
+     "sub": "Back at the entrance building",
+     "stone": "nero",
+     "n": 10,
+     "x": 21.5,
+     "y": 24.1,
+     "d": [
+      "M44.3 28.6L30.1 30.1L30.2 31L26.2 31.5L26.1 30.5L4.3 32.5L4.2 31.8L4 28.2L2.4 28.4L2.3 27.2L1.6 21.4L10.2 20.6L10.6 23.4L14 23L13.6 20.1L17.8 19.5L18.1 22.6L21.5 22.2L21.1 19L25.2 18.4L25.5 20.5L28.7 20.1L28.5 18L32.8 17.3L33.2 21L36.3 20.6L36 16.9L40.2 16.3L40.6 20.2L45.1 20.5Z"
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "t": "Entrance",
+     "x": 38.0,
+     "y": 9.6,
+     "k": "door"
+    },
+    {
+     "t": "Square Garden",
+     "x": 17.7,
+     "y": 60.3
+    },
+    {
+     "t": "Belvedere",
+     "x": 79.7,
+     "y": 113.6
+    },
+    {
+     "t": "Courtyard",
+     "x": 79.7,
+     "y": 117.6
+    },
+    {
+     "t": "St Peter's Basilica",
+     "x": 50.6,
+     "y": 166.4,
+     "k": "down"
+    }
+   ],
+   "north": [
+    11.4,
+    97.5
+   ],
+   "scale": [
+    5.1,
+    113.6,
+    34.7,
+    "100 metres"
+   ]
+  }
+ ],
+ "note": "Tap a number to see what's there. The dotted spur to 4 is a walk out and back.",
+ "credit": "Building outlines © OpenStreetMap contributors."
+};

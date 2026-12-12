@@ -146,22 +146,81 @@ img{display:block;max-width:100%}
 
 /* bottom bars */
 .room{scroll-margin-top:calc(var(--safe-t) + 56px)}
-.plans{padding:26px var(--gut) calc(var(--bar) + var(--safe-b) + 34px);max-width:560px;margin:0 auto}
-.plan{margin-bottom:34px}
-.plan h2{font-size:30px;line-height:1.05}
-.plan-sub{font-size:16px;margin:2px 0 14px;color:color-mix(in srgb,var(--nero) 70%,transparent)}
-.plan svg{display:block;width:100%;height:auto;overflow:visible}
-.plan rect{fill:var(--bg,var(--bianco));stroke:var(--nero);stroke-width:.9}
-.plan .off rect{fill:#fff}
-.plan rect.open{fill:none;stroke-dasharray:1.6 1.4;stroke-width:.5}
-.plan text{text-anchor:middle;fill:var(--fg,var(--nero))}
-.plan .n{font-family:var(--display);font-size:8px;letter-spacing:.02em}
-.plan .n.sm{font-size:3.5px}
-.plan .t{font-family:var(--text,inherit);font-size:3.3px;font-weight:500}
-.plan .off text{fill:color-mix(in srgb,var(--nero) 62%,transparent)}
-.plan .door{fill:var(--nero)}
-.plan a:active rect{stroke-width:1.8}
-.plan-note{font-size:15px;color:color-mix(in srgb,var(--nero) 70%,transparent)}
+.lvls{display:flex;position:sticky;top:0;z-index:6;background:var(--nero);color:var(--bianco);padding-top:var(--safe-t)}
+.lvl{flex:1;height:50px;font-size:16px;color:inherit;opacity:.62;position:relative}
+.lvl.on{opacity:1;font-weight:700}
+.lvl.on::after{content:"";position:absolute;left:15px;right:15px;bottom:0;height:4px;background:currentColor}
+.plans{padding:22px var(--gut) calc(var(--bar) + var(--safe-b) + 34px);max-width:560px;margin:0 auto}
+.plan{display:none}
+.plan.on{display:block;animation:show .25s ease-out both}
+.plan-sub{font-size:16px;margin:0 0 12px;color:var(--grey)}
+.plan svg.map{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}
+.pm{fill:#DDD9CF;stroke:var(--nero);stroke-width:.45;stroke-linejoin:round;fill-rule:evenodd}
+.pm.line{fill:none;pointer-events:none}
+.pg{fill:#CBD8C6}
+.pc{fill:var(--bianco);stroke:var(--nero);stroke-width:.3;stroke-linejoin:round}
+.pl{fill:none;stroke:var(--nero);stroke-width:.25}
+.po{fill:#DDD9CF;stroke:var(--nero);stroke-width:.8}
+.po.open{fill:none;stroke-dasharray:1.6 1.4;stroke-width:.5}
+.pz{cursor:pointer}
+.pz path{fill:var(--bg);stroke:var(--nero);stroke-width:.45;stroke-linejoin:round;fill-rule:evenodd;transition:opacity .2s ease}
+.bold .pz path{stroke-width:.8}
+.map text{text-anchor:middle;font-family:var(--text);pointer-events:none}
+.map .n{font-family:var(--display);font-size:8px;letter-spacing:.02em;fill:var(--fg);transition:opacity .2s ease}
+.map .n.sm{font-size:3.5px;fill:color-mix(in srgb,var(--nero) 62%,transparent)}
+.map .t{font-size:3.3px;font-weight:500;fill:color-mix(in srgb,var(--nero) 66%,transparent)}
+.map .tg{font-size:2.9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;fill:color-mix(in srgb,var(--nero) 72%,transparent)}
+.map .mk{fill:var(--nero)}
+.pr{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.pr.c{stroke:var(--bianco);stroke-width:1.7}
+.pr.l{stroke:var(--nero);stroke-width:.8}
+.pr.c,.pr.l{stroke-dasharray:1;animation:draw 1.8s cubic-bezier(.45,0,.2,1) .25s backwards}
+.pr.s{stroke:var(--nero);stroke-width:.8;stroke-dasharray:.1 1.7}
+.map .sc{fill:none;stroke:var(--nero);stroke-width:.45}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.pin{cursor:pointer;transition:opacity .2s ease}
+.pin .dot{transform-box:fill-box;transform-origin:center;animation:pop .4s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--i) * 80ms + .3s)}
+.pin .hit{fill:transparent}
+.pin circle.c{fill:var(--nero);stroke:var(--bianco);stroke-width:.7}
+.map .pin text{font-weight:700;font-size:3.5px;fill:var(--bianco)}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+.map.sel .pz:not(.on) path,.map.sel .n:not(.on){opacity:.28}
+.map.sel .pin:not(.on){opacity:.3}
+.pin.on circle.c{fill:var(--giallo);stroke:var(--nero)}
+.map .pin.on text{fill:var(--nero)}
+.stops{margin:20px 0 0;padding:0;border-top:1.5px solid var(--nero)}
+.stop{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--rule);min-width:0}
+.stop:active,.row:active{opacity:.6}
+.sn{flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);font-family:var(--display);font-size:19px}
+.st{flex:1;min-width:0;display:flex;flex-direction:column}
+.st b{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.15}
+.st small{font-size:15px;color:var(--grey);margin-top:1px}
+.stop > svg{flex:none;opacity:.55}
+.plan-note{font-size:15px;margin-top:18px;color:var(--grey)}
+.plan-note + .plan-note{margin-top:6px}
+.sheet{position:fixed;inset:0;z-index:40;visibility:hidden;transition:visibility 0s .34s}
+.sheet.open{visibility:visible;transition:none}
+.sheet-bg{position:absolute;inset:0;width:100%;height:100%;background:rgba(23,19,20,.5);opacity:0;transition:opacity .25s ease}
+.sheet.open .sheet-bg{opacity:1}
+.sheet-card{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:74vh;max-height:74dvh;display:flex;flex-direction:column;background:var(--bianco);transform:translateY(102%);transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+.sheet.open .sheet-card{transform:none}
+#sheet-in{display:flex;flex-direction:column;min-height:0}
+.sheet-h{flex:none;background:var(--bg);color:var(--fg);padding:8px}
+.sheet-hin{display:flex;align-items:center;gap:12px;border:1px solid color-mix(in srgb,var(--fg) 45%,transparent);padding:10px 4px 10px 12px}
+.sheet-h .sn{background:var(--fg);color:var(--bg)}
+.sheet-t{flex:1;min-width:0}
+.sheet-t h2{font-size:26px;line-height:1.08}
+.sheet-t p{font-size:15px;line-height:1.3;opacity:.9;margin-top:2px}
+.sheet-x{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:inherit}
+.sheet-b{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px var(--gut) calc(var(--safe-b) + 18px);--fg:var(--nero)}
+.sheet-r{font-family:var(--text);font-weight:700;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--grey);margin:18px 0 9px}
+.sheet-r:first-child{margin-top:0}
+.sheet-go{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;margin-top:16px;border:1.5px solid var(--nero);font-weight:700;font-size:17px}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+::view-transition-group(piece){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(piece),::view-transition-new(piece){width:100%;height:100%;object-fit:cover}
+#piece img{view-transition-name:piece}
+.vt .view{animation:none}
 .tabs,.pn{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--bianco);border-top:1.5px solid var(--nero);padding-bottom:var(--safe-b)}
 .tabs-in{display:flex;width:100%;max-width:560px;height:var(--bar)}
 .tab{flex:1;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--grey);min-width:0;position:relative}
@@ -249,6 +308,7 @@ img{display:block;max-width:100%}
 <script src="data/barberini-images.js"></script>
 <script src="data/barberini.js"></script>
 <script src="data/barberini-spots.js"></script>
+<script src="data/barberini-plan.js"></script>
 <script src="data/vatican-images.js"></script>
 <script src="data/vatican.js"></script>
 <script src="data/vatican-spots.js"></script>
@@ -257,7 +317,7 @@ img{display:block;max-width:100%}
 (function(){
   var ROME = window.ROME, IMGS = window.ROME_IMAGES || {};
   var app = document.getElementById('app');
-  var state = { filter: 'all', scroll: {} };
+  var state = { filter: 'all', scroll: {}, lvl: {}, zone: null };
   var KEY = 'rome-museums-seen-v1';
 
   var I = {
@@ -282,7 +342,8 @@ img{display:block;max-width:100%}
     return '<img src="' + esc(small ? o.sm : o.src) + '" width="' + o.w + '" height="' + o.h + '" alt="' + esc(alt) + '"' +
       (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async" onload="this.classList.add(\'on\')" onerror="this.classList.add(\'on\')">';
   }
-  function hasPlan(m){ return !!((window.ROME_PLANS || {})[m.id] || []).length; }
+  function planOf(m){ var p = (window.ROME_PLANS || {})[m.id]; return p && p.levels && p.levels.length ? p : null; }
+  function hasPlan(m){ return !!planOf(m); }
   function tabs(m, on){
     function t(id, label, href){ return '<a class="tab' + (on === id ? ' on' : '') + '" href="' + href + '">' + label + '</a>'; }
     return '<nav class="tabs s-' + m.stone + '"><div class="tabs-in">' +
@@ -366,23 +427,83 @@ img{display:block;max-width:100%}
     m.story.forEach(function(s){ h += '<div class="tl-i"><div class="yr">' + esc(s.year) + '</div><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>'; });
     return h + '</div><div class="pad-b"></div>' + tabs(m, 'story') + '</div>';
   }
+  function roomsOf(m){ var o = {}; m.floors.forEach(function(f){ f.rooms.forEach(function(r){ o[r.id] = r; }); }); return o; }
+  function zoneTitle(z, rooms){ return z.title || roomLabel(rooms[z.rooms[0]]); }
+  function zoneSub(z, rooms){ var r = rooms[z.rooms[0]]; return z.sub || (r.num ? r.name : ''); }
+  function zoneCount(z, rooms){ var n = 0; z.rooms.forEach(function(id){ n += rooms[id].works.length; }); return n + (n === 1 ? ' work' : ' works'); }
   function mapView(m){
-    var stones = {}, counts = {};
-    m.floors.forEach(function(f){ f.rooms.forEach(function(r){ stones[r.id] = r.stone; counts[r.id] = r.works.length; }); });
-    var h = '<div class="view"><header class="head s-lapis"><a class="back" href="#/' + m.id + '">' + I.back + 'Rooms</a><div class="head-in"><h1>Floor plan</h1><p>' + esc(m.name) + '</p></div></header><div class="plans">';
-    ((window.ROME_PLANS || {})[m.id] || []).forEach(function(f){
-      h += '<section class="plan"><h2>' + esc(f.name) + '</h2><p class="plan-sub">' + esc(f.sub) + '</p><svg viewBox="-1 -1 102 ' + (f.door ? 88 : 80) + '" role="img" aria-label="' + esc(f.name) + ' plan">';
-      f.rooms.forEach(function(r){
-        var cx = r.x + r.w / 2, cy = r.y + r.h / 2, on = r.id && stones[r.id];
-        var box = '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '"' + (r.open ? ' class="open"' : '') + '/>';
-        var txt = r.n ? '<text class="n' + (r.s ? ' sm' : '') + '" x="' + cx + '" y="' + (cy + (r.s ? 1.6 : 2.6)) + '">' + r.n + '</text>'
-          : '<text class="t" x="' + cx + '" y="' + (cy + 1.2) + '">' + esc(r.t) + '</text>';
-        h += on ? '<a class="s-' + stones[r.id] + '" href="#/' + m.id + '/@' + r.id + '" aria-label="' + esc((r.n ? 'Room ' + r.n : r.t) + ', ' + counts[r.id] + (counts[r.id] === 1 ? ' work' : ' works')) + '">' + box + txt + '</a>' : '<g class="off">' + box + txt + '</g>';
+    var P = planOf(m), rooms = roomsOf(m), lv = state.lvl[m.id] || 0;
+    function paths(a, cls){ return (a || []).map(function(d){ return '<path class="' + cls + '" d="' + d + '"/>'; }).join(''); }
+    var h = '<div class="view" id="mapv"><header class="head s-' + m.stone + '"><a class="back" href="#/' + m.id + '">' + I.back + 'Rooms</a><div class="head-in"><h1>' + esc(P.title || 'Floor plan') + '</h1><p>' + esc(m.name) + '</p></div></header>';
+    if (P.levels.length > 1) h += '<div class="lvls">' + P.levels.map(function(L, i){ return '<button class="lvl' + (i === lv ? ' on' : '') + '" data-l="' + i + '">' + esc(L.name) + '</button>'; }).join('') + '</div>';
+    h += '<div class="plans">';
+    P.levels.forEach(function(L, li){
+      var clip = L.clip ? ' clip-path="url(#clip' + li + ')"' : '', pins = '', labels = '', stops = '';
+      h += '<section class="plan' + (li === lv ? ' on' : '') + '" data-l="' + li + '"><p class="plan-sub">' + esc(L.sub) + '</p>' +
+        '<svg class="map' + (L.mass ? '' : ' bold') + '" viewBox="-3 -3 ' + (L.w + 6) + ' ' + (L.h + 6) + '" role="img" aria-label="' + esc(L.name) + ' plan">';
+      if (L.clip) h += '<defs><clipPath id="clip' + li + '"><path d="' + L.mass[0] + '" clip-rule="evenodd"/></clipPath></defs>';
+      h += paths(L.green, 'pg') + paths(L.mass, 'pm') + paths(L.courts, 'pc') + paths(L.lines, 'pl');
+      (L.plain || []).forEach(function(o){
+        h += paths(o.d, 'po' + (o.open ? ' open' : '')) + (o.label ? '<text class="n' + (o.sm ? ' sm' : '') + '" x="' + o.x + '" y="' + (o.y + (o.sm ? 1.6 : 2.6)) + '">' + o.label + '</text>' : '<text class="t" x="' + o.x + '" y="' + (o.y + 1.2) + '">' + esc(o.text) + '</text>');
       });
-      if (f.door) h += '<path class="door" d="M50.5 79.5l-3 4h6z"/><text class="t" x="50.5" y="86.6">' + esc(f.door) + '</text>';
-      h += '</svg></section>';
+      L.zones.forEach(function(z, zi){
+        var key = li + '.' + zi, aria = esc(zoneTitle(z, rooms) + ', ' + zoneCount(z, rooms));
+        if (z.d && z.d.length) h += '<g class="pz s-' + z.stone + '" data-z="' + key + '"' + clip + (z.n ? '' : ' role="button" aria-label="' + aria + '"') + '>' + paths(z.d, '') + '</g>';
+        if (z.label) labels += '<text class="n s-' + z.stone + '" data-zl="' + key + '" x="' + z.x + '" y="' + (z.y + 2.6) + '">' + z.label + '</text>';
+        else if (z.text) labels += '<text class="t s-' + z.stone + '" data-zl="' + key + '" style="fill:var(--fg)" x="' + z.x + '" y="' + (z.y + 1.2) + '">' + esc(z.text) + '</text>';
+        if (z.n){
+          pins += '<g class="pin" data-z="' + key + '" style="--i:' + z.n + '" role="button" aria-label="' + aria + '"><circle class="hit" cx="' + z.x + '" cy="' + z.y + '" r="5.6"/><g class="dot"><circle class="c" cx="' + z.x + '" cy="' + z.y + '" r="3.2"/><text x="' + z.x + '" y="' + (z.y + 1.22) + '">' + z.n + '</text></g></g>';
+          stops += '<li><button class="stop" data-z="' + key + '"><span class="sn s-' + z.stone + '">' + z.n + '</span><span class="st"><b>' + esc(zoneTitle(z, rooms)) + '</b><small>' + esc(zoneCount(z, rooms)) + '</small></span>' + I.fwd + '</button></li>';
+        }
+      });
+      if (L.clip) h += paths(L.mass, 'pm line');
+      h += labels;
+      if (L.spur) h += '<path class="pr s" d="' + L.spur + '"/>';
+      if (L.route) h += '<path class="pr c" pathLength="1" d="' + L.route + '"/><path class="pr l" pathLength="1" d="' + L.route + '"/>';
+      h += pins;
+      (L.tags || []).forEach(function(t){
+        h += '<text class="tg" x="' + t.x + '" y="' + t.y + '">' + esc(t.t) + '</text>';
+        if (t.k === 'door' || t.k === 'down') h += '<path class="mk" d="M' + (t.x - 1.7) + ' ' + (t.y + 1.5) + 'h3.4l-1.7 2.4z"/>';
+        if (t.k === 'up') h += '<path class="mk" d="M' + (t.x - 1.7) + ' ' + (t.y - 3.6) + 'h3.4l-1.7 -2.4z"/>';
+      });
+      if (L.north) h += '<g transform="translate(' + L.north[0] + ' ' + L.north[1] + ')"><path class="mk" d="M0 -5.2L2 1.6L0 .5L-2 1.6Z"/><text class="tg" y="6">N</text></g>';
+      if (L.scale) h += '<path class="sc" d="M' + L.scale[0] + ' ' + (L.scale[1] - 1.2) + 'v1.2h' + L.scale[2] + 'v-1.2"/><text class="tg" x="' + (L.scale[0] + L.scale[2] / 2) + '" y="' + (L.scale[1] + 4.4) + '">' + esc(L.scale[3]) + '</text>';
+      h += '</svg>' + (stops ? '<ol class="stops">' + stops + '</ol>' : '') + '</section>';
     });
-    return h + '<p class="plan-note">Rooms in colour have works in this guide.</p></div>' + tabs(m, 'map') + '</div>';
+    if (P.note) h += '<p class="plan-note">' + esc(P.note) + '</p>';
+    if (P.credit) h += '<p class="plan-note">' + esc(P.credit) + '</p>';
+    return h + '</div><div class="sheet" id="sheet"><button class="sheet-bg" aria-label="Close"></button><div class="sheet-card" role="dialog" aria-modal="true"><div id="sheet-in"></div></div></div>' + tabs(m, 'map') + '</div>';
+  }
+  function bindMap(m){
+    var mv = document.getElementById('mapv'), sheet = document.getElementById('sheet'); if (!mv) return;
+    var P = planOf(m), rooms = roomsOf(m);
+    function mark(key){
+      [].forEach.call(mv.querySelectorAll('.map'), function(s){ s.classList.toggle('sel', !!key && s.parentNode.getAttribute('data-l') === String(key).split('.')[0]); });
+      [].forEach.call(mv.querySelectorAll('[data-z],[data-zl]'), function(e){ e.classList.toggle('on', !!key && (e.getAttribute('data-z') || e.getAttribute('data-zl')) === key); });
+    }
+    function shut(){ sheet.classList.remove('open'); document.body.style.overflow = ''; mark(null); state.zone = null; }
+    function show(key){
+      var k = key.split('.'), z = P.levels[+k[0]] && P.levels[+k[0]].zones[+k[1]]; if (!z) return;
+      var sub = zoneSub(z, rooms), b = '';
+      z.rooms.forEach(function(id){
+        var r = rooms[id];
+        if (z.rooms.length > 1) b += '<h3 class="sheet-r">' + esc((r.num ? 'Room ' + r.num + '. ' : '') + r.name) + '</h3>';
+        b += '<div class="rows">' + r.works.map(function(w){ return row(m, w); }).join('') + '</div>';
+      });
+      document.getElementById('sheet-in').innerHTML = '<div class="sheet-h s-' + z.stone + '"><div class="sheet-hin">' + (z.n ? '<span class="sn">' + z.n + '</span>' : '') +
+        '<div class="sheet-t"><h2>' + esc(zoneTitle(z, rooms)) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>' +
+        '<button class="sheet-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div></div>' +
+        '<div class="sheet-b">' + b + '<a class="sheet-go" href="#/' + m.id + '/@' + z.rooms[0] + '">Show in the room list ' + I.fwd + '</a></div>';
+      mark(key); sheet.classList.add('open'); document.body.style.overflow = 'hidden'; state.zone = m.id + ':' + key;
+    }
+    mv.addEventListener('click', function(e){
+      var l = e.target.closest('.lvl'), z = e.target.closest('[data-z]');
+      if (l){ var i = l.getAttribute('data-l'); state.lvl[m.id] = +i;
+        [].forEach.call(mv.querySelectorAll('.lvl,.plan'), function(x){ x.classList.toggle('on', x.getAttribute('data-l') === i); }); return; }
+      if (e.target.closest('.sheet-bg,.sheet-x')){ shut(); return; }
+      if (z) show(z.getAttribute('data-z'));
+    });
+    if (state.zone && state.zone.indexOf(m.id + ':') === 0) show(state.zone.slice(m.id.length + 1));
   }
   function visitView(m){
     var h = '<div class="view"><header class="head s-verde"><a class="back" href="#/' + m.id + '">' + I.back + 'Rooms</a><div class="head-in"><h1>Before you go in</h1><p>' + esc(m.name) + '</p></div></header><div class="tl">';
@@ -423,8 +544,16 @@ img{display:block;max-width:100%}
 
   /* ---------- router ---------- */
   var current = '';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, booted = false;
+  if (document.startViewTransition && !reduce) document.documentElement.classList.add('vt');
   function route(){
-    var hash = location.hash.replace(/^#\/?/, ''), p = hash.split('/'), m = museum(p[0]);
+    if (booted && document.startViewTransition && !reduce){ var t = document.startViewTransition(render); t.finished.then(unname, unname); }
+    else render();
+    booted = true;
+  }
+  function unname(){ [].forEach.call(app.querySelectorAll('.row .ph'), function(e){ e.style.viewTransitionName = ''; }); }
+  function render(){
+    var was = current, hash = location.hash.replace(/^#\/?/, ''), p = hash.split('/'), m = museum(p[0]);
     if (current) state.scroll[current] = window.scrollY;
     current = hash;
     closeViewer();
@@ -442,6 +571,12 @@ img{display:block;max-width:100%}
     var isList = m && m.ready && !p[1];
     window.scrollTo(0, isList ? (state.scroll[hash] || 0) : 0);
     bind(m, p[1]); wingSync();
+    if (p[1] === '~map') bindMap(m); else if (!(m && p[1] && m.works[p[1]])) state.zone = null;
+    var back = was.split('/');
+    if (m && back[0] === m.id && back[1] && m.works[back[1]] && (isList || p[1] === '~map')){
+      var th = app.querySelector('a.row[href="#/' + m.id + '/' + back[1] + '"] .ph'), bx = th && th.getBoundingClientRect();
+      if (bx && bx.bottom > 0 && bx.top < window.innerHeight) th.style.viewTransitionName = 'piece';
+    }
     if (m && p[1] && p[1].charAt(0) === '@'){ var sec = document.getElementById('room-' + p[1].slice(1)); if (sec) sec.scrollIntoView(); }
   }
   function bind(m, sub){
@@ -502,6 +637,7 @@ img{display:block;max-width:100%}
   var wingTick = 0;
   window.addEventListener('scroll', function(){ if (!wingTick){ wingTick = 1; requestAnimationFrame(function(){ wingTick = 0; wingSync(); }); } }, { passive: true });
   app.addEventListener('click', function(e){
+    var a = e.target.closest('a.row'); if (a){ unname(); a.querySelector('.ph').style.viewTransitionName = 'piece'; }
     var b = e.target.closest('.wing'); if (!b) return;
     var f = document.getElementById('floor-' + b.getAttribute('data-floor')); if (f) f.scrollIntoView({ behavior: 'smooth' });
   });
