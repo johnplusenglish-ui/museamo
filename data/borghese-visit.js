@@ -1,54 +1,75 @@
 /* Written by tools/visit_from_app.py. Do not edit by hand. */
 window.ROME_VISITS = window.ROME_VISITS || {};
 window.ROME_VISITS.borghese = {
- "time": "about two hours",
- "stops": [
-  {
-   "id": "paolina",
-   "n": 1,
-   "way": "Start in Room I, on the right of the entrance hall.",
-   "why": "Napoleon's sister as a goddess, lying on a mattress you'd swear was soft.",
-   "lookFor": "the creases in the mattress. It's the same stone as her skin.",
-   "room": {
-    "id": "r1",
-    "num": "I",
-    "name": "Room of Paolina",
-    "floor": "ground"
+ "directionsChecked": false,
+ "routes": {
+  "essential": [
+   {
+    "id": "david",
+    "way": "Start in Room II, off the right side of the entrance hall."
    },
-   "pic": {
-    "src": "img/v-paolina-full.jpg",
-    "w": 1500,
-    "h": 837,
-    "big": "img/v-paolina-zoom.jpg",
-    "sm": "img/v-paolina-s.jpg"
+   {
+    "id": "apollo",
+    "way": "The next room along."
    },
-   "look": [
-    {
-     "src": "img/v-paolina-look-0.jpg",
-     "w": 1200,
-     "h": 1200
-    },
-    null,
-    null
-   ],
-   "credits": [
-    {
-     "for": "Photograph",
-     "by": "Architas",
-     "lic": "CC BY-SA 4.0",
-     "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "url": "https://commons.wikimedia.org/wiki/File:Paolina_Borghese_(Canova).jpg",
-     "via": "Wikimedia Commons",
-     "edits": "Turned black and white, room darkened"
-    }
-   ]
-  },
-  {
+   {
+    "id": "proserpina",
+    "way": "The big room at the back, past the stairs."
+   },
+   {
+    "id": "goliath",
+    "way": "Across the entrance hall, in the far front corner."
+   },
+   {
+    "id": "deposition",
+    "way": "Up the spiral stairs."
+   },
+   {
+    "id": "sacred",
+    "way": "Same floor, the other side of the building."
+   }
+  ],
+  "earlier": [
+   {
+    "id": "paolina",
+    "way": "Start in Room I, on the right of the entrance hall."
+   },
+   {
+    "id": "david",
+    "way": "The next room along."
+   },
+   {
+    "id": "apollo",
+    "way": "The next room along."
+   },
+   {
+    "id": "proserpina",
+    "way": "The big room at the back, past the stairs."
+   },
+   {
+    "id": "fruit",
+    "way": "Across the entrance hall, in the far front corner."
+   },
+   {
+    "id": "goliath",
+    "way": "Same room. Turn round."
+   },
+   {
+    "id": "deposition",
+    "way": "Up the spiral stairs."
+   },
+   {
+    "id": "sacred",
+    "way": "Same floor, the other side of the building."
+   }
+  ]
+ },
+ "works": {
+  "david": {
    "id": "david",
-   "n": 2,
-   "way": "The next room along.",
    "why": "Michelangelo's David thinks about it. This one is halfway through the throw.",
    "lookFor": "his bitten lip. He's about to let go.",
+   "first": 0,
    "room": {
     "id": "r2",
     "num": "II",
@@ -96,12 +117,11 @@ window.ROME_VISITS.borghese = {
     }
    ]
   },
-  {
+  "apollo": {
    "id": "apollo",
-   "n": 3,
-   "way": "The next room along.",
    "why": "A girl turns into a tree while you watch. If you only have energy for one, make it this.",
    "lookFor": "the bark closing over her left thigh, right under his hand.",
+   "first": 0,
    "room": {
     "id": "r3",
     "num": "III",
@@ -150,12 +170,11 @@ window.ROME_VISITS.borghese = {
     }
    ]
   },
-  {
+  "proserpina": {
    "id": "proserpina",
-   "n": 4,
-   "way": "The big room at the back, past the stairs.",
    "why": "Pluto's fingers sink into her thigh, and it's all marble.",
-   "lookFor": "Pluto's fingers sinking into her thigh. It's all marble.",
+   "lookFor": "Pluto's fingers pressing into Proserpina's thigh.",
+   "first": 0,
    "room": {
     "id": "r4",
     "num": "IV",
@@ -164,7 +183,7 @@ window.ROME_VISITS.borghese = {
    },
    "pic": {
     "src": "img/v-proserpina-full.jpg",
-    "w": 1481,
+    "w": 1424,
     "h": 2100,
     "big": "img/v-proserpina-zoom.jpg",
     "sm": "img/v-proserpina-s.jpg"
@@ -199,43 +218,20 @@ window.ROME_VISITS.borghese = {
    "credits": [
     {
      "for": "Photograph",
-     "by": "Mariordo (Mario Roberto Durán Ortiz)",
-     "lic": "CC BY-SA 4.0",
-     "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
-     "url": "https://commons.wikimedia.org/wiki/File:04_2024_Rape_of_Proserpina_by_Bernini_Galleria_Borghese_Rome_7500.jpg",
-     "via": "Wikimedia Commons",
-     "edits": "Turned black and white, room darkened, cropped"
-    },
-    {
-     "for": "Close-ups",
      "by": "Alvesgaspar",
      "lic": "CC BY-SA 4.0",
      "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
      "url": "https://commons.wikimedia.org/wiki/File:Rape_of_Prosepina_September_2015-3a.jpg",
      "via": "Wikimedia Commons",
-     "edits": "Turned black and white, cropped"
+     "edits": "Lamp colour removed, turned black and white, room darkened, cropped"
     }
    ]
   },
-  {
-   "id": "fruit",
-   "n": 5,
-   "way": "Across the entrance hall, in the far front corner.",
-   "why": "Caravaggio at about twenty-two. The fruit is as alive as the boy, and some of it's going off.",
-   "lookFor": "the big leaf on the right, already turning yellow.",
-   "room": {
-    "id": "r8",
-    "num": "VIII",
-    "name": "Room of Silenus",
-    "floor": "ground"
-   }
-  },
-  {
+  "goliath": {
    "id": "goliath",
-   "n": 6,
-   "way": "Same room. Turn round.",
    "why": "The severed head is Caravaggio's own face. He was wanted for murder.",
    "lookFor": "Goliath's eyes. One is still half alive.",
+   "first": 0,
    "room": {
     "id": "r8",
     "num": "VIII",
@@ -243,12 +239,11 @@ window.ROME_VISITS.borghese = {
     "floor": "ground"
    }
   },
-  {
+  "deposition": {
    "id": "deposition",
-   "n": 7,
-   "way": "Up the spiral stairs.",
    "why": "Raphael painted it for a mother whose son was murdered. A cardinal had it taken at night.",
    "lookFor": "the strain in the necks and legs of the men carrying him.",
+   "first": 1,
    "room": {
     "id": "r9",
     "num": "IX",
@@ -256,20 +251,70 @@ window.ROME_VISITS.borghese = {
     "floor": "upper"
    }
   },
-  {
+  "sacred": {
    "id": "sacred",
-   "n": 8,
-   "way": "Same floor, the other side of the building.",
    "why": "A wedding picture, and an argument about which woman is which that never ended.",
    "lookFor": "the two rabbits in the landscape on the left.",
+   "first": 2,
    "room": {
     "id": "r20",
     "num": "XX",
     "name": "Room of Psyche",
     "floor": "upper"
    }
+  },
+  "paolina": {
+   "id": "paolina",
+   "why": "Napoleon's sister as a goddess, lying on a mattress you'd swear was soft.",
+   "lookFor": "the creases in the mattress. It's the same stone as her skin.",
+   "first": 0,
+   "room": {
+    "id": "r1",
+    "num": "I",
+    "name": "Room of Paolina",
+    "floor": "ground"
+   },
+   "pic": {
+    "src": "img/v-paolina-full.jpg",
+    "w": 1500,
+    "h": 837,
+    "big": "img/v-paolina-zoom.jpg",
+    "sm": "img/v-paolina-s.jpg"
+   },
+   "look": [
+    {
+     "src": "img/v-paolina-look-0.jpg",
+     "w": 1200,
+     "h": 1200
+    },
+    null,
+    null
+   ],
+   "credits": [
+    {
+     "for": "Photograph",
+     "by": "Architas",
+     "lic": "CC BY-SA 4.0",
+     "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Paolina_Borghese_(Canova).jpg",
+     "via": "Wikimedia Commons",
+     "edits": "Turned black and white, room darkened"
+    }
+   ]
+  },
+  "fruit": {
+   "id": "fruit",
+   "why": "Caravaggio at about twenty-two. The fruit is as alive as the boy, and some of it's going off.",
+   "lookFor": "the big leaf on the right, already turning yellow.",
+   "first": 0,
+   "room": {
+    "id": "r8",
+    "num": "VIII",
+    "name": "Room of Silenus",
+    "floor": "ground"
+   }
   }
- ],
+ },
  "plan": [
   {
    "id": "ground",

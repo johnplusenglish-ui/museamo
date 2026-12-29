@@ -1,10 +1,10 @@
 /* The short edit for each museum: five to eight works, shown in walking order (the app sorts them by room).
    why = one line for the list. crop = [x%, y%, zoom] for the thumbnail. first = which "look" line to show early on the work's page. */
 window.ROME_HIGHLIGHTS = {
-  borghese: { note: "Six works, in the order you'll walk past them.", time: "2 hours", works: {
+  borghese: { note: "Six works, in the order you'll walk past them.", time: "2-hour ticket", works: {
     david: { why: "Michelangelo's David thinks about it. This one is halfway through the throw.", crop: [48, 28, 1.35] },
     apollo: { why: "A girl turns into a tree while you watch. If you only have energy for one, make it this.", crop: [56, 25, 1.3], first: 0 },
-    proserpina: { why: "Pluto's fingers sink into her thigh, and it's all marble.", crop: [58, 27, 1.35] },
+    proserpina: { why: "Pluto's fingers sink into her thigh, and it's all marble.", crop: [50, 24, 1.25] },
     goliath: { why: "The severed head is Caravaggio's own face. He was wanted for murder.", crop: [62, 48, 1.5] },
     deposition: { why: "Raphael painted it for a mother whose son was murdered. A cardinal had it taken at night.", crop: [34, 44, 1.75] },
     sacred: { why: "A wedding picture, and an argument about which woman is which that never ended.", crop: [28, 40, 3.4] }
@@ -41,15 +41,15 @@ window.ROME_PLATES = { borghese: {
   "edits": "cropped, one tone for the set"
  },
  "proserpina": {
-  "src": "img/proserpina-studio-m.jpg",
-  "sm": "img/proserpina-studio-s.jpg",
-  "big": "img/proserpina-studio-l.jpg",
-  "w": 960,
-  "h": 1900,
-  "lic": "CC0",
-  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "by": "Photographer not recorded, Rijksmuseum",
-  "page": "https://commons.wikimedia.org/wiki/File:Beeldhouwwerk_Pluto_en_Proserpina_ROMA._Galleria_Borghese_-_Ratto_di_Proserpina._(Bernini.)_(titel_op_object),_RP-F-F01141-EU_(cropped).jpg",
-  "edits": "cropped, one tone for the set"
+  "src": "img/v-proserpina-full.jpg",
+  "sm": "img/v-proserpina-s.jpg",
+  "big": "img/v-proserpina-zoom.jpg",
+  "w": 1424,
+  "h": 2100,
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "by": "Alvesgaspar",
+  "page": "https://commons.wikimedia.org/wiki/File:Rape_of_Prosepina_September_2015-3a.jpg",
+  "edits": "lamp colour removed, turned black and white, room darkened, cropped"
  }
 } };
