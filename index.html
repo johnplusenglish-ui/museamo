@@ -649,6 +649,195 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
 @media (hover:hover){ .fpin:hover{z-index:1} .fpin:hover:not(.on):not(:active) span{transform:scale(1.12)} }
 .fp svg,.fp svg *{pointer-events:none;outline:none}
 
+/* ---------- phones: the app's look. Pale plaster, dark ink, EB Garamond titles, fine rules.
+   Red belongs to one thing only: the main action on the screen. ---------- */
+html.phone{--gut:26px;--bar:68px;--top:54px;--red:#97291C;--mat:#ECE5D9;--shade:#E4DBCC;--line:#CFC3B1;--soft:#574F46;--ground:#15120F;
+  --accent-terracotta:#1C1917;--ink-secondary:#574F46;--ink-muted:#574F46;--border-hairline:#CFC3B1;scroll-padding-top:calc(var(--safe-t) + 66px)}
+.phone body{line-height:1.47;overscroll-behavior-y:none}
+.phone h1,.phone h2,.phone h3,.phone .page h1,.phone .floor h2,.phone .room-h,.phone .sheet-t h2,.phone .st b{font-family:var(--font-serif);font-weight:500;text-transform:none;letter-spacing:-.005em}
+.phone .pw{max-width:560px;margin:0 auto;padding:calc(var(--safe-t) + 14px) max(var(--gut),env(safe-area-inset-right,0px)) 0 max(var(--gut),env(safe-area-inset-left,0px))}
+.phone .p-top ~ .pw,.phone .work-p .pw{padding-top:20px}
+.phone .pv h1{font-size:38px;line-height:1.08}
+.phone .pv h2{font-size:27px;line-height:1.15}
+.phone .pv h1.p-name{font-size:42px}
+.p-motto{font-size:21px;line-height:1.35;margin-top:4px}
+.phone .ui{font-family:var(--font-sans);font-size:16px;line-height:1.4;color:var(--soft)}
+.p-text{font-size:22px;line-height:1.4;margin-top:12px}
+.p-text + .pbtn{margin-top:26px}
+h1.ruled{padding-bottom:12px;border-bottom:1px solid var(--ink-primary)}
+.ruled ~ .p-text{margin-top:24px}
+.ruled ~ section{padding-top:20px}
+.mid{display:flex;justify-content:center;margin-top:4px}
+
+/* the one main action, and the quiet ones */
+.pbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:8px 20px;border-radius:2px;background:var(--red);color:#F5F0E8;font-family:var(--font-sans);font-size:18px;font-weight:600;line-height:1.2;text-align:center}
+.pbtn:active{background:#7C2015}
+.pbtn.quiet{background:none;border:1px solid var(--ink-primary);color:var(--ink-primary)}
+.pbtn.quiet:active{background:var(--shade)}
+.pbtn svg,.pquiet svg{flex:none}
+.pquiet{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;font-family:var(--font-sans);font-size:17px;font-weight:600;line-height:1.2}
+.pquiet span{text-decoration:underline;text-decoration-color:var(--soft);text-decoration-thickness:1px;text-underline-offset:4px}
+.pquiet:active,.pic-b:active,.pgo:active{opacity:.5}
+.pic-b{flex:none;width:48px;height:48px;display:flex;align-items:center;justify-content:center}
+.rib.on path{fill:currentColor}
+
+/* pictures: every work whole, in the same margins, on plaster */
+.mat{position:relative;display:flex;align-items:center;justify-content:center;background:var(--mat);aspect-ratio:1/1;overflow:hidden;width:100%}
+.mat img{width:87%;height:87%;object-fit:contain;opacity:0;transition:opacity .16s linear}
+.mat img.on{opacity:1}
+.mat.none{padding:6px;text-align:center}
+.mat.none span{font-size:12px;line-height:1.2;color:var(--soft)}
+.mono img{filter:grayscale(1) contrast(1.04)}
+.cov{display:block;background:var(--mat);aspect-ratio:1/1;overflow:hidden}
+.cov img{width:100%;height:100%;object-fit:cover}
+.prow{display:flex;align-items:flex-start;gap:16px;width:100%;padding:14px 0;border-top:1px solid var(--line)}
+.psec > h2 + .prow,.psec > .ui + .prow,section > h2 + .pline .prow{border-top:0}
+.prow:active{background:var(--shade)}
+.prow .mat,.prow .cov{flex:none;width:84px;height:84px}
+.prow .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.prow b{font-weight:500;font-size:21px;line-height:1.2}
+.prow small{font-family:var(--font-sans);font-size:16px;line-height:1.38;color:var(--soft)}
+.prow strong{font-weight:600;color:var(--ink-primary)}
+.sn-ok{display:inline-flex;align-items:center;gap:5px}
+.num{font-family:var(--font-display);font-weight:600;font-size:20px;line-height:1.25;letter-spacing:.02em}
+.pline{display:flex;align-items:center;border-top:1px solid var(--line)}
+.pline .prow{border:0}
+.pline .rib{margin-right:-12px}
+h2 + .pline{border-top:0}
+.psec{margin-top:32px;padding-top:16px;border-top:1px solid var(--ink-primary)}
+.psec > .ui{margin-top:4px}
+.psec > .pbtn{margin-top:14px}
+.pgo{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;border-bottom:1px solid var(--line);font-size:20px;line-height:1.25}
+.pgo:last-child{border-bottom:0}
+.p-fact{margin-top:20px}
+.phone .p-fact h3{font-family:var(--font-sans);font-weight:600;font-size:18px;line-height:1.3;letter-spacing:0}
+.p-fact p{margin-top:3px}
+.phone .credits{border:0;border-top:1px solid var(--line);background:none;margin-top:32px;padding-top:4px}
+.phone .credits summary{padding:13px 0;font-family:var(--font-sans);font-size:16px;text-transform:none;letter-spacing:0}
+.phone .credits ul{padding:0;font-size:15px}
+
+/* the bar along the bottom, and the action above it */
+.ptabs{position:fixed;z-index:22;left:0;right:0;bottom:0;display:flex;height:calc(var(--bar) + var(--safe-b));padding:0 max(6px,env(safe-area-inset-right,0px)) var(--safe-b) max(6px,env(safe-area-inset-left,0px));background:var(--bg-page);border-top:1px solid var(--ink-primary)}
+.ptab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--font-sans);font-size:13px;font-weight:600;line-height:1.3;color:var(--soft)}
+.ptab.on{color:var(--ink-primary)}
+.ptab:active{opacity:.5}
+.pact{position:fixed;z-index:21;left:0;right:0;bottom:0;padding:12px max(var(--gut),env(safe-area-inset-right,0px)) calc(var(--safe-b) + 12px) max(var(--gut),env(safe-area-inset-left,0px));background:var(--bg-page);border-top:1px solid var(--line)}
+.pact.lifted{bottom:calc(var(--bar) + var(--safe-b));padding-bottom:12px}
+.pact > *{max-width:508px;margin-left:auto;margin-right:auto}
+.pact-l{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-top:-8px}
+.pact-l .ok{display:flex;align-items:center;gap:8px;font-family:var(--font-sans);font-weight:600;font-size:17px}
+.pad-a{height:calc(var(--safe-b) + 92px)}
+.pad-a.tall{height:calc(var(--safe-b) + 150px)}
+
+/* Explore and one museum */
+.p-lead{display:block}
+.pv > main > .p-lead{margin-top:18px}
+.pv > main > .p-lead .mat{aspect-ratio:1.12}
+.pv > main > .p-lead h2{font-size:33px;margin-top:14px}
+.p-n{margin-top:4px}
+.p-n + .pbtn{margin-top:14px}
+.p-top{position:relative;background:var(--mat)}
+.p-top .mat{padding-top:var(--safe-t);aspect-ratio:auto;height:min(100vw,62svh)}
+.p-hero{display:block;height:min(84vw,56svh);overflow:hidden}
+.p-hero img{width:100%;height:100%;object-fit:cover}
+.p-over{position:absolute;left:12px;right:12px;top:calc(var(--safe-t) + 8px);display:flex;justify-content:space-between}
+.p-over .pic-b{background:var(--bg-page)}
+.off{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:10px}
+.off svg{flex:none;color:var(--ink-primary)}
+
+/* My visit: the room, set like a title page, to match against the number over the door */
+.p-prog{display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:40px;margin-top:-6px;font-family:var(--font-sans);font-size:16px;color:var(--soft);border-bottom:1px solid var(--line)}
+.p-next{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:18px}
+.phone .p-next h1{font-family:var(--font-sans);font-weight:600;font-size:19px;line-height:1.25;letter-spacing:0;display:flex;flex-direction:column;align-items:center}
+.p-next h1 b{font-family:var(--font-display);font-weight:600;font-size:104px;line-height:1;letter-spacing:.02em;margin:0 0 4px}
+.p-next h1 .fl{font-size:23px}
+.p-way{font-family:var(--font-sans);font-size:19px;line-height:1.36;margin-top:10px;max-width:300px;text-wrap:balance}
+.p-next .pquiet{margin-top:4px}
+.p-next .p-lead{width:100%;margin-top:14px}
+.p-next .p-lead .ui{display:block;margin-top:2px}
+.p-next .p-lead .mat{margin-top:14px}
+.p-end{padding-top:26px}
+.p-end > p{margin:10px 0 12px}
+.p-end > .pbtn{margin-top:14px}
+.p-fl{margin-top:20px;padding-bottom:2px}
+.psec > h2 + .p-fl{margin-top:8px}
+.p-fl + .prow{border-top:0}
+
+/* one work */
+.pbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;padding:var(--safe-t) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));background:var(--bg-page);border-bottom:1px solid var(--line)}
+.pbar-t{flex:1;min-width:0;min-height:54px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-sans);font-size:18px;font-weight:600;line-height:1.15;text-align:center}
+.pbar-t b{font-weight:600}
+.pbar-t .num{font-size:24px}
+.pbar-t small{font-size:16px;font-weight:400;color:var(--soft)}
+.phone .p-title{padding-bottom:20px;text-align:center}
+.p-title .ui{margin-top:5px;font-size:17px;color:var(--ink-primary)}
+.p-for{font-size:23px;line-height:1.3;margin-top:14px;padding-top:14px;position:relative;text-wrap:balance}
+.p-for::before{content:"";position:absolute;top:0;left:50%;width:44px;margin-left:-22px;height:1px;background:var(--ink-primary)}
+.p-for b{font-weight:500}
+.p-pic{position:relative;display:block;width:100%;background:var(--ground)}
+.p-pic img{width:100%;height:auto;max-height:78svh;object-fit:contain;opacity:0;transition:opacity .16s linear}
+.p-pic img.on{opacity:1}
+.p-zoom{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:var(--bg-page);border-radius:2px;font-family:var(--font-sans);font-size:16px;font-weight:600}
+.p-none{padding:70px 0;background:var(--mat);text-align:center;color:var(--soft)}
+.phone .work-p .pw > .p-n{margin-top:-10px}
+.p-warn{margin-top:14px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.p-look{display:block;width:100%;margin-top:18px}
+.p-look:active{opacity:.85}
+.p-look > span:last-child{display:block;margin-top:9px}
+.sq{display:block;aspect-ratio:1/1;background:var(--ground);overflow:hidden}
+.sq > img{width:100%;height:100%;object-fit:cover}
+.sq .ph{width:100%;height:100%}
+.p-word{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.p-cred{margin-top:28px;padding-top:8px;border-top:1px solid var(--line);font-family:var(--font-sans);font-size:15px;line-height:1.42;color:var(--soft)}
+.p-cred p{margin-top:8px}
+.p-cred a{text-decoration:underline;text-underline-offset:3px}
+
+/* the route map */
+.p-maph{display:flex;align-items:flex-start;justify-content:space-between}
+.phone .p-maph h1{font-family:var(--font-sans);font-size:20px;font-weight:600;letter-spacing:0;line-height:1.1}
+.p-maph h1 b{font-family:var(--font-display);font-weight:600;font-size:46px;margin-left:6px}
+.p-maph .pic-b{margin-right:-12px}
+.phone .p-lv{font-family:var(--font-sans);font-size:18px !important;font-weight:600;margin:20px 0 8px}
+.p-plan{position:relative;width:100%}
+.p-plan svg{display:block;width:100%;height:100%}
+.p-plan .rn,.p-plan .pl-t{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;line-height:1}
+.p-plan .rn{font-family:var(--font-display);font-weight:600;font-size:14px;color:#766D62}
+.p-plan .rn.sm{font-size:9px}
+.p-plan .rn.has{color:var(--ink-primary)}
+.p-plan .rn.on{color:#F5F0E8}
+.p-plan .pl-t{font-family:var(--font-sans);font-size:11.5px;color:var(--soft)}
+.pp{position:absolute;width:34px;height:44px;margin:-22px 0 0 -17px;display:flex;align-items:center;justify-content:center;z-index:1}
+.pp span{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--ink-primary);color:#F5F0E8;font-family:var(--font-sans);font-size:15px;font-weight:600;line-height:1}
+.pp.done span{background:var(--shade);color:var(--ink-primary);box-shadow:inset 0 0 0 1.5px var(--ink-primary)}
+.pp.on span{background:#F5F0E8;color:var(--ink-primary)}
+.pp:active span{transform:scale(.9)}
+
+/* the site's own list, plan and history pages, in the same clothes */
+.phone .page h1{font-size:38px;line-height:1.08}
+.phone .page{padding-top:20px}
+.phone .wrap{max-width:612px}
+.phone .chip,.phone .wing,.phone .lvl,.phone .room-h span,.phone .row p,.phone .seen-t,.phone .st small,.phone .sheet-t p,.phone .sheet-r,.phone .tl-i .yr,.phone .btn,.phone .plan-sub,.phone .hl .by{font-family:var(--font-sans);font-size:16px;text-transform:none;letter-spacing:0}
+.phone .chip.on{background:var(--ink-primary);border-color:var(--ink-primary)}
+.phone .seen-t{color:var(--soft);font-weight:400}
+.phone .floor h2{font-size:27px}
+.phone .floor p,.phone .page .sub{font-family:var(--font-sans);font-size:16px}
+.phone .room-h{font-size:21px}
+.phone .room-h span{font-weight:600;font-size:17px;margin-right:4px}
+.phone .row{align-items:flex-start;padding:14px 0}
+.phone .row .mat,.phone .row .frame{width:84px;height:84px;flex:none}
+.phone .row h3{font-size:21px;line-height:1.2}
+.phone .row .go{display:none}
+.phone .sheet-t h2{font-size:27px}
+.phone .st b{font-size:20px}
+.phone .note,.phone .plan-note{font-size:15px}
+.phone .fpin span{background:var(--ink-primary)}
+.phone .fpin.on span{background:var(--red)}
+.phone .btn.line{border:1px solid var(--ink-primary);color:var(--ink-primary);min-height:54px;font-size:18px}
+.phone .wings{top:calc(var(--safe-t) + 55px)}
+.phone .pad-b{height:calc(var(--bar) + var(--safe-b) + 34px)}
+@media (max-width:359px){ html.phone{--gut:20px} .p-next h1 b{font-size:84px} .phone .pv h1{font-size:33px} .phone .pv h1.p-name{font-size:38px} }
+@media (max-width:389px){ .pbar-t{gap:6px} .pbar-t small{font-size:15px} }
+
 </style>
 </head>
 <body>
@@ -662,6 +851,7 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
 <script src="data/borghese-images.js"></script>
 <script src="data/borghese.js"></script>
 <script src="data/borghese-spots.js"></script>
+<script src="data/borghese-visit.js"></script>
 <script src="data/barberini-images.js"></script>
 <script src="data/barberini.js"></script>
 <script src="data/barberini-spots.js"></script>
@@ -717,17 +907,20 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
 
   /* ---------- shell ---------- */
   function bar(up, label){
+    if (phone) return pbar(up, label);
     return '<header class="bar"><div class="wrap bar-in">' + (up ? '<a class="up" href="' + up + '">' + I.back + '<span>' + esc(label) + '</span></a><a class="mark" href="#/">Museamo</a>'
       : '<a class="mark" href="#/">Museamo</a>') + '</div></header>';
   }
   var TI = { works: 'M5 4h14v16H5zM8.5 7.5h7v9h-7z', map: 'M9 5L4 7v12l5-2 6 2 5-2V5l-5 2-6-2zM9 5v12M15 7v12', story: 'M4 20h16M6 20V9M10 20V9M14 20V9M18 20V9M3 9h18L12 4z', visit: 'M12 21s6-5.4 6-10.5a6 6 0 1 0-12 0C6 15.6 12 21 12 21zM12 8.5a2 2 0 1 0 0 4a2 2 0 0 0 0-4' };
   function tabs(m, on){
+    if (phone) return ptabs('explore');
     if (on === 'hl' || on === 'art') on = 'works';
     function t(id, label, href){ return '<a class="tab' + (on === id ? ' on" aria-current="page' : '') + '" href="' + href + '">' + ic(TI[id], 20, 1.5) + '<span>' + label + '</span></a>'; }
     var b = '#/' + m.id;
     return '<nav class="tabs" aria-label="' + esc(m.name) + '"><div class="tabs-in">' + t('works', 'Works', b) + (hasPlan(m) ? t('map', 'Map', b + '/~map') : '') + t('story', 'History', b + '/~story') + t('visit', 'Visit', b + '/~visit') + '</div></nav>';
   }
   function toggle(m, all){
+    if (phone) return '';
     return '<div class="toggle" role="group" aria-label="Which works to show"><a' + (all ? '' : ' class="on" aria-current="true"') + ' href="#/' + m.id + '">Essential works</a><a' + (all ? ' class="on" aria-current="true"' : '') + ' href="#/' + m.id + '/~rooms">All works</a></div>';
   }
   function counts(m){ var n = order(m).length, r = 0; m.floors.forEach(function(f){ r += f.rooms.length; }); return { works: n, rooms: r, seen: order(m).filter(function(o){ return isSeen(m.id, o.id); }).length }; }
@@ -757,7 +950,7 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
   /* ---------- museum ---------- */
   var SEEN = '<span class="seen-t">' + I.check + 'Seen</span>';
   function tone(m, id){ return m.works[id] && m.works[id].type === 'Painting' ? ' artwork-photo' : ''; }
-  function thumb(m, id){ return '<div class="ph' + tone(m, id) + '">' + imgTag(face(m, id), true, '') + '</div>'; }
+  function thumb(m, id){ if (phone) return mat(m, id, true); return '<div class="ph' + tone(m, id) + '">' + imgTag(face(m, id), true, '') + '</div>'; }
   function row(m, id){
     var w = m.works[id];
     return '<a class="row' + (isSeen(m.id, id) ? ' seen' : '') + '" href="#/' + m.id + '/' + id + '">' + (img(m, id) ? thumb(m, id) : frame(w.title, (order(m).filter(function(o){ return o.id === id; })[0] || { room: {} }).room.num || numeral(m))) +
@@ -765,6 +958,7 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
   }
   function numeral(m){ return ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][ROME.museums.filter(function(x){ return x.ready; }).indexOf(m)] || ''; }
   function head(m, on){
+    if (phone) return pbar('#/' + m.id, m.name) + '<div class="wrap page"><h1 tabindex="-1">All the works</h1><p class="sub">' + counts(m).works + ' works in ' + counts(m).rooms + ' rooms</p></div>' + ptabs('explore');
     var k = counts(m), o = (window.ROME_HERO || {})[m.id], nth = numeral(m);
     return bar('#/', 'All places') + '<section class="wrap mus"><div><h1 tabindex="-1">' + esc(m.name) + '</h1><p class="facts">' + (m.roomCount || k.rooms) + ' rooms \u00b7 ' + (highlights(m).length ? highlights(m).length + ' essential works \u00b7 ' : '') + k.works + ' in all' + ((HL[m.id] || {}).time ? ' \u00b7 ' + esc(HL[m.id].time) : '') + '</p><p class="intro">' + esc(m.intro) + '</p>' +
       tickets(m) + '<div class="prog"><span>' + k.seen + ' of ' + k.works + ' seen</span><div><b style="width:' + (100 * k.seen / k.works).toFixed(1) + '%"></b></div></div></div>' +
@@ -889,6 +1083,232 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
     if (state.zone && state.zone.indexOf(m.id + ':') === 0) show(state.zone.slice(m.id.length + 1));
   }
 
+  /* ---------- phones: the app's layout. Explore, My visit and Saved, one main action at a time.
+     Computers and tablets never come in here. Same data, same addresses, same record of what you've seen. ---------- */
+  var PQ = window.matchMedia('(max-width:639px),(max-height:500px) and (pointer:coarse)'), phone = PQ.matches, VISITS = window.ROME_VISITS || {};
+  var VK = 'museamo-visit-v1', SK = 'museamo-saved-v1', trail = [], askInstall = null;
+  var PI = { explore: 'M12 3l9 4-9 4-9-4 9-4zM5 11v7M10 13v6M14 13v6M19 11v7M3 21h18', visit: 'M6 21V4M6 4h11l-2.5 4L17 12H6', saved: 'M6 3h12v18l-6-4.5L6 21z', back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', check: 'M5 12.5l4.5 4.5L19 7.5', close: 'M5 5l14 14M19 5L5 19',
+    map: 'M9 5L4 7v12l5-2 6 2 5-2V5l-5 2-6-2zM9 5v12M15 7v12', zoom: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4', out: 'M8 16L18 6M10 6h8v8', undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3' };
+  function pi(n, s, w){ return ic(PI[n], s || 24, w || 1.7); }
+  function setPhone(){ phone = PQ.matches; document.documentElement.classList.toggle('phone', phone); }
+  setPhone();
+
+  /* what the phone remembers */
+  function load(k, d){ try { return JSON.parse(localStorage.getItem(k)) || d; } catch(e){ return d; } }
+  function keep(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  function stopsOf(id){ return (VISITS[id] || { stops: [] }).stops; }
+  function stopOf(m, id){ return stopsOf(m.id).filter(function(s){ return s.id === id; })[0] || null; }
+  function visitNow(){
+    var v = load(VK, null), st = v && stopsOf(v.placeId); if (!v || !st || !st.length) return null;
+    v.seen = v.seen || {}; v.skipped = v.skipped || {}; v.y = +v.y || 0; if (!st.some(function(s){ return s.id === v.at; })) v.at = st[0].id; return v;
+  }
+  function nextStop(v, from){ var st = stopsOf(v.placeId), i = Math.max(0, st.map(function(s){ return s.id; }).indexOf(from || v.at)); return st.slice(i).filter(function(s){ return !v.seen[s.id] && !v.skipped[s.id]; })[0] || null; }
+  function leftOf(v){ return stopsOf(v.placeId).filter(function(s){ return !v.seen[s.id]; }); }
+  function begin(id){ keep(VK, { placeId: id, at: stopsOf(id)[0].id, seen: {}, skipped: {}, y: 0 }); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){}); }
+  function savedNow(){ var s = load(SK, {}); return { works: s.works || [], places: s.places || [] }; }
+  function toggleSaved(kind, key){ var s = savedNow(), i = s[kind].indexOf(key); if (i < 0) s[kind].unshift(key); else s[kind].splice(i, 1); keep(SK, s); return i < 0; }
+  /* the written direction only holds if you're coming from the work before it */
+  function wayTo(v, to){
+    var st = stopsOf(v.placeId), ids = st.map(function(s){ return s.id; }), i = ids.indexOf(to.id), from = st[ids.indexOf(v.from || v.at)];
+    if (!i && !Object.keys(v.seen).length) return to.way;
+    if (i > 0 && from && st[i - 1].id === from.id) return to.way;
+    if (from && from.id !== to.id && from.room.id === to.room.id) return 'Same room. Turn round.';
+    return from && from.room.floor !== to.room.floor ? 'Go to the ' + floorName(v.placeId, to).toLowerCase() + '. The map shows you which room.' : 'Same floor. The map shows you which room.';
+  }
+  function floorName(pid, s){ return VISITS[pid].plan.filter(function(l){ return l.id === s.room.floor; })[0].name; }
+  function inRoom(s, a, b){ return s.room.num === 'H' ? b : a + s.room.num; }
+
+  /* pieces */
+  function pbtn(label, act, icon, quiet){ return '<button class="pbtn' + (quiet ? ' quiet' : '') + '" data-act="' + act + '"><span>' + esc(label) + '</span>' + (icon ? pi(icon, 20, 2) : '') + '</button>'; }
+  function plink(label, href, icon, out){ return '<a class="pquiet" href="' + esc(href) + '"' + (out ? ' target="_blank" rel="noopener"' : '') + '>' + (icon ? pi(icon, 20) : '') + '<span>' + esc(label) + '</span></a>'; }
+  function pquiet(label, act, icon){ return '<button class="pquiet" data-act="' + act + '">' + (icon ? pi(icon, 20) : '') + '<span>' + esc(label) + '</span></button>'; }
+  function ribbon(kind, key, what){ var on = savedNow()[kind].indexOf(key) > -1; return '<button class="pic-b rib' + (on ? ' on' : '') + '" data-act="save" data-kind="' + kind + '" data-key="' + esc(key) + '" aria-pressed="' + on + '" aria-label="Save ' + esc(what) + '">' + pi('saved') + '</button>'; }
+  function backBtn(up){ return '<button class="pic-b" data-act="back" data-up="' + esc(up) + '" aria-label="Back">' + pi('back') + '</button>'; }
+  function pbar(up, label){ return '<header class="pbar">' + backBtn(up || '#/') + '<span class="pbar-t">' + esc(label || '') + '</span><span class="pic-b"></span></header>'; }
+  function ptabs(on){
+    function t(id, label, href){ return '<a class="ptab' + (on === id ? ' on" aria-current="page' : '') + '" href="' + href + '">' + pi(id, 25, on === id ? 2 : 1.6) + '<span>' + label + '</span></a>'; }
+    return '<nav class="ptabs" aria-label="Museamo">' + t('explore', 'Explore', '#/') + t('visit', 'My visit', '#/~visit') + t('saved', 'Saved', '#/~saved') + '</nav>';
+  }
+  /* marble and plain bronze are shown in black and white. Coloured stone, gilding, mosaics and paint keep their colour. */
+  function stone(m, id){ var w = m.works[id]; return !!w && w.type !== 'Painting' && !/Staircase/.test(w.title) && /marble|bronze|stone|granite/i.test(w.medium) && !/mosaic|colour|paint|gild|red|stucco|architect|tufa/i.test(w.medium); }
+  function ppic(m, id){ var s = stopOf(m, id); return s && s.pic ? s.pic : img(m, id); }
+  function mono(m, id){ var s = stopOf(m, id); return !(s && s.pic) && stone(m, id) ? ' mono' : ''; }
+  function mat(m, id, small, alt){
+    var o = ppic(m, id); if (!o) return '<span class="mat none"><span>' + esc(m.works[id].title) + '</span></span>';
+    return '<span class="mat' + mono(m, id) + '"><img src="' + esc(small ? o.sm : o.src) + '" width="' + o.w + '" height="' + o.h + '" alt="' + esc(alt || '') + '"' + (small ? ' loading="lazy"' : '') + LOADED + '></span>';
+  }
+  function cover(m){ var o = img(m, m.cover); return '<span class="cov">' + (o ? '<img src="' + esc(o.sm) + '" alt="" loading="lazy"' + LOADED + '>' : '') + '</span>'; }
+  function prow(href, pic, title, lines, end){ return '<a class="prow" href="' + href + '">' + pic + '<span class="tx"><b>' + esc(title) + '</b>' + lines.filter(Boolean).map(function(l){ return '<small>' + l + '</small>'; }).join('') + '</span>' + (end ? '<span class="num">' + esc(end) + '</span>' : '') + '</a>'; }
+  function lead(m){ return m.id === 'borghese' ? 'proserpina' : null; }
+
+  /* ---------- Explore. The name, the line under it, the taglines and the counts are John's own words. ---------- */
+  function pExplore(){
+    var ready = ROME.museums.filter(function(m){ return m.ready; }), b = museum('borghese'), v = visitNow(), k = counts(b), rest = ready.filter(function(m){ return m !== b; });
+    return '<div class="view pv"><main class="pw"><h1 tabindex="-1" class="p-name">Museamo</h1><p class="p-motto">The great collections of Rome, one room at a time.</p>' +
+      '<a class="p-lead" href="#/borghese">' + mat(b, 'proserpina', false, 'Bernini\'s Rape of Proserpina') + '<h2>' + esc(b.name) + '</h2></a><p class="ui p-n">' + stopsOf('borghese').length + ' works in walking order, ' + esc(VISITS.borghese.time) + '</p>' +
+      pbtn(v ? 'Carry on with your visit' : 'Start visit', 'start', 'next') + '<div class="mid">' + plink('About this place and tickets', '#/borghese') + '</div>' +
+      '<section class="psec"><h2>More museums</h2>' + rest.map(function(m){ var c = counts(m); return prow('#/' + m.id, cover(m), m.name, [esc(m.tagline), c.works + ' works in ' + c.rooms + ' rooms' + (c.seen ? ', ' + c.seen + ' seen' : '')]); }).join('') + '</section>' + installTip() +
+      '<details class="credits"><summary>Photo credits</summary><ul>' + stopOf(b, 'proserpina').credits.slice(0, 1).map(function(c){ return '<li>The Rape of Proserpina: ' + pcredit(c) + '</li>'; }).join('') + rest.map(function(m){ return creditLi(m.name, img(m, m.cover)); }).join('') + '</ul></details></main>' + ptabs('explore') + '<div class="pad-b"></div></div>';
+  }
+  function standalone(){ return navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches; }
+  function installTip(){
+    if (standalone()) return ''; var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    if (!ios && !askInstall) return '<div id="tip"></div>';
+    return '<section class="psec" id="tip"><h2>Keep it on your home screen</h2><p class="ui">' + (ios ? 'Tap the Share button, then Add to Home Screen. It opens full screen, like an app.' : 'It opens full screen, like an app.') + '</p>' + (ios ? '' : pbtn('Add to home screen', 'install', '', true)) + '</section>';
+  }
+  window.addEventListener('beforeinstallprompt', function(e){ if (!phone) return; e.preventDefault(); askInstall = e; var t = document.getElementById('tip'); if (t) t.outerHTML = installTip(); });
+
+  /* ---------- one museum ---------- */
+  function pPlace(m){
+    var st = stopsOf(m.id), v = visitNow(), L = lead(m), o = (window.ROME_HERO || {})[m.id], k = counts(m), hs = highlights(m);
+    var list = st.length ? '<h2>Eight works, in walking order</h2>' + st.map(function(s){ return prow('#/' + m.id + '/' + s.id, mat(m, s.id, true), m.works[s.id].title, [esc(s.why)], s.room.num); }).join('')
+      : hs.length ? '<h2>Essential works</h2>' + hs.map(function(x){ var w = m.works[x.id]; return prow('#/' + m.id + '/' + x.id, mat(m, x.id, true), w.title, [esc((hl(m, x.id) || {}).why || w.lead)], x.room.num || ''); }).join('') : '';
+    return '<div class="view pv"><div class="p-top">' + (L ? mat(m, L, false, m.works[L].title) : o && o.src ? '<span class="p-hero"><img src="' + esc(o.src) + '" alt="' + esc(o.alt || m.name) + '"' + LOADED + (o.crop ? ' style="object-position:' + o.crop[0] + '% ' + o.crop[1] + '%"' : '') + '></span>' : '') +
+      '<div class="p-over">' + backBtn('#/') + ribbon('places', m.id, m.name) + '</div></div><main class="pw"><h1 tabindex="-1">' + esc(m.name) + '</h1><p class="p-text">' + esc(m.intro) + '</p>' + (st.length ? '<p class="ui off" data-offline="' + m.id + '"></p>' : '') +
+      '<section class="psec">' + list + '</section><section class="psec"><h2>The whole museum</h2><p class="ui">' + k.works + ' works in ' + k.rooms + ' rooms' + (k.seen ? ', ' + k.seen + ' seen' : '') + '</p>' + go('All the works, room by room', '#/' + m.id + '/~rooms') + (hasPlan(m) ? go('Floor plan', '#/' + m.id + '/~map') : '') + go('How it all got here', '#/' + m.id + '/~story') + '</section>' +
+      '<section class="psec"><h2>Before you go in</h2>' + (m.bookingNote ? '<p class="ui">' + esc(m.bookingNote) + '</p>' : '') + (m.ticketUrl ? '<a class="pbtn quiet" href="' + esc(m.ticketUrl) + '" target="_blank" rel="noopener"><span>Official tickets</span>' + pi('out', 20, 2) + '</a>' : '') +
+      m.visit.map(function(t){ return '<div class="p-fact"><h3>' + esc(t.title) + '</h3><p>' + esc(t.text) + '</p></div>'; }).join('') + '</section>' + (L ? '' : '<details class="credits"><summary>Photo credits</summary><ul>' + creditLi(m.name, o && o.by ? o : img(m, m.cover)) + '</ul></details>') + '</main>' +
+      (st.length ? '<div class="pact">' + pbtn(v && v.placeId === m.id ? 'Carry on with your visit' : 'Start visit', 'start', 'next') + '</div><div class="pad-a"></div>' : ptabs('explore') + '<div class="pad-b"></div>') + '</div>';
+  }
+  function go(label, href){ return '<a class="pgo" href="' + href + '"><span>' + esc(label) + '</span>' + pi('next', 20) + '</a>'; }
+
+  /* ---------- My visit ---------- */
+  function pVisit(){
+    var v = visitNow();
+    if (!v) return '<div class="view pv"><main class="pw"><h1 tabindex="-1" class="ruled">My visit</h1><p class="p-text">You haven\'t started a visit yet. The Galleria Borghese is ready: eight works, about two hours.</p><a class="pbtn" href="#/borghese"><span>Go to the Galleria Borghese</span>' + pi('next', 20, 2) + '</a></main>' + ptabs('visit') + '</div>';
+    var m = museum(v.placeId), st = stopsOf(m.id), n = nextStop(v), still = leftOf(v), h = '', f = '';
+    if (n){
+      var w = m.works[n.id], hall = n.room.num === 'H';
+      h = '<section class="p-next"><h1 tabindex="-1" aria-label="' + esc(inRoom(n, 'Room ', 'Entrance hall') + ', ' + floorName(m.id, n)) + '"><span>' + (hall ? 'Entrance' : 'Room') + '</span><b>' + (hall ? 'Hall' : esc(n.room.num)) + '</b><span class="fl">' + esc(floorName(m.id, n)) + '</span></h1><p class="p-way">' + esc(wayTo(v, n)) + '</p>' +
+        plink(inRoom(n, 'Show Room ', 'Show the hall') + (hall ? '' : '') + ' on the map', '#/~map/' + n.id, 'map') + '<a class="p-lead" href="#/' + m.id + '/' + n.id + '"><h2>' + esc(w.title) + '</h2><span class="ui">' + esc(w.artist) + '</span>' + mat(m, n.id, false, w.title + ' by ' + w.artist) + '</a>' + pquiet('Skip this one', 'skip:' + n.id) + '</section>';
+    } else if (still.length){
+      var one = still.length === 1;
+      h = '<section class="p-end"><h1 tabindex="-1">' + (one ? 'One work left' : still.length + ' works left') + '</h1><p>You\'ve reached the end of the route. ' + (one ? 'There\'s one work you haven\'t seen. Go back in for it, or stop here.' : 'These are the ones you haven\'t seen. Go back in for any of them, or stop here.') + '</p>' +
+        still.map(function(s){ return '<button class="prow" data-act="goback:' + s.id + '">' + mat(m, s.id, true) + '<span class="tx"><b>' + esc(m.works[s.id].title) + '</b><small>' + esc(m.works[s.id].artist) + '</small><small>' + esc(floorName(m.id, s)) + '</small></span><span class="num">' + esc(s.room.num) + '</span></button>'; }).join('') + pbtn(inRoom(still[0], 'Go back to Room ', 'Go back to the hall'), 'goback:' + still[0].id, 'next') + '</section>';
+    } else h = '<section class="p-end"><h1 tabindex="-1">You\'ve seen all eight</h1><p>If there\'s one you loved, go back and look again before you leave. It\'s the best way to remember it.</p>' + pquiet('Start this visit again', 'restart', 'undo') + '</section>';
+    var list = st.map(function(s, i){
+      var note = v.seen[s.id] ? '<i class="sn-ok">' + pi('check', 16, 2.2) + 'Seen</i>' : v.skipped[s.id] ? 'Skipped' : n && s.id === n.id ? '<strong>Next</strong>' : '', fl = !i || st[i - 1].room.floor !== s.room.floor ? '<p class="ui p-fl">' + esc(floorName(m.id, s)) + '</p>' : '';
+      return fl + prow('#/' + m.id + '/' + s.id, mat(m, s.id, true), m.works[s.id].title, [esc(m.works[s.id].artist), note], s.room.num);
+    }).join('');
+    return '<div class="view pv"><main class="pw"><p class="p-prog"><span>' + esc(m.name) + '</span><span>' + (st.length - still.length) + ' of ' + st.length + ' seen</span></p>' + h + '<section class="psec"><h2>The route</h2>' + list + '</section><p class="ui off" data-offline="' + m.id + '"></p></main>' +
+      (n ? '<div class="pact lifted"><a class="pbtn" href="#/' + m.id + '/' + n.id + '"><span>' + esc(inRoom(n, 'I\'m in Room ', 'I\'m in the hall')) + '</span>' + pi('next', 20, 2) + '</a></div><div class="pad-a"></div>' : '') + ptabs('visit') + '<div class="pad-b"></div></div>';
+  }
+
+  /* ---------- Saved ---------- */
+  function pSaved(){
+    var s = savedNow(), ws = '', ps = '';
+    s.works.forEach(function(key){ var k = key.split('/'), m = museum(k[0]), w = m && m.works[k[1]]; if (!w) return; var o = order(m).filter(function(x){ return x.id === k[1]; })[0];
+      ws += '<div class="pline">' + prow('#/' + key, mat(m, k[1], true), w.title, [esc(w.artist), esc(m.name + ', ' + roomLabel(o.room))]) + ribbon('works', key, w.title) + '</div>'; });
+    s.places.forEach(function(id){ var m = museum(id); if (m && m.ready) ps += '<div class="pline">' + prow('#/' + id, cover(m), m.name, [counts(m).works + ' works in ' + counts(m).rooms + ' rooms']) + ribbon('places', id, m.name) + '</div>'; });
+    return '<div class="view pv"><main class="pw"><h1 tabindex="-1" class="ruled">Saved</h1>' + (ws ? '<section><h2>Works</h2>' + ws + '</section>' : '') + (ps ? '<section><h2>Places</h2>' + ps + '</section>' : '') +
+      (ws || ps ? '' : '<p class="p-text">Nothing here yet. Tap the ribbon on a work or a place and you\'ll find it here when you want to come back to it.</p>') + '</main>' + ptabs('saved') + '<div class="pad-b"></div></div>';
+  }
+
+  /* ---------- the route map ---------- */
+  function pMap(id){
+    var v = visitNow(), pid = v ? v.placeId : 'borghese', m = museum(pid), st = stopsOf(pid), here = st.filter(function(s){ return s.id === id; })[0], seen = v ? v.seen : {};
+    var levels = VISITS[pid].plan.slice().sort(function(a, b){ return here ? (b.id === here.room.floor) - (a.id === here.room.floor) : 0; });
+    return '<div class="view pv"><main class="pw"><div class="p-maph"><div>' + (here ? '<h1 tabindex="-1">' + (here.room.num === 'H' ? 'Entrance <b>Hall</b>' : 'Room <b>' + esc(here.room.num) + '</b>') + '</h1><p class="ui">' + esc(m.works[here.id].title) + '</p>' : '<h1 tabindex="-1">' + esc(m.name) + '</h1>') + '</div><button class="pic-b" data-act="back" data-up="#/~visit" aria-label="Close the map">' + pi('close') + '</button></div>' +
+      levels.map(function(L){ return '<h2 class="p-lv">' + esc(L.name) + '</h2>' + pPlan(L, st, seen, here, m); }).join('') + '<p class="ui p-n">A schematic, not to scale. The numbers are the works on your route, shown in their room.</p></main></div>';
+  }
+  function pPlan(L, st, seen, here, m){
+    var vx = L.view[0], vy = L.view[1], vw = L.view[2], vh = L.view[3], hot = here && here.room.id, X = function(x){ return (100 * (x - vx) / vw).toFixed(2) + '%'; }, Y = function(y){ return (100 * (y - vy) / vh).toFixed(2) + '%'; };
+    var s = '<svg viewBox="' + L.view.join(' ') + '" aria-hidden="true">', t = '';
+    L.rooms.forEach(function(r){ s += '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="' + (r.id && r.id === hot ? '#1C1917' : r.open ? 'none' : '#FBF8F3') + '"/>'; });
+    L.rooms.forEach(function(r){ s += '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="none" stroke="#1C1917" stroke-width="5"' + (r.open ? ' stroke-dasharray="14 12"' : '') + '/>'; });
+    L.doors.forEach(function(d){ var hit = L.rooms.some(function(r){ return r.id && r.id === hot && d[0] >= r.x - 1 && d[0] <= r.x + r.w + 1 && d[1] >= r.y - 1 && d[1] <= r.y + r.h + 1; }); s += '<line x1="' + d[0] + '" y1="' + d[1] + '" x2="' + d[2] + '" y2="' + d[3] + '" stroke="' + (hit ? '#ECE5D9' : '#FBF8F3') + '" stroke-width="9"/>'; });
+    L.stairs.forEach(function(c){ s += '<g stroke="#1C1917" stroke-width="2.5" fill="none"><circle cx="' + c.x + '" cy="' + c.y + '" r="' + c.r + '"/><circle cx="' + c.x + '" cy="' + c.y + '" r="12"/>'; for (var j = 0; j < 12; j++){ var a = j * Math.PI / 6; s += '<line x1="' + (c.x + Math.cos(a) * 12).toFixed(1) + '" y1="' + (c.y + Math.sin(a) * 12).toFixed(1) + '" x2="' + (c.x + Math.cos(a) * c.r).toFixed(1) + '" y2="' + (c.y + Math.sin(a) * c.r).toFixed(1) + '"/>'; } s += '</g>'; });
+    L.rooms.forEach(function(r){
+      var mine = r.id ? st.filter(function(x){ return x.room.id === r.id; }) : [], on = r.id && r.id === hot;
+      if (r.num && r.num !== 'H') t += '<span class="rn' + (mine.length ? ' has' : '') + (on ? ' on' : '') + (r.w < 120 ? ' sm' : '') + '" style="left:' + X(r.x + r.w / 2) + ';top:' + (mine.length ? 'calc(' + Y(r.y) + ' + 17px)' : Y(r.y + r.h / 2)) + '">' + esc(r.num) + '</span>';
+      mine.forEach(function(x, i){ var cur = here && x.id === here.id; t += '<a class="pp' + (cur ? ' on' : seen[x.id] ? ' done' : '') + '" href="#/' + m.id + '/' + x.id + '" aria-label="' + esc(x.n + ', ' + m.works[x.id].title + ', Room ' + x.room.num + (seen[x.id] ? ', seen' : '')) + '" style="left:calc(' + X(r.x + r.w / 2) + ' + ' + (i - (mine.length - 1) / 2) * 34 + 'px);top:calc(' + Y(r.y) + ' + 43px)"><span>' + x.n + '</span></a>'; });
+    });
+    L.labels.forEach(function(l){ t += '<span class="pl-t" style="left:' + X(l.x) + ';top:' + Y(l.y) + '">' + esc(l.t.charAt(0) + l.t.slice(1).toLowerCase()) + '</span>'; });
+    return '<div class="p-plan" style="aspect-ratio:' + vw + '/' + vh + '">' + s + '</svg>' + t + '</div>';
+  }
+
+  /* ---------- one work ---------- */
+  function pcredit(c){ return esc(c.by) + ', ' + (c.licurl ? '<a href="' + esc(c.licurl) + '" target="_blank" rel="noopener">' + esc(c.lic) + '</a>' : esc(c.lic)) + ', via <a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.via) + '</a>. ' + esc(c.edits) + '.' + (/SA/.test(c.lic) ? ' Our edited version is under the same licence.' : ''); }
+  function pWork(m, id){
+    var w = m.works[id], o = order(m).filter(function(x){ return x.id === id; })[0], s = stopOf(m, id), pic = ppic(m, id), spots = spotsOf(m, id), num = o.room.num, looks = '';
+    w.look.forEach(function(l, n){
+      var own = s && s.look && s.look[n], shot = own ? '<span class="sq"><img src="' + esc(own.src) + '" alt="" loading="lazy"' + LOADED + '></span>' : !(s && s.pic) && spots[n] ? '<span class="sq' + mono(m, id) + '">' + cropTag(img(m, id), tile(spots[n]), 1, true) + '</span>' : '';
+      looks += shot ? '<button class="p-look" data-act="look:' + n + '" aria-label="' + esc(l) + ' See it close up">' + shot + '<span>' + esc(l) + '</span></button>' : '<p class="p-word">' + esc(l) + '</p>';
+    });
+    return '<div class="view pv work-p"><header class="pbar">' + backBtn('#/' + m.id) + '<a class="pbar-t" href="' + (s ? '#/~map/' + id : '#/' + m.id + '/@' + o.room.id) + '">' + (num ? '<b>Room</b> <span class="num">' + esc(num) + '</span> ' : '<b>' + esc(o.room.name) + '</b> ') + (num ? '<small>' + esc(o.floor.name) + '</small>' : '') + '</a>' + ribbon('works', m.id + '/' + id, w.title) + '</header>' +
+      '<main><div class="pw p-title"><h1 tabindex="-1">' + esc(w.title) + '</h1><p class="ui">' + esc(w.artist) + '</p>' + (s ? '<p class="p-for"><b>Look for</b> ' + esc(s.lookFor) + '</p>' : '') + '</div>' +
+      (pic ? '<button class="p-pic' + mono(m, id) + '" data-act="zoom" aria-label="' + esc(w.title + ' by ' + w.artist + '. Zoom in') + '"><img src="' + esc(pic.src) + '" width="' + pic.w + '" height="' + pic.h + '" alt="' + esc(w.title + ' by ' + w.artist) + '" fetchpriority="high"' + LOADED + '><span class="p-zoom">' + pi('zoom', 20) + 'Zoom in</span></button>' : '<div class="p-none">Picture to come</div>') +
+      '<div class="pw"><p class="ui p-n">' + esc(w.date.replace(/^./, function(c){ return c.toUpperCase(); }) + '. ' + low(w.medium).replace(/^./, function(c){ return c.toUpperCase(); }) + '.') + '</p>' + (w.roomNote ? '<p class="ui p-warn">' + esc(w.roomNote) + '</p>' : '') + '<p class="p-text">' + esc(w.lead) + '</p>' + (looks ? '<section class="psec"><h2>Look closer</h2>' + looks + '</section>' : '') +
+      '<section class="psec"><h2>The story</h2>' + w.facts.map(function(f){ return '<div class="p-fact">' + (f.k === 'The story' ? '' : '<h3>' + esc(f.k) + '</h3>') + '<p>' + esc(f.t) + '</p></div>'; }).join('') + '</section>' +
+      (s && s.credits ? '<div class="p-cred">' + s.credits.map(function(c){ return '<p>' + esc(c['for']) + ': ' + pcredit(c) + '</p>'; }).join('') + '</div>' : pic ? '<div class="p-cred"><p>Photograph: ' + creditText(pic) + (mono(m, id) ? '. Shown in black and white' : '') + '.</p></div>' : '') + '</div></main><div class="pact" id="pact" aria-live="polite">' + pAct(m, id) + '</div><div class="pad-a tall"></div></div>';
+  }
+  /* one main action at a time: first mark it, then move on */
+  function pAct(m, id){
+    var s = stopOf(m, id), v = visitNow(), on = !!(v && v.placeId === m.id && s), done = s ? on && !!v.seen[id] : isSeen(m.id, id), ord = order(m), i = ord.map(function(o){ return o.id; }).indexOf(id), nx = ord[i + 1];
+    if (!done) return '<div class="pact-l"><span class="ui">' + (s ? 'Work ' + s.n + ' of ' + stopsOf(m.id).length : 'Work ' + (i + 1) + ' of ' + ord.length) + '</span>' + (on ? pquiet('Skip for now', 'skipnow') : !s && nx ? plink('Next work', '#/' + m.id + '/' + nx.id) : '') + '</div>' + pbtn('Mark as seen', 'seen', 'check');
+    var h = '<div class="pact-l"><span class="ok">' + pi('check', 20, 2.2) + 'Seen</span>' + pquiet('Undo', 'seen') + '</div>';
+    if (!s) return h + (nx ? '<a class="pbtn" href="#/' + m.id + '/' + nx.id + '"><span>' + esc('Next work' + (nx.room.num ? ', Room ' + nx.room.num : '')) + '</span>' + pi('next', 20, 2) + '</a>' : '<a class="pbtn" href="#/' + m.id + '"><span>Back to the museum</span></a>');
+    var n = nextStop(v, id), rest = leftOf(v).length;
+    return h + pbtn(n ? inRoom(n, 'Next stop, Room ', 'Next stop, the hall') : rest ? (rest === 1 ? 'See the one you missed' : 'See the ' + rest + ' you missed') : 'Finish the visit', 'tovisit', 'next');
+  }
+
+  /* ---------- does the visit work without internet yet? It says so plainly. ---------- */
+  function visitPics(pid){ var m = museum(pid), out = []; stopsOf(pid).forEach(function(s){ var p = ppic(m, s.id); if (p){ out.push(p.sm, p.src); if (p.big) out.push(p.big); } (s.look || []).forEach(function(l){ if (l) out.push(l.src); }); }); return out; }
+  var offT = 0;
+  function offline(){
+    clearTimeout(offT); var els = app.querySelectorAll('[data-offline]'); if (!els.length || !('caches' in window) || !navigator.serviceWorker) return;
+    var want = visitPics(els[0].getAttribute('data-offline'));
+    caches.open('museamo-img').then(function(c){ return c.keys(); }).then(function(ks){
+      var have = {}; ks.forEach(function(k){ have[new URL(k.url).pathname.split('/').slice(-2).join('/')] = 1; });
+      var n = want.filter(function(p){ return have[p]; }).length, ok = n === want.length && !!navigator.serviceWorker.controller;
+      [].forEach.call(els, function(e){ e.innerHTML = ok ? pi('check', 20, 2.2) + '<span>Saved on this phone. The whole visit works without internet.</span>' : '<span>' + (navigator.onLine === false ? 'Not all saved yet. Connect to the internet to finish.' : 'Saving the visit for offline, ' + n + ' of ' + want.length + ' pictures') + '</span>'; });
+      if (!ok) offT = setTimeout(offline, 1200);
+    }).catch(function(){});
+  }
+
+  /* ---------- which screen, and what a tap does ---------- */
+  function phoneView(m, s, p){
+    if (p[0] === '~visit') return [pVisit(), 'My visit']; if (p[0] === '~saved') return [pSaved(), 'Saved']; if (p[0] === '~map') return [pMap(p[1]), 'Map'];
+    if (!m) return [pExplore(), 'Museamo'];
+    if (m.works[s]) return [pWork(m, s), m.works[s].title];
+    if (s === '~rooms' || s.charAt(0) === '@' || s === '~story' || s === '~visit' || (s === '~map' && hasPlan(m))) return null;   /* these keep the site's own page, in the phone's clothes */
+    return [pPlace(m), m.name];
+  }
+  function phoneShown(hash, m, s){
+    if (!phone) return;
+    var back = trail.length > 1 && trail[trail.length - 2] === hash; if (back) trail.pop(); else if (trail[trail.length - 1] !== hash) trail.push(hash);
+    var v = visitNow();
+    if (m && s && stopOf(m, s) && v && v.placeId === m.id && v.at !== s){ var was = nextStop(v); v.at = s; delete v.from; var is = nextStop(v); if ((was && was.id) !== (is && is.id)) v.y = 0; keep(VK, v); }
+    if (s.charAt(0) !== '@') window.scrollTo(0, hash === '~visit' ? (v ? v.y : 0) : back ? (state.scroll[hash] || 0) : 0);
+    offline();
+  }
+  var yT = 0;
+  window.addEventListener('scroll', function(){ if (!phone || current !== '~visit') return; clearTimeout(yT); yT = setTimeout(function(){ var v = visitNow(); if (v && current === '~visit'){ v.y = Math.max(0, Math.round(window.scrollY)); keep(VK, v); } }, 250); }, { passive: true });
+  function to(h){ if (location.hash === h) route(); else location.hash = h; }
+  app.addEventListener('click', function(e){
+    var b = e.target.closest('[data-act]'); if (!b || !phone) return;
+    var a = b.getAttribute('data-act').split(':'), p = (current || '').split('/'), m = museum(p[0]), id = p[1], v = visitNow();
+    if (a[0] === 'back'){ if (trail.length > 1) history.back(); else to(b.getAttribute('data-up')); }
+    else if (a[0] === 'start'){ var pid = m ? m.id : 'borghese'; if (!v || v.placeId !== pid) begin(pid); to('#/~visit'); }
+    else if (a[0] === 'restart'){ begin(v.placeId); route(); }
+    else if (a[0] === 'skip' || a[0] === 'skipnow'){ var k = a[1] || id; v.at = k; delete v.from; v.skipped[k] = 1; v.y = 0; keep(VK, v); to('#/~visit'); }
+    else if (a[0] === 'goback'){ v.from = v.from || v.at; v.at = a[1]; delete v.skipped[a[1]]; v.y = 0; keep(VK, v); route(); }
+    else if (a[0] === 'tovisit'){ v.y = 0; keep(VK, v); to('#/~visit'); }
+    else if (a[0] === 'seen'){
+      if (stopOf(m, id)){ if (!v || v.placeId !== m.id){ begin(m.id); v = visitNow(); } v.at = id; delete v.from; v.y = 0; if (v.seen[id]) delete v.seen[id]; else { v.seen[id] = 1; delete v.skipped[id]; } keep(VK, v); if (isSeen(m.id, id) !== !!v.seen[id]) toggleSeen(m.id, id); }
+      else toggleSeen(m.id, id);
+      document.getElementById('pact').innerHTML = pAct(m, id); var f = document.querySelector('#pact .pbtn'); if (f) f.focus({ preventScroll: true });
+    }
+    else if (a[0] === 'save'){ var on = toggleSaved(b.getAttribute('data-kind'), b.getAttribute('data-key')); if (current === '~saved') route(); else { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } }
+    else if (a[0] === 'zoom' || a[0] === 'look') viewer.classList.toggle('mono', !!mono(m, id));
+    if (a[0] === 'zoom') openViewer(ppic(m, id), m.works[id].title, null, '', b);
+    else if (a[0] === 'look'){ var s = stopOf(m, id), own = s && s.look && s.look[+a[1]], cap = m.works[id].look[+a[1]]; if (own) openViewer(own, m.works[id].title, null, cap, b); else openViewer(img(m, id), m.works[id].title, spotsOf(m, id)[+a[1]], cap, b); }
+    else if (a[0] === 'install' && askInstall){ askInstall.prompt(); askInstall = null; var t = document.getElementById('tip'); if (t) t.outerHTML = '<div id="tip"></div>'; }
+  });
+  /* the phone's own Back button closes the zoom instead of leaving the page */
+  window.addEventListener('popstate', function(){ if (v.h){ v.h = 0; closeViewer(); } });
+  PQ.addEventListener('change', function(){ setPhone(); route(); });
+
   /* ---------- artwork ---------- */
   function seenLabel(on){ return on ? I.check + '<span>Seen</span>' : '<span>Mark as seen</span>'; }
   function workView(m, id){
@@ -937,7 +1357,9 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
     current = hash;
     closeViewer(true); document.body.style.overflow = '';
     var html, title = 'Museamo', list = !m || !p[1] || p[1] === '~rooms', s = p[1] || '';
-    if (!m) html = home();
+    var pv = phone ? phoneView(m, s, p) : null;
+    if (pv){ html = pv[0]; title = pv[1]; }
+    else if (!m) html = home();
     else {
       title = m.name;
       if (!s) html = museumView(m);
@@ -957,6 +1379,7 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
     /* moving between tabs of one museum: keep the tabs where they were instead of replaying the header */
     var wp = was.split('/'), tb = app.querySelector('.tabs');
     if (m && booted && wp[0] === m.id && list && (!wp[1] || wp[1].charAt(0) === '~') && !state.scroll[hash] && tb){ var a = app.querySelector('main'); window.scrollTo(0, a.getBoundingClientRect().top + window.scrollY - app.querySelector('.bar').offsetHeight - (getComputedStyle(tb).position === 'sticky' ? tb.offsetHeight : 0)); }
+    phoneShown(hash, m, s);
     bind(m, s); wingSync();
     if (s === '~map') bindMap(m); else if (!(m && m.works[s])) state.zone = null;
     if (m && wp[0] === m.id && wp[1] && m.works[wp[1]]){
@@ -984,7 +1407,7 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
 
   /* ---------- zoom viewer: tap, pinch, buttons, wheel or keys ---------- */
   var viewer = document.getElementById('viewer'), vimg = viewer.querySelector('img'), sc = viewer.querySelector('.scroller'), vcap = viewer.querySelector('.vcap');
-  var vin = document.getElementById('vin'), vout = document.getElementById('vout'), vx = document.getElementById('vx'), v = { z: 1, max: 6, o: null, from: null };
+  var vin = document.getElementById('vin'), vout = document.getElementById('vout'), vx = document.getElementById('vx'), v = { z: 1, max: 6, o: null, from: null, h: 0 };
   function fit(){ var ch = vcap.hidden ? 0 : vcap.offsetHeight; sc.style.bottom = ch + 'px'; return Math.min(sc.clientWidth / v.o.w, sc.clientHeight / v.o.h); }
   /* keep the picture point (fx, fy) under the screen point (cx, cy) */
   function setZ(z, fx, fy, cx, cy){
@@ -999,12 +1422,14 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
     v.o = o; v.from = from; v.max = Math.max(6, sp ? sp[2] * 1.5 : 0); vimg.src = o.src; vimg.alt = alt; vcap.textContent = cap || ''; vcap.hidden = !cap;
     if (o.big){ var hi = new Image(); hi.onload = function(){ if (v.o === o) vimg.src = o.big; }; hi.src = o.big; }
     viewer.classList.add('open'); document.body.style.overflow = 'hidden'; app.setAttribute('inert', '');
+    if (phone){ history.pushState({ zoom: 1 }, ''); v.h = 1; }
     if (sp) setZ(sp[2], sp[0] / 100, sp[1] / 100, sc.clientWidth / 2, sc.clientHeight / 2); else setZ(1, .5, .5, 0, 0);
     vx.focus({ preventScroll: true });
   }
   function closeViewer(quiet){
     if (!viewer.classList.contains('open')) return;
     viewer.classList.remove('open'); document.body.style.overflow = ''; app.removeAttribute('inert'); v.o = null;
+    if (v.h){ v.h = 0; if (!quiet) history.back(); }
     if (!quiet && v.from) v.from.focus({ preventScroll: true }); v.from = null;
   }
   vx.addEventListener('click', function(){ closeViewer(); });
@@ -1051,13 +1476,15 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
   if ('serviceWorker' in navigator){
     var sw = navigator.serviceWorker, had = !!sw.controller, used = false, stale = false;
     ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function(t){ window.addEventListener(t, function(){ used = true; }, { passive: true, once: true }); });
-    var fill = function(){ sw.ready.then(function(r){ if (r.active) r.active.postMessage('fill'); }); };
+    var fill = function(){ sw.ready.then(function(r){ if (r.active) r.active.postMessage({ fill: 1, phone: phone, first: phone ? visitPics('borghese') : [] }); }); };
     sw.addEventListener('controllerchange', function(){ if (had && !stale){ stale = true; if (!used) location.reload(); } else fill(); had = true; });
     window.addEventListener('hashchange', function(){ if (stale) location.reload(); });
     window.addEventListener('load', function(){ sw.register('sw.js', { updateViaCache: 'none' }).then(function(r){ fill(); document.addEventListener('visibilitychange', function(){ if (!document.hidden) r.update().catch(function(){}); }); }).catch(function(){}); });
   }
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('hashchange', route);
+  /* on a phone, opening Museamo in the middle of a visit takes you straight back to it */
+  if (phone && !location.hash.replace(/^#\/?/, '')){ var mid = visitNow(); if (mid && leftOf(mid).length && (Object.keys(mid.seen).length || Object.keys(mid.skipped).length)) history.replaceState(null, '', '#/~visit'); }
   route();
 })();
 
