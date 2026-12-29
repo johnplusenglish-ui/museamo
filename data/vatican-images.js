@@ -9,7 +9,9 @@ window.ROME_IMAGES.vatican = {
   "h": 1493,
   "lic": "CC BY-SA 4.0",
   "by": "Alvesgaspar",
-  "page": "https://commons.wikimedia.org/wiki/File:Cortile_della_Pigna_(Vatican_Museums)_September_2015-1.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Cortile_della_Pigna_(Vatican_Museums)_September_2015-1.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "edits": "resized"
  },
  "inside": {
   "src": "img/va-inside-m.jpg",
@@ -18,7 +20,9 @@ window.ROME_IMAGES.vatican = {
   "h": 704,
   "lic": "CC BY-SA 4.0",
   "by": "Alvesgaspar",
-  "page": "https://commons.wikimedia.org/wiki/File:Galleria_delle_carte_geografiche_(Vatican_Museums)_September_2015-1a.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Galleria_delle_carte_geografiche_(Vatican_Museums)_September_2015-1a.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "edits": "resized"
  },
  "stefaneschi": {
   "src": "img/va-stefaneschi-m.jpg",
@@ -26,8 +30,9 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 841,
   "lic": "Public domain",
-  "by": "Giotto",
-  "page": "https://commons.wikimedia.org/wiki/File:Giotto._The_Stefaneschi_Triptych_(recto)_c.1330_220x245cm._Pinacoteca,_Vatican..jpg"
+  "by": "Eugene a",
+  "page": "https://commons.wikimedia.org/wiki/File:Giotto._The_Stefaneschi_Triptych_(recto)_c.1330_220x245cm._Pinacoteca,_Vatican..jpg",
+  "edits": "resized"
  },
  "melozzo": {
   "src": "img/va-melozzo-m.jpg",
@@ -35,8 +40,9 @@ window.ROME_IMAGES.vatican = {
   "w": 779,
   "h": 1005,
   "lic": "Public domain",
-  "by": "Melozzo da Forlì",
-  "page": "https://commons.wikimedia.org/wiki/File:Da_Forli_-_Angel_With_Lute_fragment.jpg"
+  "by": "Rdsmith4",
+  "page": "https://commons.wikimedia.org/wiki/File:Da_Forli_-_Angel_With_Lute_fragment.jpg",
+  "edits": "resized"
  },
  "foligno": {
   "src": "img/va-foligno-m.jpg",
@@ -45,7 +51,8 @@ window.ROME_IMAGES.vatican = {
   "h": 1438,
   "lic": "Public domain",
   "by": "Bradley Weber",
-  "page": "https://commons.wikimedia.org/wiki/File:Madonna_of_Foligno_-_Raphael_(8590568151).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Madonna_of_Foligno_-_Raphael_(8590568151).jpg",
+  "edits": "resized"
  },
  "transfig": {
   "src": "img/va-transfig-m.jpg",
@@ -53,8 +60,9 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 1447,
   "lic": "Public domain",
-  "by": "Raphael",
-  "page": "https://commons.wikimedia.org/wiki/File:Transfiguration_Raphael.jpg"
+  "by": "Thuresson",
+  "page": "https://commons.wikimedia.org/wiki/File:Transfiguration_Raphael.jpg",
+  "edits": "resized"
  },
  "jerome": {
   "src": "img/va-jerome-m.jpg",
@@ -62,8 +70,9 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 1358,
   "lic": "Public domain",
-  "by": "Leonardo da Vinci",
-  "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Saint_Jerome.jpg"
+  "by": "Premeditated Chaos",
+  "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Saint_Jerome.jpg",
+  "edits": "resized"
  },
  "entomb": {
   "src": "img/va-entomb-m.jpg",
@@ -71,8 +80,9 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 1426,
   "lic": "Public domain",
-  "by": "Caravaggio",
-  "page": "https://commons.wikimedia.org/wiki/File:The_Entombment_of_Christ-Caravaggio_(c.1602-3).jpg"
+  "by": "Masur",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Entombment_of_Christ-Caravaggio_(c.1602-3).jpg",
+  "edits": "resized"
  },
  "pigna": {
   "src": "img/va-pigna-m.jpg",
@@ -81,7 +91,9 @@ window.ROME_IMAGES.vatican = {
   "h": 1441,
   "lic": "CC BY-SA 4.0",
   "by": "Alvesgaspar",
-  "page": "https://commons.wikimedia.org/wiki/File:Cortile_della_Pigna_(Vatican_Museums)_September_2015-2.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Cortile_della_Pigna_(Vatican_Museums)_September_2015-2.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "edits": "resized"
  },
  "djedmut": {
   "src": "img/va-djedmut-m.jpg",
@@ -90,7 +102,9 @@ window.ROME_IMAGES.vatican = {
   "h": 620,
   "lic": "CC0",
   "by": "Wilfredo Rodríguez",
-  "page": "https://commons.wikimedia.org/wiki/File:Sarcophagus_of_Djedmut.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Sarcophagus_of_Djedmut.jpg",
+  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "edits": "resized"
  },
  "antinous": {
   "src": "img/va-antinous-m.jpg",
@@ -99,7 +113,8 @@ window.ROME_IMAGES.vatican = {
   "h": 1440,
   "lic": "Public domain",
   "by": "Gary Todd",
-  "page": "https://commons.wikimedia.org/wiki/File:Statue_of_Antinous_(Emperor_Hadrian%27s_Lover)_as_Egyptian_God_Osiris_(48465215907).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Statue_of_Antinous_(Emperor_Hadrian%27s_Lover)_as_Egyptian_God_Osiris_(48465215907).jpg",
+  "edits": "resized"
  },
  "tuya": {
   "src": "img/va-tuya-m.jpg",
@@ -108,7 +123,9 @@ window.ROME_IMAGES.vatican = {
   "h": 1476,
   "lic": "CC BY 2.0",
   "by": "Richard Mortel",
-  "page": "https://commons.wikimedia.org/wiki/File:Statue_of_the_Queen_Tuya,_reign_of_Ramses_II,_13th_cent._BCE,_Vatican_Museums_(2)_(48759576697).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Statue_of_the_Queen_Tuya,_reign_of_Ramses_II,_13th_cent._BCE,_Vatican_Museums_(2)_(48759576697).jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "edits": "resized"
  },
  "augustus": {
   "src": "img/va-augustus-m.jpg",
@@ -117,7 +134,8 @@ window.ROME_IMAGES.vatican = {
   "h": 1440,
   "lic": "Public domain",
   "by": "Till Niermann",
-  "page": "https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg",
+  "edits": "resized"
  },
  "nile": {
   "src": "img/va-nile-m.jpg",
@@ -126,7 +144,8 @@ window.ROME_IMAGES.vatican = {
   "h": 640,
   "lic": "Public domain",
   "by": "Daderot",
-  "page": "https://commons.wikimedia.org/wiki/File:The_Nile,_inv._2300_-_Braccio_Nuovo,_Museo_Chiaramonti_-_Vatican_Museums_-_DSC00913.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:The_Nile,_inv._2300_-_Braccio_Nuovo,_Museo_Chiaramonti_-_Vatican_Museums_-_DSC00913.jpg",
+  "edits": "resized"
  },
  "apoxy": {
   "src": "img/va-apoxy-m.jpg",
@@ -135,7 +154,8 @@ window.ROME_IMAGES.vatican = {
   "h": 2240,
   "lic": "Public domain",
   "by": "Marie-Lan Nguyen",
-  "page": "https://commons.wikimedia.org/wiki/File:Apoxyomenos_Pio-Clementino_Inv1185.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Apoxyomenos_Pio-Clementino_Inv1185.jpg",
+  "edits": "resized"
  },
  "apollo": {
   "src": "img/va-apollo-m.jpg",
@@ -144,7 +164,9 @@ window.ROME_IMAGES.vatican = {
   "h": 1442,
   "lic": "CC BY-SA 4.0",
   "by": "Alvesgaspar",
-  "page": "https://commons.wikimedia.org/wiki/File:Apollo_del_Belvedere_(Vatican_Museums)_September_2015-1.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Apollo_del_Belvedere_(Vatican_Museums)_September_2015-1.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "edits": "resized"
  },
  "laocoon": {
   "src": "img/va-laocoon-m.jpg",
@@ -153,7 +175,9 @@ window.ROME_IMAGES.vatican = {
   "h": 1043,
   "lic": "CC0",
   "by": "Wilfredo Rodríguez",
-  "page": "https://commons.wikimedia.org/wiki/File:Laoco%C3%B6n_and_his_sons_group.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Laoco%C3%B6n_and_his_sons_group.jpg",
+  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "edits": "resized"
  },
  "perseus": {
   "src": "img/va-perseus-m.jpg",
@@ -162,7 +186,8 @@ window.ROME_IMAGES.vatican = {
   "h": 1098,
   "lic": "Public domain",
   "by": "Marie-Lan Nguyen",
-  "page": "https://commons.wikimedia.org/wiki/File:Perseus_Canova_Pio-Clementino_Inv969.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Perseus_Canova_Pio-Clementino_Inv969.jpg",
+  "edits": "resized"
  },
  "animals": {
   "src": "img/va-animals-m.jpg",
@@ -171,7 +196,8 @@ window.ROME_IMAGES.vatican = {
   "h": 640,
   "lic": "Public domain",
   "by": "Daderot",
-  "page": "https://commons.wikimedia.org/wiki/File:Sala_degli_animali_-_Museo_Pio-Clementino_-_Vatican_Museums_-_DSC00984.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Sala_degli_animali_-_Museo_Pio-Clementino_-_Vatican_Museums_-_DSC00984.jpg",
+  "edits": "resized"
  },
  "ariadne": {
   "src": "img/va-ariadne-m.jpg",
@@ -180,7 +206,9 @@ window.ROME_IMAGES.vatican = {
   "h": 640,
   "lic": "CC BY-SA 4.0",
   "by": "Fabrizio Garrisi",
-  "page": "https://commons.wikimedia.org/wiki/File:Arianna_addormentata,_II_sec._-FG.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Arianna_addormentata,_II_sec._-FG.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "edits": "resized"
  },
  "torso": {
   "src": "img/va-torso-m.jpg",
@@ -189,7 +217,9 @@ window.ROME_IMAGES.vatican = {
   "h": 1284,
   "lic": "CC BY-SA 3.0",
   "by": "Emiliovillegas24",
-  "page": "https://commons.wikimedia.org/wiki/File:Belvedere_Torso_Musei_Vaticani_(cropped).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Belvedere_Torso_Musei_Vaticani_(cropped).jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "edits": "resized"
  },
  "hercules": {
   "src": "img/va-hercules-m.jpg",
@@ -198,7 +228,9 @@ window.ROME_IMAGES.vatican = {
   "h": 1659,
   "lic": "CC BY-SA 4.0",
   "by": "Livio Andronico",
-  "page": "https://commons.wikimedia.org/wiki/File:Hercules_bronze_in_the_Vatican_Museums.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Hercules_bronze_in_the_Vatican_Museums.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "edits": "resized"
  },
  "basin": {
   "src": "img/va-basin-m.jpg",
@@ -207,7 +239,9 @@ window.ROME_IMAGES.vatican = {
   "h": 640,
   "lic": "CC BY 4.0",
   "by": "SRP1998",
-  "page": "https://commons.wikimedia.org/wiki/File:Vatican_Museums_-_porphyry_basin_in_the_Sala_Rotonda.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Vatican_Museums_-_porphyry_basin_in_the_Sala_Rotonda.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "edits": "resized"
  },
  "helena": {
   "src": "img/va-helena-m.jpg",
@@ -216,7 +250,9 @@ window.ROME_IMAGES.vatican = {
   "h": 640,
   "lic": "CC BY-SA 4.0",
   "by": "Burkhard Mücke",
-  "page": "https://commons.wikimedia.org/wiki/File:Sarcophagus_of_Helena_in_Vatikan.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Sarcophagus_of_Helena_in_Vatikan.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "edits": "resized"
  },
  "constantia": {
   "src": "img/va-constantia-m.jpg",
@@ -225,7 +261,9 @@ window.ROME_IMAGES.vatican = {
   "h": 640,
   "lic": "CC BY 2.0",
   "by": "Richard Mortel",
-  "page": "https://commons.wikimedia.org/wiki/File:Sarcophagus_of_Constantia,_4th_cent.,_Vatican_Museums_(48759142503).jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Sarcophagus_of_Constantia,_4th_cent.,_Vatican_Museums_(48759142503).jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "edits": "resized"
  },
  "candelabra": {
   "src": "img/va-candelabra-m.jpg",
@@ -234,7 +272,9 @@ window.ROME_IMAGES.vatican = {
   "h": 720,
   "lic": "CC BY-SA 2.0",
   "by": "Bryan McDonald",
-  "page": "https://commons.wikimedia.org/wiki/File:Gallery_of_the_Candelabra_in_the_Vatican_on_June_5,_2009.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Gallery_of_the_Candelabra_in_the_Vatican_on_June_5,_2009.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "edits": "resized"
  },
  "resurrection": {
   "src": "img/va-resurrection-m.jpg",
@@ -242,8 +282,9 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 564,
   "lic": "Public domain",
-  "by": "Workshop of Pieter van Aelst",
-  "page": "https://commons.wikimedia.org/wiki/File:La_Resurrezione,_workshop_of_Pieter_van_Aelst,_1525_-_1531.jpg"
+  "by": "TiGr99",
+  "page": "https://commons.wikimedia.org/wiki/File:La_Resurrezione,_workshop_of_Pieter_van_Aelst,_1525_-_1531.jpg",
+  "edits": "resized"
  },
  "maps": {
   "src": "img/va-maps-m.jpg",
@@ -253,7 +294,9 @@ window.ROME_IMAGES.vatican = {
   "lic": "CC BY-SA 4.0",
   "by": "Alvesgaspar",
   "page": "https://commons.wikimedia.org/wiki/File:Galleria_delle_carte_geografiche_(Vatican_Museums)_September_2015-2a.jpg",
-  "big": "img/va-maps-l.jpg"
+  "big": "img/va-maps-l.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "edits": "resized"
  },
  "latium": {
   "src": "img/va-latium-m.jpg",
@@ -263,7 +306,9 @@ window.ROME_IMAGES.vatican = {
   "lic": "CC0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:Latium_et_Sabina,_Galleria_delle_Carte_Geografiche,_-FG.jpg",
-  "big": "img/va-latium-l.jpg"
+  "big": "img/va-latium-l.jpg",
+  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "edits": "resized"
  },
  "milvian": {
   "src": "img/va-milvian-m.jpg",
@@ -271,9 +316,10 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 625,
   "lic": "Public domain",
-  "by": "Giulio Romano",
+  "by": "Artworksforever",
   "page": "https://commons.wikimedia.org/wiki/File:Giulio_Romano_-_The_Battle_of_the_Milvian_Bridge.jpg",
-  "big": "img/va-milvian-l.jpg"
+  "big": "img/va-milvian-l.jpg",
+  "edits": "resized"
  },
  "heliodorus": {
   "src": "img/va-heliodorus-m.jpg",
@@ -281,9 +327,10 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 722,
   "lic": "Public domain",
-  "by": "Raphael",
+  "by": "Artworksforever",
   "page": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Expulsion_of_Heliodorus_from_the_Temple.jpg",
-  "big": "img/va-heliodorus-l.jpg"
+  "big": "img/va-heliodorus-l.jpg",
+  "edits": "resized"
  },
  "bolsena": {
   "src": "img/va-bolsena-m.jpg",
@@ -291,9 +338,10 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 720,
   "lic": "Public domain",
-  "by": "Raphael",
+  "by": "Artworksforever",
   "page": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Mass_at_Bolsena.jpg",
-  "big": "img/va-bolsena-l.jpg"
+  "big": "img/va-bolsena-l.jpg",
+  "edits": "resized"
  },
  "peter": {
   "src": "img/va-peter-m.jpg",
@@ -301,9 +349,10 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 720,
   "lic": "Public domain",
-  "by": "Raphael",
+  "by": "Artworksforever",
   "page": "https://commons.wikimedia.org/wiki/File:Raphael_-_Deliverance_of_Saint_Peter.jpg",
-  "big": "img/va-peter-l.jpg"
+  "big": "img/va-peter-l.jpg",
+  "edits": "resized"
  },
  "disputation": {
   "src": "img/va-disputation-m.jpg",
@@ -311,9 +360,10 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 692,
   "lic": "Public domain",
-  "by": "Raphael",
+  "by": "Erzalibillas",
   "page": "https://commons.wikimedia.org/wiki/File:Disputa_del_Sacramento_(Rafael).jpg",
-  "big": "img/va-disputation-l.jpg"
+  "big": "img/va-disputation-l.jpg",
+  "edits": "resized"
  },
  "athens": {
   "src": "img/va-athens-m.jpg",
@@ -321,9 +371,10 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 745,
   "lic": "Public domain",
-  "by": "Raphael",
+  "by": "Paul 012",
   "page": "https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
-  "big": "img/va-athens-l.jpg"
+  "big": "img/va-athens-l.jpg",
+  "edits": "resized"
  },
  "parnassus": {
   "src": "img/va-parnassus-m.jpg",
@@ -331,9 +382,10 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 723,
   "lic": "Public domain",
-  "by": "Raphael",
+  "by": "Artworksforever",
   "page": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Parnassus.jpg",
-  "big": "img/va-parnassus-l.jpg"
+  "big": "img/va-parnassus-l.jpg",
+  "edits": "resized"
  },
  "fire": {
   "src": "img/va-fire-m.jpg",
@@ -341,9 +393,10 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 722,
   "lic": "Public domain",
-  "by": "Raphael",
+  "by": "Artworksforever",
   "page": "https://commons.wikimedia.org/wiki/File:Raphael_-_Fire_in_the_Borgo.jpg",
-  "big": "img/va-fire-l.jpg"
+  "big": "img/va-fire-l.jpg",
+  "edits": "resized"
  },
  "catherine": {
   "src": "img/va-catherine-m.jpg",
@@ -351,8 +404,9 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 607,
   "lic": "Public domain",
-  "by": "Pinturicchio",
-  "page": "https://commons.wikimedia.org/wiki/File:Borgia_Apartment_002.jpeg"
+  "by": "Shakko",
+  "page": "https://commons.wikimedia.org/wiki/File:Borgia_Apartment_002.jpeg",
+  "edits": "resized"
  },
  "ceiling": {
   "src": "img/va-ceiling-m.jpg",
@@ -362,7 +416,9 @@ window.ROME_IMAGES.vatican = {
   "lic": "CC BY 3.0",
   "by": "Jörg Bittner Unna",
   "page": "https://commons.wikimedia.org/wiki/File:%27Sistine_Chapel_ceiling%27_by_Michelangelo_JBU21.JPG",
-  "big": "img/va-ceiling-l.jpg"
+  "big": "img/va-ceiling-l.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/3.0",
+  "edits": "resized"
  },
  "adam": {
   "src": "img/va-adam-m.jpg",
@@ -370,9 +426,10 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 436,
   "lic": "Public domain",
-  "by": "Michelangelo",
+  "by": "Alonso de Mendoza",
   "page": "https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg",
-  "big": "img/va-adam-l.jpg"
+  "big": "img/va-adam-l.jpg",
+  "edits": "resized"
  },
  "delphic": {
   "src": "img/va-delphic-m.jpg",
@@ -380,9 +437,10 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 1441,
   "lic": "Public domain",
-  "by": "Michelangelo",
+  "by": "Artworksforever",
   "page": "https://commons.wikimedia.org/wiki/File:Michelangelo_-_Delphic_Sibyl.jpg",
-  "big": "img/va-delphic-l.jpg"
+  "big": "img/va-delphic-l.jpg",
+  "edits": "resized"
  },
  "jonah": {
   "src": "img/va-jonah-m.jpg",
@@ -390,9 +448,10 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 1212,
   "lic": "Public domain",
-  "by": "Michelangelo",
+  "by": "File Upload Bot (Eloquence)",
   "page": "https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti_030.jpg",
-  "big": "img/va-jonah-l.jpg"
+  "big": "img/va-jonah-l.jpg",
+  "edits": "resized"
  },
  "temptations": {
   "src": "img/va-temptations-m.jpg",
@@ -400,8 +459,9 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 598,
   "lic": "Public domain",
-  "by": "Sandro Botticelli",
-  "page": "https://commons.wikimedia.org/wiki/File:05_Tentaciones_de_Cristo_(Botticelli).jpg"
+  "by": "Erzalibillas",
+  "page": "https://commons.wikimedia.org/wiki/File:05_Tentaciones_de_Cristo_(Botticelli).jpg",
+  "edits": "resized"
  },
  "korah": {
   "src": "img/va-korah-m.jpg",
@@ -409,8 +469,9 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 604,
   "lic": "Public domain",
-  "by": "Sandro Botticelli",
-  "page": "https://commons.wikimedia.org/wiki/File:Botticcelli,_Sandro_-_The_Punishment_of_Korah_and_the_Stoning_of_Moses_and_Aaron_-_1481-82.jpg"
+  "by": "Alonso de Mendoza",
+  "page": "https://commons.wikimedia.org/wiki/File:Botticcelli,_Sandro_-_The_Punishment_of_Korah_and_the_Stoning_of_Moses_and_Aaron_-_1481-82.jpg",
+  "edits": "resized"
  },
  "keys": {
   "src": "img/va-keys-m.jpg",
@@ -418,8 +479,9 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 580,
   "lic": "Public domain",
-  "by": "Pietro Perugino",
-  "page": "https://commons.wikimedia.org/wiki/File:Entrega_de_las_llaves_a_San_Pedro_(Perugino).jpg"
+  "by": "Alonso de Mendoza",
+  "page": "https://commons.wikimedia.org/wiki/File:Entrega_de_las_llaves_a_San_Pedro_(Perugino).jpg",
+  "edits": "resized"
  },
  "judgement": {
   "src": "img/va-judgement-m.jpg",
@@ -427,9 +489,10 @@ window.ROME_IMAGES.vatican = {
   "w": 960,
   "h": 1057,
   "lic": "Public domain",
-  "by": "Michelangelo",
+  "by": "Alonso de Mendoza",
   "page": "https://commons.wikimedia.org/wiki/File:Last_Judgement_(Michelangelo).jpg",
-  "big": "img/va-judgement-l.jpg"
+  "big": "img/va-judgement-l.jpg",
+  "edits": "resized"
  },
  "stair": {
   "src": "img/va-stair-m.jpg",
@@ -438,6 +501,8 @@ window.ROME_IMAGES.vatican = {
   "h": 640,
   "lic": "CC0",
   "by": "Wilfredo Rodríguez",
-  "page": "https://commons.wikimedia.org/wiki/File:Circular_staircase_of_the_Vatican_Museums_02.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:Circular_staircase_of_the_Vatican_Museums_02.jpg",
+  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "edits": "resized"
  }
 };
