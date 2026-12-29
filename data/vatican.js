@@ -4,6 +4,8 @@ window.ROME = window.ROME || { museums: [] };
 window.ROME.museums.push({
   id: "vatican",
   ready: true,
+  ticketUrl: "https://tickets.museivaticani.va/home",
+  bookingNote: "This is the museums' only official ticket site. Others copy its name and charge more.",
   name: "Vatican Museums",
   short: "Vatican",
   kicker: "Musei Vaticani",

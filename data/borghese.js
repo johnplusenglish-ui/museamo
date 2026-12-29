@@ -3,6 +3,9 @@ window.ROME = window.ROME || { museums: [] };
 window.ROME.museums.push({
   id: "borghese",
   ready: true,
+  roomCount: 20,
+  ticketUrl: "https://portale.museiitaliani.it/b2c/buyTicketless/b3c4c0c6-a7b3-4e0b-a10a-113f5be44d51",
+  bookingNote: "Buy before you go. Every ticket has a time slot, and a visit lasts up to two hours.",
   name: "Galleria Borghese",
   short: "Borghese",
   kicker: "Villa Borghese Pinciana",
@@ -777,12 +780,4 @@ window.ROME.museums.push({
     { title: "Closed on Mondays", text: "Open Tuesday to Sunday, 9:00 to 19:00, with last entry at 17:45. Hours and prices change, so check the official site, galleriaborghese.cultura.gov.it, before you go." },
     { title: "Afterwards", text: "You're in the middle of Rome's best park. Walk about twenty minutes south-west to the Pincio terrace for the view over Piazza del Popolo to St Peter's." }
   ]
-});
-
-/* Museums planned next. They show on the home screen as "coming". */
-[
-  ["capitoline", "Capitoline Museums", "The She-wolf, Marcus Aurelius, the Dying Gaul", "verde"],
-  ["doria", "Galleria Doria Pamphilj", "Velázquez's Innocent X, Caravaggio", "giallo"]
-].forEach(function (m) {
-  window.ROME.museums.push({ id: m[0], ready: false, name: m[1], tagline: m[2], stone: m[3] });
 });

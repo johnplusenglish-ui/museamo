@@ -10,7 +10,9 @@ window.ROME_HIGHLIGHTS = {
     sacred: { why: "A wedding picture, and an argument about which woman is which that never ended.", crop: [28, 40, 3.4] }
   } },
   barberini: { note: "Seven works, in the order you'll walk past them.", works: { velata: {}, providence: {}, fornarina: {}, henry: {}, narcissus: {}, judith: {}, urban: {} } },
-  vatican: { note: "Eight works, in the order you'll walk past them. It's a long walk.", works: { transfig: {}, laocoon: {}, apollo: {}, torso: {}, maps: {}, athens: {}, ceiling: {}, judgement: {} } }
+  vatican: { note: "Eight works, in the order you'll walk past them. It's a long walk.", works: { transfig: {}, laocoon: {}, apollo: {}, torso: {}, maps: {}, athens: {}, ceiling: {}, judgement: {} } },
+  capitoline: { note: "Eight works, in the order you'll walk past them.", works: { spinario: {}, wolf: {}, medusa: {}, marcus: { crop: [42, 40, 1.25] }, fortune: { crop: [45, 42, 1.7] }, forumview: { crop: [52, 45, 1.7] }, venus: { crop: [46, 24, 1.7] }, gaul: { crop: [26, 42, 1.7] } } },
+  doria: { note: "Seven works, in the order you'll walk past them.", works: { innocent: { crop: [43, 30, 1.4] }, berninipope: {}, mirrorhall: {}, flight: { crop: [48, 42, 1.7] }, magdalene: { crop: [50, 48, 1.3] }, salome: { crop: [48, 45, 1.1] }, double: { crop: [27, 32, 2] } } }
 };
 /* Studio photographs: the main picture for a sculpture. Close-ups still use the modern colour photo in ROME_IMAGES. */
 window.ROME_PLATES = { borghese: {

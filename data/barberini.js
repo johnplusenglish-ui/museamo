@@ -3,6 +3,8 @@ window.ROME = window.ROME || { museums: [] };
 window.ROME.museums.push({
   id: "barberini",
   ready: true,
+  ticketUrl: "https://ticketing.coopculture.it/catalog/CF3A06F8-2911-AA48-4D8F-01981732AD5C?lang=en",
+  bookingNote: "One ticket also covers the Galleria Corsini.",
   name: "Palazzo Barberini",
   short: "Barberini",
   kicker: "Gallerie Nazionali di Arte Antica",

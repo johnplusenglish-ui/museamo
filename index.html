@@ -64,7 +64,7 @@ h1:focus{outline:none}
 
 /* pictures */
 .ph{position:relative;display:block;background:var(--bg-elevated);overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s ease}
+.ph img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .24s cubic-bezier(.22,1,.36,1)}
 .ph img.on{opacity:1}
 .ph.crop img{position:absolute;max-width:none;height:auto;object-fit:fill}
 
@@ -252,7 +252,7 @@ h1:focus{outline:none}
 .lvl.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent-terracotta)}
 .plans{padding-top:18px;max-width:640px}
 .plan{display:none}
-.plan.on{display:block;animation:show .25s ease-out both}
+.plan.on{display:block;animation:show .24s cubic-bezier(.22,1,.36,1) both}
 .plan-sub{color:var(--ink-secondary);margin:0 0 12px}
 .plan svg.map{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}
 .pm{fill:var(--bg-elevated);stroke:var(--ink-primary);stroke-width:.4;stroke-linejoin:round;fill-rule:evenodd}
@@ -263,9 +263,9 @@ h1:focus{outline:none}
 .po{fill:var(--bg-elevated);stroke:var(--ink-primary);stroke-width:.5}
 .po.open{fill:none;stroke-dasharray:1.6 1.4;stroke-width:.4}
 .pz{cursor:pointer}
-.pz path{fill:var(--bg);stroke:var(--bg-page);stroke-width:.5;stroke-linejoin:round;fill-rule:evenodd;transition:opacity .2s ease}
+.pz path{fill:var(--bg);stroke:var(--bg-page);stroke-width:.5;stroke-linejoin:round;fill-rule:evenodd;transition:opacity .24s cubic-bezier(.22,1,.36,1)}
 .map text{text-anchor:middle;font-family:var(--font-serif);pointer-events:none}
-.map .n{font-family:var(--font-serif);font-size:7px;fill:var(--fg);transition:opacity .2s ease}
+.map .n{font-family:var(--font-serif);font-size:7px;fill:var(--fg);transition:opacity .24s cubic-bezier(.22,1,.36,1)}
 .map .n.sm{font-size:3.5px;fill:var(--ink-secondary)}
 .map .t{font-size:3.3px;font-weight:500;fill:var(--ink-secondary)}
 .map .tg{font-size:3.1px;font-weight:600;fill:var(--ink-secondary)}
@@ -273,11 +273,10 @@ h1:focus{outline:none}
 .pr{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .pr.c{stroke:var(--bg-page);stroke-width:1.7}
 .pr.l{stroke:var(--ink-primary);stroke-width:.7}
-.pr.c,.pr.l{stroke-dasharray:1;animation:draw 1.6s cubic-bezier(.45,0,.2,1) .2s backwards}
+.pr.c,.pr.l{animation:show .5s cubic-bezier(.22,1,.36,1) .15s backwards}
 .pr.s{stroke:var(--ink-primary);stroke-width:.7;stroke-dasharray:.1 1.7}
 .map .sc{fill:none;stroke:var(--ink-primary);stroke-width:.4}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.pin{cursor:pointer;transition:opacity .2s ease}
+.pin{cursor:pointer;transition:opacity .24s cubic-bezier(.22,1,.36,1)}
 .pin .hit{fill:transparent}
 .pin circle.c{fill:var(--ink-primary);stroke:var(--bg-page);stroke-width:.7}
 .map .pin text{font-weight:600;font-size:3.5px;fill:var(--bg-page)}
@@ -292,9 +291,9 @@ h1:focus{outline:none}
 .st small{font-size:15px;color:var(--ink-secondary)}
 .stop > svg{flex:none;color:var(--accent-terracotta)}
 .plan-note{font-size:15px;margin-top:16px;color:var(--ink-secondary)}
-.sheet{position:fixed;inset:0;z-index:40;visibility:hidden;transition:visibility 0s .3s}
+.sheet{position:fixed;inset:0;z-index:40;visibility:hidden;transition:visibility 0s .24s}
 .sheet.open{visibility:visible;transition:none}
-.sheet-bg{position:absolute;inset:0;width:100%;height:100%;background:rgba(38,35,31,.5);opacity:0;transition:opacity .25s ease}
+.sheet-bg{position:absolute;inset:0;width:100%;height:100%;background:rgba(38,35,31,.5);opacity:0;transition:opacity .24s cubic-bezier(.22,1,.36,1)}
 .sheet.open .sheet-bg{opacity:1}
 .sheet-card{position:absolute;left:0;right:0;bottom:0;max-width:620px;margin:0 auto;max-height:76dvh;display:flex;flex-direction:column;background:var(--bg-page);transform:translateY(102%);transition:transform .24s cubic-bezier(.22,1,.36,1)}
 .sheet.open .sheet-card{transform:none}
@@ -311,7 +310,7 @@ h1:focus{outline:none}
 
 /* ---------- zoom viewer ---------- */
 .viewer{position:fixed;inset:0;z-index:50;background:var(--ink-primary);color:var(--bg-page);display:none;overscroll-behavior:contain}
-.viewer.open{display:block;animation:show .18s ease-out both}
+.viewer.open{display:block;animation:fade .2s cubic-bezier(.22,1,.36,1) both}
 .viewer .scroller{position:absolute;inset:0;overflow:auto;display:flex;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;outline-offset:-4px}
 .viewer img{margin:auto;max-width:none;flex:none;cursor:zoom-in}
 .viewer.big img{cursor:zoom-out}
@@ -322,7 +321,7 @@ h1:focus{outline:none}
 .viewer :focus-visible{outline-color:var(--accent-gold)}
 
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
-::view-transition-group(piece){animation-duration:.4s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-group(piece){animation-duration:.32s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 ::view-transition-old(piece),::view-transition-new(piece){width:100%;height:100%;object-fit:cover}
 #piece img{view-transition-name:piece}
 .vt .view{animation:none}
@@ -529,15 +528,17 @@ h1,h2,h3{font-family:var(--font-serif);font-weight:500;letter-spacing:0}
 .toggle + .chips{padding-top:16px}
 .nth{font-family:var(--font-sans) !important;font-size:12px !important;text-transform:uppercase !important;letter-spacing:.12em !important;color:var(--ink-muted) !important;margin-top:2px}
 /* quiet acknowledgment */
-a,button{transition:opacity .16s ease,border-color .16s ease,background-color .16s ease,transform .16s ease}
+a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-bezier(.22,1,.36,1)}
 .btn:active,.hl:active,.row:active,.guide:active,.way:active,.stop:active,.detail:active,.first-look:active,.chip:active,.tab:active,.toggle a:active{transform:scale(.985)}
-.pz path,.pin circle.c{transition:fill .24s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.pz path,.pin circle.c{transition:opacity .24s cubic-bezier(.22,1,.36,1)}
 .viewer,.viewer .vcap{background:#161412}
 .sheet-bg{background:rgba(22,20,18,.5)}
 /* a plate that hasn't arrived yet breathes very slightly */
-.ph{animation:wait 1.8s ease-in-out infinite}
-.ph:has(img.on){animation:none}
-@keyframes wait{50%{background:var(--bg-surface)}}
+.ph::before{content:"";position:absolute;inset:0;background:var(--bg-surface);opacity:0;animation:wait 1.8s ease-in-out infinite}
+.ph:has(img.on)::before{animation:none}
+.ph img{position:relative}
+.ph.crop img{position:absolute}
+@keyframes wait{50%{opacity:.7}}
 /* essential works: one large plate, then a pair, then an index */
 @media (max-width:959px){
   .stops-h li:first-child .hl{display:block}
@@ -572,6 +573,71 @@ a,button{transition:opacity .16s ease,border-color .16s ease,background-color .1
   .stops-h li:nth-child(4){margin-top:0}
 }
 @media (max-width:359px){ .tab span{font-size:10px;letter-spacing:.08em} }
+@keyframes fade{from{opacity:0}}
+@media (hover:hover){ .guide:hover .ph,.hl:hover .ph,.row:hover .ph,.detail:hover .ph{opacity:.9} .ph{transition:opacity .24s cubic-bezier(.22,1,.36,1)} }
+.frame b{font-family:var(--font-display);font-weight:500;font-size:1.1em;letter-spacing:.08em;color:var(--accent-gold)}
+
+/* homepage, with the original words */
+.home .first{padding-top:calc(var(--safe-t) + 34px)}
+.first-tx{grid-column:1/-1;margin-bottom:18px}
+.first .first-tx h1{font-size:clamp(40px,12.5vw,60px);letter-spacing:.1em;margin:0}
+.motto{font-family:var(--font-serif);font-size:21px;line-height:1.4;margin-top:10px;max-width:22em}
+.sec.solo{display:block;padding-top:48px}
+.guide-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px}
+.guide-row small{margin:0}
+.guide .btn{flex:none;min-height:44px;padding:8px 16px}
+.venue.later{display:flex;align-items:baseline;justify-content:space-between;gap:20px;grid-template-columns:none}
+.venue.later small{flex:none;margin:0}
+@media (max-width:959px){ .home .first .feat{grid-row:2} .home .first .cap{grid-row:2} }
+@media (min-width:960px){
+  .home .first{grid-template-rows:auto 1fr;padding-top:64px}
+  .first-tx{grid-column:1;grid-row:1/-1;align-self:center;margin:0}
+  .first .first-tx h1{font-size:clamp(64px,7vw,96px)}
+  .motto{font-size:27px;margin-top:18px}
+  .sec.solo{padding-top:96px}
+}
+.first .first-tx h1{overflow-wrap:normal;white-space:nowrap}
+@media (max-width:959px){ .home .first .feat img{height:auto} .home .first .cap{align-self:end} }
+@media (min-width:960px){ .first .first-tx h1{font-size:clamp(50px,5.4vw,76px)} }
+
+/* a supplied plan with pins from the data */
+.fp{position:relative;width:100%}
+.fp img{width:100%;height:auto;display:block}
+.fpin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:flex;align-items:center;justify-content:center}
+.fpin span{display:flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 4px;background:var(--ink-primary);color:var(--bg-surface);border-radius:var(--r);font-family:var(--font-sans);font-size:12px;font-weight:600}
+.fpin.on span{background:var(--accent-terracotta)}
+.stop.on b{color:var(--accent-terracotta)}
+.tickets{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px}
+.tickets .btn{min-height:44px;padding:8px 16px}
+.tickets span{font-family:var(--font-sans);font-size:13.5px;color:var(--ink-secondary);max-width:30em}
+.pin-debug{position:fixed;left:0;right:0;top:0;z-index:60;margin:0;padding:8px 12px;background:var(--ink-primary);color:var(--bg-surface);font-family:var(--font-sans);font-size:13px}
+.fp img{background:var(--bg-surface)}
+.fp svg{display:block;width:100%;height:auto}
+.fpin.wk{width:30px;height:30px;margin:-15px 0 0 -15px}
+.fpin.wk span{min-width:15px;height:15px;padding:0 1px;font-size:9px;letter-spacing:0;background:var(--accent-terracotta)}
+.fpin.wk.on span{background:var(--ink-primary)}
+@media (min-width:640px){ .fpin.wk{width:36px;height:36px;margin:-18px 0 0 -18px} .fpin.wk span{min-width:22px;height:22px;font-size:12px} }
+@media (min-width:960px){ .plan.on{display:block} .plans{max-width:760px} .stops{margin-top:22px} }
+@media (max-width:359px){ .fpin.wk span{min-width:13px;height:13px;font-size:8px;padding:0} }
+
+/* ---------- final polish ---------- */
+/* one tone for every plate */
+.hero img,.ph.hero img{filter:contrast(1.06) saturate(.82) sepia(.06)}
+.artwork-photo img{filter:contrast(1.04) saturate(.85) sepia(.06)}
+.statue-cutout{background:var(--bg-elevated)}
+.statue-cutout img{object-fit:contain;filter:contrast(1.05) saturate(.75) sepia(.08) drop-shadow(0 12px 24px rgba(28,25,23,.14))}
+.on-white img{mix-blend-mode:multiply}
+.mus .hero{margin:22px 0 0}
+.mus .hero .ph{aspect-ratio:4/3;margin:0;overflow:hidden}
+.mus .hero .frame{aspect-ratio:4/3;font-family:var(--font-display);font-size:20px;letter-spacing:.08em;text-transform:uppercase}
+.mus .hero .frame b{font-size:44px}
+.mus .hero .frame small{display:none}
+/* every pin is a full-size target; the tap goes to the nearest one */
+.fpin,.fpin.wk{width:44px;height:44px;margin:-22px 0 0 -22px}
+.page .tickets{margin:20px 0 26px}
+@media (min-width:960px){ .mus .hero{grid-column:2;grid-row:1;margin:0} }
+.hl .frame{aspect-ratio:4/3;width:100%;margin-bottom:12px;font-size:18px}
+.hl .frame small,.row .frame small{display:none}
 
 </style>
 </head>
@@ -580,21 +646,24 @@ a,button{transition:opacity .16s ease,border-color .16s ease,background-color .1
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Zoom"><div class="scroller" tabindex="0"><img alt=""></div>
 <div class="vtools"><button id="vout" aria-label="Zoom out"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/></svg></button><button id="vin" aria-label="Zoom in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5v14"/></svg></button><button id="vx" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <p class="vcap" hidden></p></div>
-<script src="data/venues.js"></script>
-<script src="data/venue-images.js"></script>
+<script>window.ROME_HERO = {"borghese": {"w": 960, "h": 1900, "lic": "CC0", "by": "Photographer not recorded, Rijksmuseum", "page": "https://commons.wikimedia.org/wiki/File:Beeldhouwwerk_Pluto_en_Proserpina_ROMA._Galleria_Borghese_-_Ratto_di_Proserpina._(Bernini.)_(titel_op_object),_RP-F-F01141-EU_(cropped).jpg", "src": "img/proserpina-studio-l.jpg", "crop": [58, 27, 1.35], "alt": "Bernini's Rape of Proserpina, the two heads and her hand pushing his face away", "status": "approved"}, "barberini": {"w": 960, "h": 707, "lic": "CC BY-SA 4.0", "by": "Alvesgaspar", "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Barberini_May_2022-1.jpg", "src": "img/bb-inside-m.jpg", "alt": "Inside Palazzo Barberini", "status": "carried over from the earlier design, not yet reviewed"}, "vatican": {"w": 960, "h": 704, "lic": "CC BY-SA 4.0", "by": "Alvesgaspar", "page": "https://commons.wikimedia.org/wiki/File:Galleria_delle_carte_geografiche_(Vatican_Museums)_September_2015-1a.jpg", "src": "img/va-inside-m.jpg", "alt": "Inside the Vatican Museums", "status": "carried over from the earlier design, not yet reviewed"}, "capitoline": {"src": "img/v-capitoline.jpg", "sm": "img/v-capitoline.jpg", "w": 900, "h": 757, "lic": "CC0", "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "by": "Jebulon", "page": "https://commons.wikimedia.org/wiki/File:Equestrian_statue_Marcus_Aurelius_replica,_Capitole,_Rome,_Italy.jpg", "edits": "resized", "alt": "The copy of Marcus Aurelius on horseback in the Piazza del Campidoglio", "status": "on the approved list in assets.csv"}, "doria": {"src": "img/v-doria.jpg", "sm": "img/v-doria.jpg", "w": 900, "h": 641, "lic": "CC BY 3.0", "licurl": "https://creativecommons.org/licenses/by/3.0", "by": "Sailko", "page": "https://commons.wikimedia.org/wiki/File:Palazzo_doria_pamphili,_galleria_degli_specchi_01.jpg", "edits": "resized", "alt": "The Hall of Mirrors in the Galleria Doria Pamphilj", "status": "on the approved list in assets.csv"}};</script>
 <script src="data/highlights.js"></script>
+<script src="data/floorplans.js"></script>
 <script src="data/borghese-images.js"></script>
 <script src="data/borghese.js"></script>
 <script src="data/borghese-spots.js"></script>
-<script src="data/borghese-plan.js"></script>
 <script src="data/barberini-images.js"></script>
 <script src="data/barberini.js"></script>
 <script src="data/barberini-spots.js"></script>
-<script src="data/barberini-plan.js"></script>
 <script src="data/vatican-images.js"></script>
 <script src="data/vatican.js"></script>
 <script src="data/vatican-spots.js"></script>
-<script src="data/vatican-plan.js"></script>
+<script src="data/capitoline-images.js"></script>
+<script src="data/capitoline.js"></script>
+<script src="data/capitoline-spots.js"></script>
+<script src="data/doria-images.js"></script>
+<script src="data/doria.js"></script>
+<script src="data/doria-spots.js"></script>
 <script>
 (function(){
   var ROME = window.ROME, IMGS = window.ROME_IMAGES || {}, HL = window.ROME_HIGHLIGHTS || {}, PLATES = window.ROME_PLATES || {};
@@ -633,13 +702,13 @@ a,button{transition:opacity .16s ease,border-color .16s ease,background-color .1
     var l = Math.min(0, Math.max(100 - s * 100, 50 - x * s * 100)), u = Math.min(0, Math.max(100 - t * 100, 50 - y * t * 100));
     return '<span class="ph crop"><img src="' + esc(big && o.big ? o.big : o.src) + '" alt="" loading="lazy" style="width:' + (s * 100).toFixed(2) + '%;left:' + l.toFixed(2) + '%;top:' + u.toFixed(2) + '%"' + LOADED + '></span>';
   }
-  function planOf(m){ var p = (window.ROME_PLANS || {})[m.id]; return p && p.levels && p.levels.length ? p : null; }
+  function planOf(m){ var p = (window.ROME_FLOORPLANS || {})[m.id]; return p && p.levels && p.levels.length && p.levels.every(function(L){ return L.file && L.w && L.h; }) ? p : null; }
   function hasPlan(m){ return !!planOf(m); }
 
   /* ---------- shell ---------- */
   function bar(up, label){
     return '<header class="bar"><div class="wrap bar-in">' + (up ? '<a class="up" href="' + up + '">' + I.back + '<span>' + esc(label) + '</span></a><a class="mark" href="#/">Museamo</a>'
-      : '<a class="mark" href="#/">Museamo</a><nav class="cats" aria-label="Kinds of place">' + (window.ROME_VENUES || []).map(function(c){ return '<a href="#/~' + c.id + '">' + esc(c.name) + '</a>'; }).join('') + '</nav>') + '</div></header>';
+      : '<a class="mark" href="#/">Museamo</a>') + '</div></header>';
   }
   var TI = { works: 'M5 4h14v16H5zM8.5 7.5h7v9h-7z', map: 'M9 5L4 7v12l5-2 6 2 5-2V5l-5 2-6-2zM9 5v12M15 7v12', story: 'M4 20h16M6 20V9M10 20V9M14 20V9M18 20V9M3 9h18L12 4z', visit: 'M12 21s6-5.4 6-10.5a6 6 0 1 0-12 0C6 15.6 12 21 12 21zM12 8.5a2 2 0 1 0 0 4a2 2 0 0 0 0-4' };
   function tabs(m, on){
@@ -654,58 +723,51 @@ a,button{transition:opacity .16s ease,border-color .16s ease,background-color .1
   function counts(m){ var n = order(m).length, r = 0; m.floors.forEach(function(f){ r += f.rooms.length; }); return { works: n, rooms: r, seen: order(m).filter(function(o){ return isSeen(m.id, o.id); }).length }; }
 
   /* ---------- home ---------- */
+  /* Homepage words are John's originals, kept verbatim: the name, the line under it, each tagline, the counts, "Go in" and "Later". */
   function home(){
-    var V = window.ROME_VENUES || [], b = museum('borghese'), c = face(b, 'apollo'), w = b.works.apollo;
-    var h = '<div class="view">' + bar() + '<main><section class="wrap first"><h1 tabindex="-1">Where to go in Rome</h1>' +
+    var b = museum('borghese'), c = face(b, 'apollo'), w = b.works.apollo, ready = ROME.museums.filter(function(m){ return m.ready; }), later = ROME.museums.filter(function(m){ return !m.ready; });
+    ready.sort(function(x, y){ return (y.id === 'borghese') - (x.id === 'borghese'); });
+    var h = '<div class="view home"><main><section class="wrap first"><div class="first-tx"><h1 tabindex="-1">Museamo</h1><p class="motto">The great collections of Rome, one room at a time.</p></div>' +
       '<a class="feat" href="#/borghese/apollo"><img src="' + c.src + '" width="' + c.w + '" height="' + c.h + '" fetchpriority="high" alt="Bernini\'s marble Apollo and Daphne. Her raised hands are turning into laurel leaves."></a>' +
-      '<p class="cap"><b>' + esc(w.title) + '</b>' + esc(w.artist) + ', ' + esc(w.date) + '. ' + esc(b.name) + '.</p><nav class="ways" aria-label="Kinds of place">';
-    V.forEach(function(v){
-      h += '<a class="way" href="#/~' + v.id + '"><b>' + esc(v.name) + '</b><span>' + (v.guides.length ? v.guides.length + ' guides' : v.soon.length + ' to come') + I.fwd + '</span></a>';
-    });
-    h += '</nav><div class="go"><a class="btn" href="#/borghese">Start with the Borghese</a><p>Small enough to see properly in two hours.</p></div></section>';
-    V.forEach(function(v){
-      h += '<section class="wrap sec" id="cat-' + v.id + '"><div class="sec-h"><h2 tabindex="-1">' + esc(v.name) + '</h2><p>' + esc(v.intro) + '</p></div><div>';
-      if (v.guides.length){
-        h += '<div class="guides">' + v.guides.map(function(id){
-          var m = museum(id), k = counts(m);
-          return '<a class="guide" href="#/' + id + '"><div class="ph">' + imgTag(img(m, m.cover), false, m.name) + '</div><h3>' + esc(m.name) + '</h3><p>' + esc(m.tagline) + '</p><small>' + k.works + ' works in ' + k.rooms + ' rooms' + (k.seen ? ', ' + k.seen + ' seen' : '') + '</small></a>';
-        }).join('') + '</div>';
-      }
-      h += '<ul class="venues' + (v.guides.length ? ' mt' : '') + '">' + v.soon.map(function(s){
-        var p = (IMGS.venues || {})[s.pic];
-        return '<li class="venue">' + (p ? '<div class="ph">' + imgTag(p, true, s.name) + '</div>' : frame(s.name)) + '<div><h3>' + esc(s.name) + '</h3><p>' + esc(s.why) + '</p><small>Guide to come</small></div></li>';
-      }).join('') + '</ul></div></section>';
-    });
-    h += '<footer class="wrap"><div class="foot"><p>Museamo works without a signal once you\'ve opened it.</p><details class="credits"><summary>Photo credits for this page</summary><ul>' +
-      creditLi('Apollo and Daphne', c) + V.map(function(v){
-        return v.guides.map(function(id){ var m = museum(id); return creditLi(m.name, img(m, m.cover)); }).join('') + v.soon.map(function(s){ return creditLi(s.name, (IMGS.venues || {})[s.pic]); }).join('');
-      }).join('') + '</ul></details></div></footer></main></div>';
+      '<p class="cap"><b>' + esc(w.title) + '</b>' + esc(w.artist) + ', ' + esc(w.date) + '. ' + esc(b.name) + '.</p></section>' +
+      '<section class="wrap sec solo"><div class="guides">' + ready.map(function(m){
+        var k = counts(m);
+        return '<a class="guide" href="#/' + m.id + '"><div class="ph hero">' + imgTag(img(m, m.cover), false, m.name) + '</div><h3>' + esc(m.name) + '</h3><p>' + esc(m.tagline) + '</p>' +
+          '<div class="guide-row"><small>' + k.works + ' works in ' + k.rooms + ' rooms' + (k.seen ? ', ' + k.seen + ' seen' : '') + '</small><span class="btn">Go in ' + I.fwd + '</span></div></a>';
+      }).join('') + '</div>' + (later.length ? '<ul class="venues mt">' : '') + later.map(function(m){
+        return '<li class="venue later"><div><h3>' + esc(m.name) + '</h3><p>' + esc(m.tagline) + '</p></div><small>Later</small></li>';
+      }).join('') + (later.length ? '</ul>' : '') + '</section>' +
+      '<footer class="wrap"><div class="foot"><details class="credits"><summary>Photo credits</summary><ul>' + creditLi('Apollo and Daphne', c) + ready.map(function(m){ return creditLi(m.name, img(m, m.cover)); }).join('') + '</ul></details></div></footer></main></div>';
     return h;
   }
-  function frame(t){ return '<div class="frame"><span>' + esc(t) + '</span><small>Picture to come</small></div>'; }
-  function creditText(o, edits){ return esc(o.by) + (o.lic ? ', ' + (o.licurl ? '<a href="' + esc(o.licurl) + '" target="_blank" rel="noopener">' + esc(o.lic) + '</a>' : esc(o.lic)) : '') + ', via <a href="' + esc(o.page) + '" target="_blank" rel="noopener">Wikimedia Commons</a>' + (edits || o.edits ? '. Edits: ' + esc(edits || o.edits) : ''); }
+  function frame(t, num){ return '<div class="frame">' + (num ? '<b>' + esc(num) + '</b>' : '') + '<span>' + esc(t) + '</span><small>Picture to come</small></div>'; }
+  function creditText(o, edits){ return esc(o.by) + (o.lic ? ', ' + (o.licurl ? '<a href="' + esc(o.licurl) + '" target="_blank" rel="noopener">' + esc(o.lic) + '</a>' : esc(o.lic)) : '') + ', via <a href="' + esc(o.page) + '" target="_blank" rel="noopener">' + esc(o.via || 'Wikimedia Commons') + '</a>' + (edits || o.edits ? '. Edits: ' + esc(edits || o.edits) : ''); }
   function creditLi(t, o, edits){ return o ? '<li>' + esc(t) + ': ' + creditText(o, edits) + '</li>' : ''; }
 
   /* ---------- museum ---------- */
   var SEEN = '<span class="seen-t">' + I.check + 'Seen</span>';
-  function thumb(m, id){ return '<div class="ph">' + imgTag(face(m, id), true, '') + '</div>'; }
+  function tone(m, id){ return m.works[id] && m.works[id].type === 'Painting' ? ' artwork-photo' : ''; }
+  function thumb(m, id){ return '<div class="ph' + tone(m, id) + '">' + imgTag(face(m, id), true, '') + '</div>'; }
   function row(m, id){
     var w = m.works[id];
-    return '<a class="row' + (isSeen(m.id, id) ? ' seen' : '') + '" href="#/' + m.id + '/' + id + '">' + (img(m, id) ? thumb(m, id) : frame(w.title)) +
+    return '<a class="row' + (isSeen(m.id, id) ? ' seen' : '') + '" href="#/' + m.id + '/' + id + '">' + (img(m, id) ? thumb(m, id) : frame(w.title, (order(m).filter(function(o){ return o.id === id; })[0] || { room: {} }).room.num || numeral(m))) +
       '<div class="tx"><h3>' + esc(w.title) + '</h3><p>' + esc(w.artist) + '</p>' + SEEN + '</div><span class="go">' + I.fwd + '</span></a>';
   }
+  function numeral(m){ return ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][ROME.museums.filter(function(x){ return x.ready; }).indexOf(m)] || ''; }
   function head(m, on){
-    var k = counts(m), o = img(m, m.inside);
-    return bar('#/', 'All places') + '<section class="wrap mus"><div><h1 tabindex="-1">' + esc(m.name) + '</h1><p class="facts">' + k.rooms + ' rooms \u00b7 ' + (highlights(m).length ? highlights(m).length + ' essential works \u00b7 ' : '') + k.works + ' in all' + ((HL[m.id] || {}).time ? ' \u00b7 ' + esc(HL[m.id].time) : '') + '</p><p class="intro">' + esc(m.intro) + '</p>' +
-      '<div class="prog"><span>' + k.seen + ' of ' + k.works + ' seen</span><div><b style="width:' + (100 * k.seen / k.works).toFixed(1) + '%"></b></div></div></div>' +
-      (o ? '<figure><div class="ph">' + imgTag(o, false, 'Inside ' + m.name, true) + '</div></figure>' : '') + '</section>' + tabs(m, on);
+    var k = counts(m), o = (window.ROME_HERO || {})[m.id], nth = numeral(m);
+    return bar('#/', 'All places') + '<section class="wrap mus"><div><h1 tabindex="-1">' + esc(m.name) + '</h1><p class="facts">' + (m.roomCount || k.rooms) + ' rooms \u00b7 ' + (highlights(m).length ? highlights(m).length + ' essential works \u00b7 ' : '') + k.works + ' in all' + ((HL[m.id] || {}).time ? ' \u00b7 ' + esc(HL[m.id].time) : '') + '</p><p class="intro">' + esc(m.intro) + '</p>' +
+      tickets(m) + '<div class="prog"><span>' + k.seen + ' of ' + k.works + ' seen</span><div><b style="width:' + (100 * k.seen / k.works).toFixed(1) + '%"></b></div></div></div>' +
+      '<figure class="hero">' + (o && o.src ? '<div class="ph"><img src="' + esc(o.src) + '" alt="' + esc(o.alt || m.name) + '" width="' + o.w + '" height="' + o.h + '"' + LOADED + (o.crop ? ' style="object-position:' + o.crop[0] + '% ' + o.crop[1] + '%;transform:scale(' + o.crop[2] + ');transform-origin:' + o.crop[0] + '% ' + o.crop[1] + '%"' : '') + '></div>' : frame(m.name, nth)) + '</figure></section>' + tabs(m, on);
   }
+  /* only ever from the museum's own data: no ticketUrl, no button */
+  function tickets(m){ return m.ticketUrl ? '<p class="tickets"><a class="btn line" href="' + esc(m.ticketUrl) + '" target="_blank" rel="noopener">Official Tickets \u2197</a>' + (m.bookingNote ? '<span>' + esc(m.bookingNote) + '</span>' : '') + '</p>' : ''; }
   function museumView(m){
     var hs = highlights(m); if (!hs.length) return roomsView(m);
     var h = '<div class="view">' + head(m, 'hl') + '<main class="wrap">' + toggle(m, false) + '<div class="sec-t"><h2>Essential works</h2><p>' + esc(HL[m.id].note) + '</p></div><ol class="stops-h">';
     hs.forEach(function(o){
       var w = m.works[o.id], e = hl(m, o.id), p = face(m, o.id);
-      h += '<li><a class="hl' + (isSeen(m.id, o.id) ? ' seen' : '') + '" href="#/' + m.id + '/' + o.id + '">' + (p ? (e.crop ? cropTag(p, e.crop, .75, true) : '<div class="ph">' + imgTag(p, false, '') + '</div>') : '') +
+      h += '<li><a class="hl' + (isSeen(m.id, o.id) ? ' seen' : '') + '" href="#/' + m.id + '/' + o.id + '">' + (p ? (e.crop ? cropTag(p, e.crop, .75, true) : '<div class="ph">' + imgTag(p, false, '') + '</div>') : frame(w.title, o.room.num || numeral(m))) +
         '<div class="tx"><p class="wh">' + esc(roomLabel(o.room)) + '</p><h3>' + esc(w.title) + '</h3><p class="by">' + esc(w.artist) + '</p><p class="why">' + esc(e.why || w.lead) + '</p>' + SEEN + '</div></a></li>';
     });
     return h + '</ol><div class="more"><a class="btn line" href="#/' + m.id + '/~rooms">See all ' + counts(m).rooms + ' rooms</a></div>' +
@@ -746,116 +808,88 @@ a,button{transition:opacity .16s ease,border-color .16s ease,background-color .1
     return sub(m, 'story', 'How it all got here', esc(m.name) + ', ' + (m.span || '1605 to today'), '<div class="tl">' + m.story.map(function(s){ return '<div class="tl-i"><p class="yr">' + esc(s.year) + '</p><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>'; }).join('') + '</div>');
   }
   function visitView(m){
-    return sub(m, 'visit', 'Before you go in', esc(m.name), '<div class="tl">' + m.visit.map(function(s){ return '<div class="tip"><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>'; }).join('') + '</div><details class="credits"><summary>Photo credits</summary><ul>' +
-      [m.cover, m.inside].concat(order(m).map(function(o){ return o.id; })).map(function(k){ return creditLi(m.works[k] ? m.works[k].title : (k === m.cover ? 'Cover photo' : 'Gallery interior'), img(m, k)) + creditLi((m.works[k] || {}).title + ' (studio photo)', plate(m, k)); }).join('') + '</ul></details>');
+    return sub(m, 'visit', 'Before you go in', esc(m.name), tickets(m) + '<div class="tl">' + m.visit.map(function(s){ return '<div class="tip"><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>'; }).join('') + '</div><details class="credits"><summary>Photo credits</summary><ul>' +
+      [m.cover].concat(order(m).map(function(o){ return o.id; })).map(function(k){ return creditLi(m.works[k] ? m.works[k].title : 'Cover photo', img(m, k)) + creditLi((m.works[k] || {}).title + ' (studio photo)', plate(m, k)); }).join('') + ((window.ROME_HERO || {})[m.id] && !/studio/.test(window.ROME_HERO[m.id].src || '') ? creditLi('Photo at the top of the page', window.ROME_HERO[m.id]) : '') + '</ul></details>');
   }
+  /* ---------- map: the supplied SVG, with numbered pins from the data on top. Nothing else is drawn. ---------- */
   function roomsOf(m){ var o = {}; m.floors.forEach(function(f){ f.rooms.forEach(function(r){ o[r.id] = r; }); }); return o; }
-  function zoneTitle(z, rooms){ return z.title || roomLabel(rooms[z.rooms[0]]); }
-  function zoneSub(z, rooms){ var r = rooms[z.rooms[0]]; return z.sub || (r.num ? r.name : ''); }
-  function zoneCount(z, rooms){ var n = 0; z.rooms.forEach(function(id){ n += rooms[id].works.length; }); return n + (n === 1 ? ' work' : ' works'); }
+  function roomOf(m, id){ var hit = null; m.floors.forEach(function(f){ f.rooms.forEach(function(r){ if (r.id === id) hit = r; }); }); return hit; }
+  function pinTitle(p, rooms){ if (!p.rooms) return ''; var r = rooms[p.rooms[0]]; return p.title || (r ? roomLabel(r) : 'Stop ' + p.n); }
+  function pinSub(p, rooms){ if (!p.rooms) return ''; var r = rooms[p.rooms[0]]; return p.sub || (r && r.num ? r.name : ''); }
+  function pinCount(p, rooms){ if (p.id) return ''; var n = 0; p.rooms.forEach(function(id){ if (rooms[id]) n += rooms[id].works.length; }); return n + (n === 1 ? ' work' : ' works'); }
   function mapView(m){
     var P = planOf(m), rooms = roomsOf(m), lv = state.lvl[m.id] || 0;
-    function paths(a, cls){ return (a || []).map(function(d){ return '<path class="' + cls + '" d="' + d + '"/>'; }).join(''); }
     var h = '<div class="view" id="mapv">' + bar('#/' + m.id, m.short || m.name) + '<main class="wrap page"><h1 tabindex="-1">' + esc(P.title || 'Floor plan') + '</h1><p class="sub">' + esc(m.name) + '</p>';
     if (P.levels.length > 1) h += '<div class="lvls">' + P.levels.map(function(L, i){ return '<button class="lvl' + (i === lv ? ' on' : '') + '" data-l="' + i + '">' + esc(L.name) + '</button>'; }).join('') + '</div>';
     h += '<div class="plans">';
     P.levels.forEach(function(L, li){
-      var clip = L.clip ? ' clip-path="url(#clip' + li + ')"' : '', pins = '', labels = '', stops = '';
-      h += '<section class="plan' + (li === lv ? ' on' : '') + '" data-l="' + li + '"><p class="plan-sub">' + esc(L.sub) + '</p>' +
-        '<svg class="map' + (L.mass ? '' : ' bold') + '" viewBox="-3 -3 ' + (L.w + 6) + ' ' + (L.h + 6) + '" role="img" aria-label="' + esc(L.name) + ' plan">';
-      if (L.clip) h += '<defs><clipPath id="clip' + li + '"><path d="' + L.mass[0] + '" clip-rule="evenodd"/></clipPath></defs>';
-      h += paths(L.green, 'pg') + paths(L.mass, 'pm') + paths(L.courts, 'pc') + paths(L.lines, 'pl');
-      (L.plain || []).forEach(function(o){
-        h += paths(o.d, 'po' + (o.open ? ' open' : '')) + (o.label ? '<text class="n' + (o.sm ? ' sm' : '') + '" x="' + o.x + '" y="' + (o.y + (o.sm ? 1.6 : 2.6)) + '">' + o.label + '</text>' : '<text class="t" x="' + o.x + '" y="' + (o.y + 1.2) + '">' + esc(o.text) + '</text>');
+      var pins = '', stops = '';
+      (L.pins || []).forEach(function(p, pi){
+        var key = li + '.' + pi, w = p.id && m.works[p.id], aria = esc(w ? p.n + ', ' + w.title : pinTitle(p, rooms) + ', ' + pinCount(p, rooms));
+        if (p.x != null) pins += '<button class="fpin' + (w ? ' wk' : '') + '" data-z="' + key + '" style="left:' + (100 * p.x / L.w).toFixed(2) + '%;top:' + (100 * p.y / L.h).toFixed(2) + '%" aria-label="' + aria + '"><span>' + esc(p.n) + '</span></button>';
+        if (w && p.x != null) return;
+        stops += '<li><button class="stop" data-z="' + key + '"><span class="sn">' + esc(p.n) + '</span><span class="st"><b>' + esc(w ? w.title : pinTitle(p, rooms)) + '</b><small>' + esc(w ? (p.sub || '') : pinCount(p, rooms)) + '</small></span>' + I.fwd + '</button></li>';
       });
-      L.zones.forEach(function(z, zi){
-        var key = li + '.' + zi, aria = esc(zoneTitle(z, rooms) + ', ' + zoneCount(z, rooms));
-        if (z.d && z.d.length) h += '<g class="pz s-' + z.stone + '" data-z="' + key + '"' + clip + (z.n ? '' : ' role="button" tabindex="0" aria-label="' + aria + '"') + '>' + paths(z.d, '') + '</g>';
-        if (z.label) labels += '<text class="n s-' + z.stone + '" data-zl="' + key + '" x="' + z.x + '" y="' + (z.y + 2.6) + '">' + z.label + '</text>';
-        else if (z.text) labels += '<text class="t s-' + z.stone + '" data-zl="' + key + '" style="fill:var(--fg)" x="' + z.x + '" y="' + (z.y + 1.2) + '">' + esc(z.text) + '</text>';
-        if (z.n){
-          pins += '<g class="pin" data-z="' + key + '" role="button" tabindex="0" aria-label="' + aria + '"><circle class="hit" cx="' + z.x + '" cy="' + z.y + '" r="5.6"/><g class="dot"><circle class="c" cx="' + z.x + '" cy="' + z.y + '" r="3.2"/><text x="' + z.x + '" y="' + (z.y + 1.22) + '">' + z.n + '</text></g></g>';
-          stops += '<li><button class="stop" data-z="' + key + '"><span class="sn s-' + z.stone + '">' + z.n + '</span><span class="st"><b>' + esc(zoneTitle(z, rooms)) + '</b><small>' + esc(zoneCount(z, rooms)) + '</small></span>' + I.fwd + '</button></li>';
-        }
-      });
-      if (L.clip) h += paths(L.mass, 'pm line');
-      h += labels;
-      if (L.spur) h += '<path class="pr s" d="' + L.spur + '"/>';
-      if (L.route) h += '<path class="pr c" pathLength="1" d="' + L.route + '"/><path class="pr l" pathLength="1" d="' + L.route + '"/>';
-      h += pins;
-      (L.tags || []).forEach(function(t){
-        h += '<text class="tg" x="' + t.x + '" y="' + t.y + '">' + esc(t.t) + '</text>';
-        if (t.k === 'door' || t.k === 'down') h += '<path class="mk" d="M' + (t.x - 1.7) + ' ' + (t.y + 1.5) + 'h3.4l-1.7 2.4z"/>';
-        if (t.k === 'up') h += '<path class="mk" d="M' + (t.x - 1.7) + ' ' + (t.y - 3.6) + 'h3.4l-1.7 -2.4z"/>';
-      });
-      if (L.north) h += '<g transform="translate(' + L.north[0] + ' ' + L.north[1] + ')"><path class="mk" d="M0 -5.2L2 1.6L0 .5L-2 1.6Z"/><text class="tg" y="6">N</text></g>';
-      if (L.scale) h += '<path class="sc" d="M' + L.scale[0] + ' ' + (L.scale[1] - 1.2) + 'v1.2h' + L.scale[2] + 'v-1.2"/><text class="tg" x="' + (L.scale[0] + L.scale[2] / 2) + '" y="' + (L.scale[1] + 4.4) + '">' + esc(L.scale[3]) + '</text>';
-      h += '</svg>' + (stops ? '<ol class="stops">' + stops + '</ol>' : '') + '</section>';
+      h += '<section class="plan' + (li === lv ? ' on' : '') + '" data-l="' + li + '">' + (L.sub ? '<p class="plan-sub">' + esc(L.sub) + '</p>' : '') +
+        '<div class="fp" style="aspect-ratio:' + L.w + '/' + L.h + '"><img src="' + esc(L.file) + '" width="' + L.w + '" height="' + L.h + '" alt="' + esc(L.name) + ' plan">' + pins + '</div>' + (stops ? '<ol class="stops">' + stops + '</ol>' : '') + '</section>';
     });
-    if (P.note) h += '<p class="plan-note">' + esc(P.note) + '</p>';
     if (P.credit) h += '<p class="plan-note">' + esc(P.credit) + '</p>';
     return h + '</div></main>' + tabs(m, 'map') + '<div class="pad-b"></div><div class="sheet" id="sheet"><button class="sheet-bg" aria-label="Close"></button><div class="sheet-card" role="dialog" aria-modal="true"><div id="sheet-in"></div></div></div></div>';
   }
   function bindMap(m){
     var mv = document.getElementById('mapv'), sheet = document.getElementById('sheet'); if (!mv) return;
-    var P = planOf(m), rooms = roomsOf(m);
-    function mark(key){
-      [].forEach.call(mv.querySelectorAll('.map'), function(s){ s.classList.toggle('sel', !!key && s.parentNode.getAttribute('data-l') === String(key).split('.')[0]); });
-      [].forEach.call(mv.querySelectorAll('[data-z],[data-zl]'), function(e){ e.classList.toggle('on', !!key && (e.getAttribute('data-z') || e.getAttribute('data-zl')) === key); });
-    }
-    var from = null;
-    function shut(){ sheet.classList.remove('open'); if (from) from.focus({ preventScroll: true }); from = null; document.body.style.overflow = ''; mark(null); state.zone = null; }
+    var P = planOf(m), rooms = roomsOf(m), from = null;
+    function mark(key){ [].forEach.call(mv.querySelectorAll('[data-z]'), function(e){ e.classList.toggle('on', !!key && e.getAttribute('data-z') === key); }); }
+    function shut(){ sheet.classList.remove('open'); document.body.style.overflow = ''; mark(null); state.zone = null; if (from) from.focus({ preventScroll: true }); from = null; }
     function show(key){
-      var k = key.split('.'), z = P.levels[+k[0]] && P.levels[+k[0]].zones[+k[1]]; if (!z) return;
-      var sub = zoneSub(z, rooms), b = '';
-      z.rooms.forEach(function(id){
-        var r = rooms[id];
-        if (z.rooms.length > 1) b += '<h3 class="sheet-r">' + esc((r.num ? 'Room ' + r.num + '. ' : '') + r.name) + '</h3>';
+      var k = key.split('.'), p = P.levels[+k[0]] && (P.levels[+k[0]].pins || [])[+k[1]]; if (!p) return;
+      var sub = pinSub(p, rooms), b = '', first = null, wr = p.id && roomOf(m, p.roomId);
+      if (wr){ first = wr.id; b = '<div class="rows">' + [p.id].concat(wr.works.filter(function(x){ return x !== p.id; })).map(function(x){ return row(m, x); }).join('') + '</div>'; }
+      else p.rooms.forEach(function(id){
+        var r = rooms[id]; if (!r) return; first = first || id;
+        if (p.rooms.length > 1) b += '<h3 class="sheet-r">' + esc((r.num ? 'Room ' + r.num + '. ' : '') + r.name) + '</h3>';
         b += '<div class="rows">' + r.works.map(function(w){ return row(m, w); }).join('') + '</div>';
       });
-      document.getElementById('sheet-in').innerHTML = '<div class="sheet-h"><div class="sheet-hin">' + (z.n ? '<span class="sn s-' + z.stone + '">' + z.n + '</span>' : '') +
-        '<div class="sheet-t"><h2>' + esc(zoneTitle(z, rooms)) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>' +
-        '<button class="sheet-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div></div>' +
-        '<div class="sheet-b">' + b + '<a class="btn line sheet-go" href="#/' + m.id + '/@' + z.rooms[0] + '">Show in the room list ' + I.fwd + '</a></div>';
-      mark(key); from = document.activeElement; sheet.classList.add('open'); var sx = sheet.querySelector('.sheet-x'); if (sx) sx.focus({ preventScroll: true }); document.body.style.overflow = 'hidden'; state.zone = m.id + ':' + key;
+      document.getElementById('sheet-in').innerHTML = '<div class="sheet-h"><div class="sheet-hin"><span class="sn">' + esc(p.n) + '</span><div class="sheet-t"><h2>' + esc(wr ? roomLabel(wr) : pinTitle(p, rooms)) + '</h2>' + (wr ? (wr.num ? '<p>' + esc(wr.name) + '</p>' : '') : (sub ? '<p>' + esc(sub) + '</p>' : '')) + '</div>' +
+        '<button class="sheet-x" aria-label="Close">' + ic('M5 5l14 14M19 5L5 19', 20) + '</button></div></div><div class="sheet-b">' + b + (first ? '<a class="btn line sheet-go" href="#/' + m.id + '/@' + first + '">Show in the room list ' + I.fwd + '</a>' : '') + '</div>';
+      mark(key); from = document.activeElement; sheet.classList.add('open'); document.body.style.overflow = 'hidden'; state.zone = m.id + ':' + key;
+      var sx = sheet.querySelector('.sheet-x'); if (sx) sx.focus({ preventScroll: true });
     }
+    /* put the SVG file itself in the page, so its labels use the site's own lettering */
+    [].forEach.call(mv.querySelectorAll('.fp img'), function(im){ fetch(im.getAttribute('src')).then(function(x){ return x.ok ? x.text() : ''; }).then(function(t){
+      if (t.indexOf('<svg') < 0) return; var box = document.createElement('div'); box.innerHTML = t.slice(t.indexOf('<svg')); var sv = box.firstElementChild;
+      sv.removeAttribute('width'); sv.removeAttribute('height'); sv.setAttribute('role', 'img'); sv.setAttribute('aria-label', im.alt); im.replaceWith(sv); }).catch(function(){}); });
     mv.addEventListener('click', function(e){
       var l = e.target.closest('.lvl'), z = e.target.closest('[data-z]');
-      if (l){ var i = l.getAttribute('data-l'); state.lvl[m.id] = +i;
-        [].forEach.call(mv.querySelectorAll('.lvl,.plan'), function(x){ x.classList.toggle('on', x.getAttribute('data-l') === i); }); return; }
+      if (l){ var i = l.getAttribute('data-l'); state.lvl[m.id] = +i; [].forEach.call(mv.querySelectorAll('.lvl,.plan'), function(x){ x.classList.toggle('on', x.getAttribute('data-l') === i); }); return; }
       if (e.target.closest('.sheet-bg,.sheet-x')){ shut(); return; }
+      /* pins are close together and each has a 44px target, so a tap goes to the pin whose centre is nearest */
+      var fp = e.target.closest('.fp');
+      if (fp && e.clientX){ var best = null, bd = 34; [].forEach.call(fp.querySelectorAll('.fpin'), function(b){ var r = b.getBoundingClientRect(), d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); if (d < bd){ bd = d; best = b; } }); if (best) z = best; else if (!e.target.closest('.stop')) z = null; }
       if (z) show(z.getAttribute('data-z'));
     });
-    mv.addEventListener('keydown', function(e){
-      var z = e.target.closest && e.target.closest('g[data-z]');
-      if (z && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); show(z.getAttribute('data-z')); }
-      if (e.key === 'Escape' && sheet.classList.contains('open')) shut();
-    });
+    mv.addEventListener('keydown', function(e){ if (e.key === 'Escape' && sheet.classList.contains('open')) shut(); });
+    /* dev helper: ?debugPins=1 on a local preview. Click the plan to read and copy that spot's x and y. */
+    if (/[?&]debugPins=1/.test(location.search) && /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)){
+      var tip = document.createElement('p'); tip.className = 'pin-debug'; tip.textContent = 'debugPins: click the plan'; mv.appendChild(tip);
+      [].forEach.call(mv.querySelectorAll('.fp'), function(fp, li){ fp.addEventListener('click', function(e){
+        if (e.target.closest('.fpin')) return; var b = fp.getBoundingClientRect(), L = P.levels[li];
+        var t = 'x: ' + ((e.clientX - b.left) / b.width * L.w).toFixed(1) + ', y: ' + ((e.clientY - b.top) / b.height * L.h).toFixed(1);
+        tip.textContent = L.name + '  ' + t + '  (copied)'; if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function(){}); }); });
+    }
     if (state.zone && state.zone.indexOf(m.id + ':') === 0) show(state.zone.slice(m.id.length + 1));
   }
 
   /* ---------- artwork ---------- */
   function seenLabel(on){ return on ? I.check + '<span>Seen</span>' : '<span>Mark as seen</span>'; }
-  function miniMap(m, room){
-    var P = planOf(m); if (!P) return '';
-    for (var i = 0; i < P.levels.length; i++){
-      var L = P.levels[i], hit = L.zones.filter(function(z){ return z.rooms.indexOf(room.id) > -1; })[0]; if (!hit) continue;
-      var d = (L.mass || []).map(function(p){ return '<path d="' + p + '"/>'; }).join('');
-      L.zones.concat(L.plain || []).forEach(function(z){ if (z !== hit) (z.d || []).forEach(function(p){ d += '<path d="' + p + '"/>'; }); });
-      (hit.d || []).forEach(function(p){ d += '<path class="me" d="' + p + '"/>'; });
-      if (!(hit.d || []).length) d += '<circle cx="' + hit.x + '" cy="' + hit.y + '" r="6"/>';
-      return { z: m.id + ':' + i + '.' + L.zones.indexOf(hit), l: i, svg: '<svg class="mini" viewBox="-1 -1 ' + (L.w + 2) + ' ' + (L.h + 2) + '" aria-hidden="true">' + d + '</svg>' };
-    }
-    return '';
-  }
   function workView(m, id){
     var w = m.works[id], ord = order(m), i = ord.map(function(o){ return o.id; }).indexOf(id), o = ord[i], pic = img(m, id), main = face(m, id), old = plate(m, id);
-    var prev = ord[i - 1], next = ord[i + 1], seen = isSeen(m.id, id), spots = spotsOf(m, id), mini = miniMap(m, o.room), e = hl(m, id) || {};
+    var prev = ord[i - 1], next = ord[i + 1], seen = isSeen(m.id, id), spots = spotsOf(m, id), mini = null, e = hl(m, id) || {};
     var lead1 = e.first != null ? e.first : w.look.findIndex(function(l, n){ return spots[n]; });
     var alt = w.title + ' by ' + w.artist;
-    var h = '<div class="view">' + bar('#/' + m.id, m.short || m.name) + '<main class="wrap"><div class="work"><figure class="plate' + (old ? ' studio' : '') + '">' + (pic ?
+    var h = '<div class="view">' + bar('#/' + m.id, m.short || m.name) + '<main class="wrap"><div class="work"><figure class="plate' + (old ? ' studio' : '') + tone(m, id) + '">' + (pic ?
       '<button class="piece" id="piece" aria-label="Zoom in on ' + esc(w.title) + '">' + imgTag(main, false, alt, true) + '</button><div class="tools"><span class="zoom" aria-hidden="true">' + I.zoom + 'Zoom</span>' + '</div>'
-      : frame(w.title)) + '</figure><div class="tomb"><h1 tabindex="-1">' + esc(w.title) + '</h1><p class="artist">' + esc(w.artist) + '</p><p class="meta">' + esc(w.date + ', ' + low(w.medium)) + '</p>' +
+      : frame(w.title, o.room.num || numeral(m))) + '</figure><div class="tomb"><h1 tabindex="-1">' + esc(w.title) + '</h1><p class="artist">' + esc(w.artist) + '</p><p class="meta">' + esc(w.date + ', ' + low(w.medium)) + '</p>' +
       '<a class="where' + (mini ? '' : ' solo') + '" ' + (mini ? 'data-zone="' + mini.z + '" data-lvl="' + mini.l + '" href="#/' + m.id + '/~map"' : 'href="#/' + m.id + '/@' + o.room.id + '"') + '><span><b>' + esc(roomLabel(o.room)) + '</b><span>' + esc((o.room.num ? o.room.name + ', ' : '') + (o.floor.where || low(o.floor.name))) + '</span><span class="nth">Work ' + (i + 1) + ' of ' + ord.length + '</span><u>' + (mini ? 'Show on the map' : 'Show the room') + '</u></span>' + (mini ? mini.svg : '') + '</a>' +
       (w.roomNote ? '<p class="warn">' + esc(w.roomNote) + '</p>' : '') + '<p class="lead">' + esc(w.lead) + '</p>';
     if (lead1 > -1) h += '<button class="first-look spot' + (spots[lead1] ? '' : ' noimg-l') + '" data-spot="' + lead1 + '"><span class="tx"><b>Look closer</b><span>' + esc(w.look[lead1]) + '</span></span>' + (spots[lead1] ? cropTag(pic, tile(spots[lead1]), 1, true) : '') + '</button>';
