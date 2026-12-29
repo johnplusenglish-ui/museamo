@@ -52,9 +52,9 @@ window.ROME_IMAGES.capitoline = {
   "edits": "resized"
  },
  "spinario": {
-  "src": "img/cp-spinario-m.jpg",
-  "sm": "img/cp-spinario-s.jpg",
-  "big": "img/cp-spinario-l.jpg",
+  "src": "img/cp-spinario-pale-m.jpg",
+  "sm": "img/cp-spinario-pale-s.jpg",
+  "big": "img/cp-spinario-pale-l.jpg",
   "w": 960,
   "h": 640,
   "lic": "CC0",
@@ -62,7 +62,8 @@ window.ROME_IMAGES.capitoline = {
   "by": "Wilfredo Rodríguez",
   "via": "Wikimedia Commons",
   "page": "https://commons.wikimedia.org/wiki/File:Capitoline_Spinario,_head_and_shoulders_on_white,_Musei_Capitolini.jpg",
-  "edits": "cropped or adjusted, resized"
+  "edits": "cropped or adjusted, resized, turned black and white",
+  "baked": true
  },
  "brutus": {
   "src": "img/cp-brutus-m.jpg",
@@ -78,9 +79,9 @@ window.ROME_IMAGES.capitoline = {
   "edits": "resized"
  },
  "wolf": {
-  "src": "img/cp-wolf-m.jpg",
-  "sm": "img/cp-wolf-s.jpg",
-  "big": "img/cp-wolf-l.jpg",
+  "src": "img/cp-wolf-pale-m.jpg",
+  "sm": "img/cp-wolf-pale-s.jpg",
+  "big": "img/cp-wolf-pale-l.jpg",
   "w": 960,
   "h": 768,
   "lic": "CC BY-SA 4.0",
@@ -88,12 +89,13 @@ window.ROME_IMAGES.capitoline = {
   "by": "Merulana",
   "via": "Wikimedia Commons",
   "page": "https://commons.wikimedia.org/wiki/File:Lupa_Capitolina_con_sfondo_nero.jpg",
-  "edits": "cropped or adjusted, resized"
+  "edits": "cropped or adjusted, resized, turned black and white, black background made pale",
+  "baked": true
  },
  "medusa": {
-  "src": "img/cp-medusa-m.jpg",
-  "sm": "img/cp-medusa-s.jpg",
-  "big": "img/cp-medusa-l.jpg",
+  "src": "img/cp-medusa-pale-m.jpg",
+  "sm": "img/cp-medusa-pale-s.jpg",
+  "big": "img/cp-medusa-pale-l.jpg",
   "w": 960,
   "h": 1192,
   "lic": "CC0",
@@ -101,7 +103,8 @@ window.ROME_IMAGES.capitoline = {
   "by": "Wilfredo Rodríguez",
   "via": "Wikimedia Commons",
   "page": "https://commons.wikimedia.org/wiki/File:Medusa_head_attributed_to_Gianlorenzo_Bernini_(Rome).jpg",
-  "edits": "resized"
+  "edits": "resized, turned black and white, black background made pale",
+  "baked": true
  },
  "artemis": {
   "src": "img/cp-artemis-m.jpg",
@@ -117,9 +120,9 @@ window.ROME_IMAGES.capitoline = {
   "edits": "resized"
  },
  "commodus": {
-  "src": "img/cp-commodus-m.jpg",
-  "sm": "img/cp-commodus-s.jpg",
-  "big": "img/cp-commodus-l.jpg",
+  "src": "img/cp-commodus-pale-m.jpg",
+  "sm": "img/cp-commodus-pale-s.jpg",
+  "big": "img/cp-commodus-pale-l.jpg",
   "w": 960,
   "h": 1248,
   "lic": "CC0",
@@ -127,7 +130,8 @@ window.ROME_IMAGES.capitoline = {
   "by": "Wilfredo Rodríguez",
   "via": "Wikimedia Commons",
   "page": "https://commons.wikimedia.org/wiki/File:Emperor_Commodus_as_Hercules_in_Capitoline_Museum,_Rome,_Italy.jpg",
-  "edits": "resized"
+  "edits": "resized, turned black and white, black background made pale",
+  "baked": true
  },
  "esquiline": {
   "src": "img/cp-esquiline-m.jpg",
@@ -169,9 +173,9 @@ window.ROME_IMAGES.capitoline = {
   "edits": "resized"
  },
  "lionhorse": {
-  "src": "img/cp-lionhorse-m.jpg",
-  "sm": "img/cp-lionhorse-s.jpg",
-  "big": "img/cp-lionhorse-l.jpg",
+  "src": "img/cp-lionhorse-pale-m.jpg",
+  "sm": "img/cp-lionhorse-pale-s.jpg",
+  "big": "img/cp-lionhorse-pale-l.jpg",
   "w": 960,
   "h": 613,
   "lic": "CC0",
@@ -179,7 +183,8 @@ window.ROME_IMAGES.capitoline = {
   "by": "Wilfredo Rodríguez",
   "via": "Wikimedia Commons",
   "page": "https://commons.wikimedia.org/wiki/File:Lion_attacking_a_horse,_probably_made_in_northern_Greece_or_Asia_Minor,_325%E2%80%93300_BC,_restored_in_Rome_in_1594,_Capitoline_Museums.jpg",
-  "edits": "resized"
+  "edits": "resized, turned black and white, black background made pale",
+  "baked": true
  },
  "hercules": {
   "src": "img/cp-hercules-m.jpg",

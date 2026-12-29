@@ -658,6 +658,9 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
 .mus.door + .tabs + main .sec-t{margin-top:14px}
 @media (max-width:959px){ .mus.door .hero .ph{aspect-ratio:2/1} }
 @media (min-width:960px){ .mus.door{padding-top:28px} .mus.door + .tabs + main .toggle{margin-top:4px} }
+/* a wide statue shown whole, standing on the bottom of its frame. The frame is the same pale as the picture's ground. */
+.ph.whole{background:#F0EADE}
+.hl .ph.whole img{width:100%;height:100%;object-fit:contain;object-position:100% 100%}
 
 /* ---------- phones: the app's look. Pale plaster, dark ink, EB Garamond titles, fine rules.
    Red belongs to one thing only: the main action on the screen. ---------- */
@@ -979,10 +982,12 @@ p.p-for:active{opacity:1}
   /* ---------- museum ---------- */
   var SEEN = '<span class="seen-t">' + I.check + 'Seen</span>';
   function tone(m, id){ return m.works[id] && m.works[id].type === 'Painting' ? ' artwork-photo' : ''; }
+  /* on computers the Capitoline's marble and bronze are black and white, by the same rule phones use. Gilding, red marble, mosaics and paintings keep their colour. */
+  function bw(m, id){ return !phone && m.id === 'capitoline' && stone(m, id) ? ' mono' : ''; }
   function thumb(m, id){ if (phone) return mat(m, id, true); return '<div class="ph' + tone(m, id) + '">' + imgTag(face(m, id), true, '') + '</div>'; }
   function row(m, id, c){
     var w = m.works[id], at = window.ROME_VISITS && window.ROME_VISITS[m.id] ? '/' + (c || 'works') : '';
-    return '<a class="row' + (isSeen(m.id, id) ? ' seen' : '') + '" href="#/' + m.id + '/' + id + at + '">' + (img(m, id) ? thumb(m, id) : frame(w.title, (order(m).filter(function(o){ return o.id === id; })[0] || { room: {} }).room.num || numeral(m))) +
+    return '<a class="row' + (isSeen(m.id, id) ? ' seen' : '') + bw(m, id) + '" href="#/' + m.id + '/' + id + at + '">' + (img(m, id) ? thumb(m, id) : frame(w.title, (order(m).filter(function(o){ return o.id === id; })[0] || { room: {} }).room.num || numeral(m))) +
       '<div class="tx"><h3>' + esc(w.title) + '</h3><p>' + esc(w.artist) + '</p>' + SEEN + '</div><span class="go">' + I.fwd + '</span></a>';
   }
   function numeral(m){ return ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][ROME.museums.filter(function(x){ return x.ready; }).indexOf(m)] || ''; }
@@ -1000,7 +1005,7 @@ p.p-for:active{opacity:1}
     var h = '<div class="view">' + head(m, 'hl') + '<main class="wrap">' + toggle(m, false) + '<div class="sec-t" id="six"><h2 tabindex="-1">Essential works</h2><p>' + esc(HL[m.id].note) + '</p></div><ol class="stops-h">';
     hs.forEach(function(o){
       var w = m.works[o.id], e = hl(m, o.id), p = face(m, o.id);
-      h += '<li><a class="hl' + (isSeen(m.id, o.id) ? ' seen' : '') + '" href="#/' + m.id + '/' + o.id + (VISITS[m.id] ? '/visit' : '') + '">' + (p ? (e.crop ? cropTag(p, e.crop, .75, true) : '<div class="ph">' + imgTag(p, false, '') + '</div>') : frame(w.title, o.room.num || numeral(m))) +
+      h += '<li><a class="hl' + (isSeen(m.id, o.id) ? ' seen' : '') + bw(m, o.id) + '" href="#/' + m.id + '/' + o.id + (VISITS[m.id] ? '/visit' : '') + '">' + (p ? (e.whole ? '<div class="ph whole">' + imgTag(p, false, '') + '</div>' : e.crop ? cropTag(p, e.crop, .75, true) : '<div class="ph">' + imgTag(p, false, '') + '</div>') : frame(w.title, o.room.num || numeral(m))) +
         '<div class="tx"><p class="wh">' + esc(roomLabel(o.room)) + '</p><h3>' + esc(w.title) + '</h3><p class="by">' + esc(w.artist) + '</p><p class="why">' + esc(e.why || w.lead) + '</p>' + SEEN + '</div></a></li>';
     });
     return h + '</ol><div class="more"><a class="btn line" href="#/' + m.id + '/~rooms">' + (VISITS[m.id] ? 'Browse ' + counts(m).works + ' works by room' : 'See all ' + counts(m).rooms + ' rooms') + '</a></div>' +
@@ -1172,7 +1177,7 @@ p.p-for:active{opacity:1}
     return '<nav class="ptabs" aria-label="Museamo">' + t('explore', 'Explore', '#/') + t('visit', 'My visit', '#/~visit') + t('saved', 'Saved', '#/~saved') + '</nav>';
   }
   /* marble and plain bronze are shown in black and white. Coloured stone, gilding, mosaics and paint keep their colour. */
-  function stone(m, id){ var w = m.works[id]; return !!w && w.type !== 'Painting' && !/Staircase/.test(w.title) && /marble|bronze|stone|granite/i.test(w.medium) && !/mosaic|colour|paint|gild|red|stucco|architect|tufa/i.test(w.medium); }
+  function stone(m, id){ var w = m.works[id]; return !!w && !(img(m, id) || {}).baked && w.type !== 'Painting' && !/Staircase/.test(w.title) && /marble|bronze|stone|granite/i.test(w.medium) && !/mosaic|colour|paint|gild|red|stucco|architect|tufa/i.test(w.medium); }
   function ppic(m, id){ var s = mine(m, id); return s && s.pic ? s.pic : img(m, id); }
   function mono(m, id){ var s = mine(m, id); return !(s && s.pic) && stone(m, id) ? ' mono' : ''; }
   function mat(m, id, small, alt){
@@ -1383,7 +1388,7 @@ p.p-for:active{opacity:1}
     var prev = c === 'visit' ? hop(st[k - 1]) : ord[i - 1], next = c === 'visit' ? hop(st[k + 1]) : ord[i + 1], seen = isSeen(m.id, id), spots = spotsOf(m, id), mini = null, e = hl(m, id) || {};
     var lead1 = own ? own.first : e.first != null ? e.first : w.look.findIndex(function(l, n){ return spots[n]; });
     var alt = w.title + ' by ' + w.artist;
-    var h = '<div class="view">' + bar(V ? upOf(m, c) : '#/' + m.id, c === 'works' ? 'All works' : c === 'map' ? 'Map' : m.short || m.name) + '<main class="wrap"><div class="work"><figure class="plate' + (old ? ' studio' : '') + tone(m, id) + '">' + (pic ?
+    var h = '<div class="view">' + bar(V ? upOf(m, c) : '#/' + m.id, c === 'works' ? 'All works' : c === 'map' ? 'Map' : m.short || m.name) + '<main class="wrap' + bw(m, id) + '"><div class="work"><figure class="plate' + (old ? ' studio' : '') + tone(m, id) + '">' + (pic ?
       '<button class="piece" id="piece" aria-label="Zoom in on ' + esc(w.title) + '">' + imgTag(main, false, alt, true) + '</button><div class="tools"><span class="zoom" aria-hidden="true">' + I.zoom + 'Zoom</span>' + '</div>'
       : frame(w.title, o.room.num || numeral(m))) + '</figure><div class="tomb"><h1 tabindex="-1">' + esc(w.title) + '</h1><p class="artist">' + esc(w.artist) + '</p><p class="meta">' + esc(w.date + ', ' + low(w.medium)) + '</p>' +
       '<a class="where' + (mini ? '' : ' solo') + '" ' + (mini ? 'data-zone="' + mini.z + '" data-lvl="' + mini.l + '" href="#/' + m.id + '/~map"' : 'href="#/' + m.id + '/@' + o.room.id + '"') + '><span><b>' + esc(roomLabel(o.room)) + '</b><span>' + esc((o.room.num ? o.room.name + ', ' : '') + (o.floor.where || low(o.floor.name))) + '</span><span class="nth">' + (c === 'visit' ? 'Stop ' + (k + 1) + ' of ' + st.length : 'Work ' + (i + 1) + ' of ' + ord.length) + '</span><u>' + (mini ? 'Show on the map' : 'Show the room') + '</u></span>' + (mini ? mini.svg : '') + '</a>' +
@@ -1401,7 +1406,7 @@ p.p-for:active{opacity:1}
     if (pics || words) h += '<section class="closer"><h2>More details</h2><div class="details" style="--n:' + Math.min(4, Math.max(3, (pics.match(/data-spot/g) || []).length)) + '">' + pics + (words ? '<div class="words"><h3>' + (pics ? 'Also worth finding when you\'re there' : 'Worth finding when you\'re there') + '</h3><ul>' + words + '</ul></div>' : '') + '</div></section>';
     function pn(x, dir, cls){ return x ? '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="#/' + m.id + '/' + x.id + (c === 'visit' ? '/visit' : V ? '/works' : '') + '">' + dir(m.works[x.id].title) + '</a>' : '<a class="off" aria-hidden="true"></a>'; }
     h += '<nav class="turn" aria-label="Next and previous works">' + pn(prev, function(t){ return I.back + '<span><small>Before</small><b>' + esc(t) + '</b></span>'; }) + pn(next, function(t){ return '<span><small>' + (c === 'visit' ? 'Next stop' + (next.room.num ? ', Room ' + next.room.num : '') : 'Next') + '</small><b>' + esc(t) + '</b></span>' + I.fwd; }) + '</nav>' +
-      (pic ? '<p class="credit">Image: ' + creditText(main) + (old ? '. Close-ups: ' + creditText(pic) : '') + '</p>' : '') + '</main><div class="pad-b"></div><div class="dock"><div class="dock-in">' +
+      (pic ? '<p class="credit">Image: ' + creditText(main) + (old ? '. Close-ups: ' + creditText(pic) : '') + (bw(m, id) ? '. Shown in black and white' : '') + '</p>' : '') + '</main><div class="pad-b"></div><div class="dock"><div class="dock-in">' +
       pn(prev, function(t){ return I.back + '<span class="vh">Before: ' + esc(t) + '</span>'; }) + '<a class="rm" href="#/' + m.id + '/@' + o.room.id + '"><span>' + esc(o.room.num ? 'Room ' + o.room.num : 'This room') + '</span></a>' +
       '<button class="sb' + (seen ? ' on' : '') + '" data-seen aria-pressed="' + seen + '">' + seenLabel(seen) + '</button>' + pn(next, function(t){ return I.fwd + '<span class="vh">Next: ' + esc(t) + '</span>'; }) + '</div></div></div>';
     return h;
@@ -1467,8 +1472,8 @@ p.p-for:active{opacity:1}
     var sb = app.querySelectorAll('[data-seen]');
     [].forEach.call(sb, function(b){ b.addEventListener('click', function(){ var on = toggleSeen(m.id, s); [].forEach.call(sb, function(x){ x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); x.innerHTML = seenLabel(on); }); }); });
     [].forEach.call(app.querySelectorAll('.spot'), function(b){ b.addEventListener('click', function(){
-      var n = +b.getAttribute('data-spot'), sp = spotsOf(m, s)[n]; if (sp) openViewer(img(m, s), m.works[s].title, sp, m.works[s].look[n], b); }); });
-    var pc = document.getElementById('piece'); if (pc) pc.addEventListener('click', function(){ openViewer(face(m, s), m.works[s].title, null, '', pc); });
+      viewer.classList.toggle('mono', !!bw(m, s)); var n = +b.getAttribute('data-spot'), sp = spotsOf(m, s)[n]; if (sp) openViewer(img(m, s), m.works[s].title, sp, m.works[s].look[n], b); }); });
+    var pc = document.getElementById('piece'); if (pc) pc.addEventListener('click', function(){ viewer.classList.toggle('mono', !!bw(m, s)); openViewer(face(m, s), m.works[s].title, null, '', pc); });
     var wh = app.querySelector('.where[data-zone]'); if (wh) wh.addEventListener('click', function(){ state.zone = wh.getAttribute('data-zone'); state.lvl[m.id] = +wh.getAttribute('data-lvl'); });
   }
 
