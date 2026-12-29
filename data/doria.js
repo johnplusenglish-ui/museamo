@@ -32,22 +32,22 @@ window.ROME.museums.push({
       sub: "A little Versailles, with Caravaggio round the corner",
       rooms: [
         { id: "mirrors", num: "", name: "The Hall of Mirrors", works: ["mirrorhall"] },
-        { id: "corsorooms", num: "", name: "The Rooms on the Corso", works: ["flight", "magdalene"] }
+        { id: "corsorooms", num: "", name: "The Rooms on the Corso", works: ["flight", "magdalene", "youngbaptist"] }
       ]
     },
     {
       id: "wing3", name: "Third Wing and the big halls", where: "Third Wing",
       sub: "Correggio, Bruegel, then the largest room",
       rooms: [
-        { id: "w3", num: "", name: "The Third Wing", works: ["allegory", "naples"] },
-        { id: "aldobrandini", num: "", name: "The Aldobrandini Hall", works: ["salome", "double", "centaur", "deposition"] },
-        { id: "green", num: "", name: "The Green Room", works: ["annunciation", "lamentation"] }
+        { id: "w3", num: "", name: "The Third Wing", works: ["allegory", "naples", "bassano"] },
+        { id: "aldobrandini", num: "", name: "The Aldobrandini Hall", works: ["salome", "double", "endymion", "centaur", "deposition"] },
+        { id: "green", num: "", name: "The Green Room", works: ["annunciation", "anthony", "lamentation"] }
       ]
     },
     {
       id: "wing4", name: "Fourth Wing", where: "Fourth Wing",
       sub: "The lady of the house, and a great many animals",
-      rooms: [ { id: "w4", num: "", name: "The Fourth Wing", works: ["olimpia", "eden"] } ]
+      rooms: [ { id: "w4", num: "", name: "The Fourth Wing", works: ["olimpia", "nativity", "jerome", "eden"] } ]
     }
   ],
   works: {
@@ -340,6 +340,90 @@ window.ROME.museums.push({
         "Adam and Eve, tiny, in the distance.",
         "The two leopards playing.",
         "One bird. Pick any one, and see how finished it is."
+      ]
+    },
+    youngbaptist: {
+      title: "Young John the Baptist", artist: "Caravaggio", date: "about 1602", medium: "Oil on canvas", type: "Painting",
+      lead: "If you've been to the Capitoline Museums, you've met this boy. Same grin, same ram.",
+      facts: [
+        { k: "Two of the same", t: "The Capitoline has an almost identical picture. For years people argued about which one was the original." },
+        { k: "Did he copy himself?", t: "The gallery lists this one as Caravaggio's too. Some experts think another painter copied it. Look, and decide." },
+        { k: "Where's the saint?", t: "There's no halo and no cross. If the title weren't there, you'd never guess." }
+      ],
+      look: [
+        "His face, looking back at you over his shoulder.",
+        "The ram, close enough to kiss.",
+        "The red and white cloth, and the light across his knee."
+      ]
+    },
+    bassano: {
+      title: "The Earthly Paradise", artist: "Jacopo Bassano", date: "1568 to 1576", medium: "Oil on canvas", type: "Painting", wide: true,
+      lead: "The Garden of Eden, run by a farmer from the Veneto.",
+      facts: [
+        { k: "A country painter", t: "Jacopo worked in the small town of Bassano, not in Venice. He knew what cows look like when nobody's posing them." },
+        { k: "No drama", t: "There's no thunder and no angel with a sword. The gallery says it feels like an ordinary day." },
+        { k: "Compare", t: "Jan Brueghel's version is in the next wing. His animals are jewels. These are livestock." }
+      ],
+      look: [
+        "Adam and Eve, taking it easy.",
+        "The animals. Which ones did he see every morning?",
+        "The last strip of light, far away under the clouds."
+      ]
+    },
+    endymion: {
+      title: "Sleeping Endymion", artist: "Guercino", date: "about 1647", medium: "Oil on canvas", type: "Painting",
+      lead: "A shepherd has fallen asleep over his telescope. The moon is in love with him.",
+      facts: [
+        { k: "The story", t: "The moon goddess fell for Endymion while he slept. She asked for him to sleep for ever, so he'd never grow old." },
+        { k: "A modern shepherd", t: "Telescopes were the latest science. Galileo had used one to look at the moon less than forty years before, and got into trouble for what he saw." },
+        { k: "Why it works", t: "Guercino gives a very old story a brand-new gadget. It's like painting Cupid with a phone." }
+      ],
+      look: [
+        "The telescope across his lap.",
+        "The thin moon behind him.",
+        "His heavy head, resting on his hand."
+      ]
+    },
+    anthony: {
+      title: "The Temptations of Saint Anthony", artist: "Bernardo Parentino", date: "about 1480 to 1494", medium: "Oil on panel", type: "Painting", wide: true,
+      lead: "An old man wants a quiet life in the desert. The demons have other plans.",
+      facts: [
+        { k: "One of three", t: "Three panels tell his story. He gives his money away, demons offer him more, and when that fails they beat him up." },
+        { k: "Hard as metal", t: "Parentino worked in Mantua, near the great Mantegna. The figures look carved, not painted." },
+        { k: "Prince Camillo's taste", t: "Camillo Pamphilj bought them. He loved tiny detail, which is why he owned so many Flemish pictures too." }
+      ],
+      look: [
+        "The demons. No two are the same.",
+        "The saint, flat on the ground in the middle of it all.",
+        "The sharp folds in the clothes."
+      ]
+    },
+    nativity: {
+      title: "The Nativity", artist: "Parmigianino", date: "about 1525", medium: "Oil on panel", type: "Painting",
+      lead: "Everything's twisting, nobody's calm, and one man seems to be running out of the picture.",
+      facts: [
+        { k: "Raphael reborn", t: "Parmigianino arrived in Rome at twenty-one. People said Raphael had come back to life." },
+        { k: "Who are these people?", t: "They aren't shepherds and they aren't kings. The gallery admits that it doesn't know." },
+        { k: "Half of a pair", t: "It was made to go with a Virgin and Child, which is in the gallery too." }
+      ],
+      look: [
+        "The figure hurrying off behind Mary.",
+        "The pointing finger.",
+        "How long the arms and necks are. That was the fashion."
+      ]
+    },
+    jerome: {
+      title: "Saint Jerome", artist: "Jusepe de Ribera", date: "1637", medium: "Oil on canvas", type: "Painting",
+      lead: "Ribera could paint old skin better than anyone alive. Here's the proof.",
+      facts: [
+        { k: "A Spaniard in Naples", t: "Ribera was born near Valencia and lived in Naples, which Spain ruled. He learned from Caravaggio's pictures and made them rougher." },
+        { k: "Who Jerome was", t: "He translated the Bible into Latin, and spent years as a hermit in the desert. Painters loved him because he was old, thin and dramatic." },
+        { k: "Real people", t: "Ribera used ordinary old men as models and didn't tidy them up." }
+      ],
+      look: [
+        "The skin on his chest and arms.",
+        "His hands.",
+        "The dark all round him, which is Caravaggio's idea."
       ]
     }
   },

@@ -639,6 +639,16 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
 .hl .frame{aspect-ratio:4/3;width:100%;margin-bottom:12px;font-size:18px}
 .hl .frame small,.row .frame small{display:none}
 
+/* map pins: the square itself reacts, never its invisible 44px target */
+.fpin,.fpin:focus,.fpin:focus-visible{outline:none;background:none;touch-action:manipulation}
+.fpin span{transition:transform .24s cubic-bezier(.22,1,.36,1)}
+.fpin:focus-visible span{outline:2px solid var(--ink-primary);outline-offset:2px}
+.fpin:active span{transform:scale(.88)}
+.fpin.on{z-index:2}
+.fpin.on span{transform:scale(1.18)}
+@media (hover:hover){ .fpin:hover{z-index:1} .fpin:hover:not(.on):not(:active) span{transform:scale(1.12)} }
+.fp svg,.fp svg *{pointer-events:none;outline:none}
+
 </style>
 </head>
 <body>
@@ -863,9 +873,8 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
       var l = e.target.closest('.lvl'), z = e.target.closest('[data-z]');
       if (l){ var i = l.getAttribute('data-l'); state.lvl[m.id] = +i; [].forEach.call(mv.querySelectorAll('.lvl,.plan'), function(x){ x.classList.toggle('on', x.getAttribute('data-l') === i); }); return; }
       if (e.target.closest('.sheet-bg,.sheet-x')){ shut(); return; }
-      /* pins are close together and each has a 44px target, so a tap goes to the pin whose centre is nearest */
-      var fp = e.target.closest('.fp');
-      if (fp && e.clientX){ var best = null, bd = 34; [].forEach.call(fp.querySelectorAll('.fpin'), function(b){ var r = b.getBoundingClientRect(), d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); if (d < bd){ bd = d; best = b; } }); if (best) z = best; else if (!e.target.closest('.stop')) z = null; }
+      /* neighbouring 44px targets overlap, so a tap on one goes to the pin whose centre is nearest. Blank floor does nothing. */
+      if (z && e.detail && z.classList.contains('fpin')){ var bd = 1e9; [].forEach.call(z.parentNode.querySelectorAll('.fpin'), function(p){ var r = p.getBoundingClientRect(), d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); if (d < bd){ bd = d; z = p; } }); }
       if (z) show(z.getAttribute('data-z'));
     });
     mv.addEventListener('keydown', function(e){ if (e.key === 'Escape' && sheet.classList.contains('open')) shut(); });
@@ -1038,7 +1047,15 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
     var b = e.target.closest('.wing'); if (!b) return;
     var f = document.getElementById('floor-' + b.getAttribute('data-floor')); if (f) f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   });
-  if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  /* new versions: small files first, then switch straight away. If you've started using the page, wait for your next tap to another page. */
+  if ('serviceWorker' in navigator){
+    var sw = navigator.serviceWorker, had = !!sw.controller, used = false, stale = false;
+    ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function(t){ window.addEventListener(t, function(){ used = true; }, { passive: true, once: true }); });
+    var fill = function(){ sw.ready.then(function(r){ if (r.active) r.active.postMessage('fill'); }); };
+    sw.addEventListener('controllerchange', function(){ if (had && !stale){ stale = true; if (!used) location.reload(); } else fill(); had = true; });
+    window.addEventListener('hashchange', function(){ if (stale) location.reload(); });
+    window.addEventListener('load', function(){ sw.register('sw.js', { updateViaCache: 'none' }).then(function(r){ fill(); document.addEventListener('visibilitychange', function(){ if (!document.hidden) r.update().catch(function(){}); }); }).catch(function(){}); });
+  }
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('hashchange', route);
   route();

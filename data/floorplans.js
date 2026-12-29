@@ -770,195 +770,237 @@ window.ROME_FLOORPLANS = {
       "id": "horatii",
       "roomId": "horatii",
       "n": 2,
-      "x": 170,
+      "x": 141,
+      "y": 427
+     },
+     {
+      "id": "urban",
+      "roomId": "horatii",
+      "n": 3,
+      "x": 199,
       "y": 427
      },
      {
       "id": "spinario",
       "roomId": "triumphs",
-      "n": 3,
+      "n": 4,
       "x": 141,
       "y": 678
      },
      {
       "id": "brutus",
       "roomId": "triumphs",
-      "n": 4,
+      "n": 5,
       "x": 199,
       "y": 678
      },
      {
       "id": "wolf",
       "roomId": "wolfroom",
-      "n": 5,
+      "n": 6,
       "x": 317.5,
       "y": 678
      },
      {
       "id": "medusa",
       "roomId": "geese",
-      "n": 6,
+      "n": 7,
       "x": 420,
+      "y": 678
+     },
+     {
+      "id": "artemis",
+      "roomId": "eagles",
+      "n": 8,
+      "x": 507.5,
       "y": 678
      },
      {
       "id": "commodus",
       "roomId": "lamiani",
-      "n": 7,
+      "n": 9,
       "x": 701,
       "y": 678
      },
      {
       "id": "esquiline",
       "roomId": "lamiani",
-      "n": 8,
+      "n": 10,
       "x": 759,
       "y": 678
      },
      {
       "id": "marcus",
       "roomId": "exedra",
-      "n": 9,
-      "x": 681,
+      "n": 11,
+      "x": 652,
       "y": 847
      },
      {
       "id": "bronze",
       "roomId": "exedra",
-      "n": 10,
-      "x": 739,
+      "n": 12,
+      "x": 710,
+      "y": 847
+     },
+     {
+      "id": "lionhorse",
+      "roomId": "exedra",
+      "n": 13,
+      "x": 768,
       "y": 847
      },
      {
       "id": "hercules",
       "roomId": "jupiter",
-      "n": 11,
+      "n": 14,
       "x": 881,
       "y": 847
      },
      {
       "id": "temple",
       "roomId": "jupiter",
-      "n": 12,
+      "n": 15,
       "x": 939,
       "y": 847
      },
      {
+      "id": "sebastian",
+      "roomId": "g6",
+      "n": 18,
+      "x": 445,
+      "y": 1068
+     },
+     {
       "id": "fortune",
       "roomId": "petronilla",
-      "n": 13,
+      "n": 19,
       "x": 592,
       "y": 1082
      },
      {
       "id": "baptist",
       "roomId": "petronilla",
-      "n": 14,
+      "n": 20,
       "x": 650,
       "y": 1082
      },
      {
       "id": "burial",
       "roomId": "petronilla",
-      "n": 15,
+      "n": 21,
       "x": 708,
       "y": 1082
      },
      {
       "id": "romulus",
       "roomId": "petronilla",
-      "n": 16,
+      "n": 22,
       "x": 621,
       "y": 1132
      },
      {
       "id": "sibyl",
       "roomId": "petronilla",
-      "n": 17,
+      "n": 23,
       "x": 679,
       "y": 1132
      },
      {
+      "id": "baptism",
+      "roomId": "g3",
+      "n": 16,
+      "x": 443.5,
+      "y": 1268
+     },
+     {
+      "id": "europa",
+      "roomId": "g3",
+      "n": 17,
+      "x": 501.5,
+      "y": 1268
+     },
+     {
       "id": "veiovis",
       "roomId": "tabularium",
-      "n": 18,
+      "n": 24,
       "x": 511,
       "y": 1612
      },
      {
       "id": "forumview",
       "roomId": "tabularium",
-      "n": 19,
+      "n": 25,
       "x": 569,
       "y": 1612
      },
      {
       "id": "marforio",
       "roomId": "ncourt",
-      "n": 20,
+      "n": 26,
       "x": 370,
       "y": 1848
      },
      {
       "id": "oldwoman",
       "roomId": "gallery",
-      "n": 21,
+      "n": 27,
       "x": 505,
       "y": 2328
      },
      {
       "id": "dovemosaic",
       "roomId": "doves",
-      "n": 22,
+      "n": 28,
       "x": 365,
       "y": 2128
      },
      {
       "id": "venus",
       "roomId": "venusroom",
-      "n": 23,
+      "n": 29,
       "x": 385,
       "y": 2508
      },
      {
       "id": "gaul",
       "roomId": "gaulroom",
-      "n": 28,
+      "n": 34,
       "x": 651,
       "y": 2038
      },
      {
       "id": "cupid",
       "roomId": "gaulroom",
-      "n": 29,
+      "n": 35,
       "x": 709,
       "y": 2038
      },
      {
       "id": "faun",
       "roomId": "faunroom",
-      "n": 27,
+      "n": 33,
       "x": 680,
       "y": 2168
      },
      {
       "id": "centaurs",
       "roomId": "greathall",
-      "n": 26,
+      "n": 32,
       "x": 680,
       "y": 2328
      },
      {
       "id": "homer",
       "roomId": "philosophers",
-      "n": 25,
+      "n": 31,
       "x": 680,
       "y": 2488
      },
      {
       "id": "fonseca",
       "roomId": "emperors",
-      "n": 24,
+      "n": 30,
       "x": 680,
       "y": 2608
      }
@@ -1029,84 +1071,126 @@ window.ROME_FLOORPLANS = {
       "id": "flight",
       "roomId": "corsorooms",
       "n": 8,
-      "x": 151,
+      "x": 122,
       "y": 787
      },
      {
       "id": "magdalene",
       "roomId": "corsorooms",
       "n": 9,
-      "x": 209,
+      "x": 180,
+      "y": 787
+     },
+     {
+      "id": "youngbaptist",
+      "roomId": "corsorooms",
+      "n": 10,
+      "x": 238,
       "y": 787
      },
      {
       "id": "allegory",
       "roomId": "w3",
-      "n": 10,
-      "x": 491,
+      "n": 11,
+      "x": 462,
       "y": 770
      },
      {
       "id": "naples",
       "roomId": "w3",
-      "n": 11,
-      "x": 549,
+      "n": 12,
+      "x": 520,
+      "y": 770
+     },
+     {
+      "id": "bassano",
+      "roomId": "w3",
+      "n": 13,
+      "x": 578,
       "y": 770
      },
      {
       "id": "olimpia",
       "roomId": "w4",
-      "n": 18,
+      "n": 22,
+      "x": 793,
+      "y": 557
+     },
+     {
+      "id": "nativity",
+      "roomId": "w4",
+      "n": 23,
       "x": 851,
+      "y": 557
+     },
+     {
+      "id": "jerome",
+      "roomId": "w4",
+      "n": 24,
+      "x": 909,
       "y": 557
      },
      {
       "id": "eden",
       "roomId": "w4",
-      "n": 19,
-      "x": 909,
+      "n": 25,
+      "x": 967,
       "y": 557
      },
      {
       "id": "salome",
       "roomId": "aldobrandini",
-      "n": 12,
-      "x": 433,
+      "n": 14,
+      "x": 404,
       "y": 912
      },
      {
       "id": "double",
       "roomId": "aldobrandini",
-      "n": 13,
-      "x": 491,
+      "n": 15,
+      "x": 462,
+      "y": 912
+     },
+     {
+      "id": "endymion",
+      "roomId": "aldobrandini",
+      "n": 16,
+      "x": 520,
       "y": 912
      },
      {
       "id": "centaur",
       "roomId": "aldobrandini",
-      "n": 14,
-      "x": 549,
+      "n": 17,
+      "x": 578,
       "y": 912
      },
      {
       "id": "deposition",
       "roomId": "aldobrandini",
-      "n": 15,
-      "x": 607,
+      "n": 18,
+      "x": 636,
       "y": 912
      },
      {
       "id": "annunciation",
       "roomId": "green",
-      "n": 16,
-      "x": 851,
+      "n": 19,
+      "x": 822,
+      "y": 858
+     },
+     {
+      "id": "anthony",
+      "roomId": "green",
+      "n": 20,
+      "x": 880,
       "y": 858
      },
      {
       "id": "lamentation",
       "roomId": "green",
-      "n": 17,
-      "x": 909,
+      "n": 21,
+      "x": 938,
       "y": 858
      }
     ]

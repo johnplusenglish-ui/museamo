@@ -23,19 +23,23 @@ window.ROME.museums.push({
       id: "first", name: "Palazzo dei Conservatori, first floor", where: "Palazzo dei Conservatori",
       sub: "The city magistrates' rooms, then the bronzes under glass",
       rooms: [
-        { id: "horatii", num: "", name: "Hall of the Horatii and Curiatii", works: ["horatii"] },
+        { id: "horatii", num: "", name: "Hall of the Horatii and Curiatii", works: ["horatii", "urban"] },
         { id: "triumphs", num: "", name: "Hall of the Triumphs", works: ["spinario", "brutus"] },
         { id: "wolfroom", num: "", name: "Hall of the She-wolf", works: ["wolf"] },
         { id: "geese", num: "", name: "Hall of the Geese", works: ["medusa"] },
+        { id: "eagles", num: "", name: "Hall of the Eagles", works: ["artemis"] },
         { id: "lamiani", num: "", name: "Halls of the Horti Lamiani", works: ["commodus", "esquiline"] },
-        { id: "exedra", num: "", name: "Exedra of Marcus Aurelius", works: ["marcus", "bronze"] },
+        { id: "exedra", num: "", name: "Exedra of Marcus Aurelius", works: ["marcus", "bronze", "lionhorse"] },
         { id: "jupiter", num: "", name: "The Temple of Jupiter", works: ["hercules", "temple"] }
       ]
     },
     {
       id: "second", name: "Picture Gallery, second floor", where: "Palazzo dei Conservatori, second floor",
       sub: "The oldest public collection of paintings",
-      rooms: [ { id: "petronilla", num: "", name: "Hall of Saint Petronilla", works: ["fortune", "baptist", "burial", "romulus", "sibyl"] } ]
+      rooms: [
+        { id: "g3", num: "III", name: "Venice in the 1500s", works: ["baptism", "europa"] },
+        { id: "g6", num: "VI", name: "Bologna, from the Carracci to Reni", works: ["sebastian"] },
+        { id: "petronilla", num: "", name: "Hall of Saint Petronilla", works: ["fortune", "baptist", "burial", "romulus", "sibyl"] } ]
     },
     {
       id: "under", name: "Under the square", where: "Under the square",
@@ -101,7 +105,7 @@ window.ROME.museums.push({
       ],
       look: [
         "The hair. It ought to fall forward, and it doesn't.",
-        "How hard he's concentrating.",
+        "His face, bent over the foot. Nothing else exists.",
         "The gap between his arms and his leg. Walk round and watch it change shape."
       ]
     },
@@ -500,6 +504,94 @@ window.ROME.museums.push({
         "His hand, holding her face still.",
         "How young they are. They're nearly children.",
         "The way the two bodies make one shape."
+      ]
+    },
+    urban: {
+      title: "Pope Urban VIII", artist: "Gian Lorenzo Bernini and workshop", date: "1635 to 1640", medium: "Marble", type: "Sculpture",
+      lead: "He's the pope who made Bernini. Bernini pays him back with two and a half metres of marble.",
+      facts: [
+        { k: "The perfect customer", t: "Maffeo Barberini knew Bernini as a boy and spotted what he could do. As pope he gave him Saint Peter's to play with." },
+        { k: "A hand from the workshop", t: "The museum lists this as Bernini and helpers. He designed it, and other people did a lot of the carving." },
+        { k: "Face to face", t: "At the other end of the hall sits Innocent X, in bronze, by Algardi. Innocent hated the Barberini and drove them out of Rome. Now they have to look at each other for ever." }
+      ],
+      look: [
+        "The raised hand, blessing you or stopping you.",
+        "The robe, with folds deep enough to lose a coin in.",
+        "The papal crown with its three layers.",
+        "Innocent, across the room. Who won?"
+      ]
+    },
+    artemis: {
+      title: "Artemis of Ephesus", artist: "Roman, after a Greek original", date: "After a work of the 2nd century BC", medium: "Marble and bronze", type: "Antiquity",
+      lead: "She isn't the slim huntress you know. This Artemis comes from Turkey, and she's in charge of absolutely everything that grows.",
+      facts: [
+        { k: "A wonder of the world", t: "Her temple at Ephesus was one of the Seven Wonders. Copies of her statue were sold all over the Roman world." },
+        { k: "What are they?", t: "Breasts, eggs, or parts of bulls that were sacrificed to her? People have argued about it for centuries." },
+        { k: "Two materials", t: "The body is marble. The face, hands and feet are bronze." }
+      ],
+      look: [
+        "The rows on her chest. Make up your own mind.",
+        "The animals climbing up her skirt.",
+        "The dark metal face against the pale stone."
+      ]
+    },
+    lionhorse: {
+      title: "Lion Attacking a Horse", artist: "Greek, restored by Ruggero Bascapè", date: "4th to 2nd century BC, restored 1594", medium: "Marble", type: "Antiquity", wide: true,
+      lead: "Before the wolf, this was the symbol of Rome. It wasn't a friendly message.",
+      facts: [
+        { k: "Good government", t: "In the Middle Ages it stood on the Capitoline as a picture of justice. The strong lion was the city. You were the horse." },
+        { k: "Sentences read here", t: "Judges are said to have read out death sentences beside it." },
+        { k: "Part 1594", t: "The horse's head, legs and tail and the lion's back legs were added by Ruggero Bascapè, a pupil of Michelangelo." },
+        { k: "A trip to California", t: "It was restored in 2012 and shown at the Getty Villa in Malibu before it came home." }
+      ],
+      look: [
+        "The claws, deep in the horse's side.",
+        "The lion's mane, worn smooth by centuries outdoors.",
+        "The join between old stone and new. The horse's head is the easy one."
+      ]
+    },
+    baptism: {
+      title: "The Baptism of Christ", artist: "Titian", date: "1511 to 1512", medium: "Oil on canvas", type: "Painting",
+      lead: "Two people are changing the history of the world. A third has paid to watch.",
+      facts: [
+        { k: "The man in the corner", t: "He's Giovanni Ram, a merchant who lived in Venice and ordered the picture. He stands close enough to get wet." },
+        { k: "Very early Titian", t: "He was in his early twenties. The soft evening landscape is what Venice was teaching its painters." },
+        { k: "It came with the Caravaggios", t: "It belonged to the Pio family, and the pope bought it for the gallery in 1750." }
+      ],
+      look: [
+        "Giovanni Ram, in profile, thinking hard.",
+        "The water running over Christ's head.",
+        "The sunset behind the trees."
+      ]
+    },
+    europa: {
+      title: "The Rape of Europa", artist: "Paolo Veronese", date: "1580 to 1585", medium: "Oil on canvas", type: "Painting", wide: true,
+      lead: "What a lovely white bull. What could possibly go wrong?",
+      facts: [
+        { k: "The story", t: "Jupiter fancied a princess called Europa, so he turned himself into a gentle bull. She climbed on. He ran into the sea and swam to Crete with her." },
+        { k: "Told in stages", t: "Read it like a comic. She gets on at the front, she's led away, and then she's out at sea." },
+        { k: "There's another", t: "Veronese's most famous version hangs in the Doge's Palace in Venice." },
+        { k: "The name stuck", t: "The continent is named after her, which is worth thinking about downstairs, in the room where the Treaty of Rome was signed." }
+      ],
+      look: [
+        "The bull licking her foot. He's the king of the gods.",
+        "Her silk dress, coming undone.",
+        "The same princess again, small and far away, going out to sea.",
+        "The cupids in the trees, throwing flowers."
+      ]
+    },
+    sebastian: {
+      title: "Saint Sebastian", artist: "Guido Reni", date: "1615 to 1616", medium: "Oil on canvas", type: "Painting",
+      lead: "He's been shot with arrows and he's never looked better.",
+      facts: [
+        { k: "The story", t: "Sebastian was a Roman soldier who became a Christian. He was tied up and shot by archers. He survived that, and was killed later." },
+        { k: "Hardly a scratch", t: "Reni wasn't interested in blood. He wanted a beautiful body and a face turned up to heaven." },
+        { k: "One of several", t: "The picture was a success, so there are other versions, including a famous one in Genoa." }
+      ],
+      look: [
+        "His eyes, turned up.",
+        "The arrows. Count them. There are fewer than you expect.",
+        "The light on his chest against the dark sky."
       ]
     }
   },
