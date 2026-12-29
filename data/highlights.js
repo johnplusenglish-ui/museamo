@@ -1,7 +1,7 @@
 /* The short edit for each museum: five to eight works, shown in walking order (the app sorts them by room).
    why = one line for the list. crop = [x%, y%, zoom] for the thumbnail. first = which "look" line to show early on the work's page. */
 window.ROME_HIGHLIGHTS = {
-  borghese: { note: "Six works, in the order you'll walk past them.", works: {
+  borghese: { note: "Six works, in the order you'll walk past them.", time: "2 hours", works: {
     david: { why: "Michelangelo's David thinks about it. This one is halfway through the throw.", crop: [48, 28, 1.35] },
     apollo: { why: "A girl turns into a tree while you watch. If you only have energy for one, make it this.", crop: [56, 25, 1.3], first: 0 },
     proserpina: { why: "Pluto's fingers sink into her thigh, and it's all marble.", crop: [58, 27, 1.35] },
@@ -50,9 +50,4 @@ window.ROME_PLATES = { borghese: {
   "page": "https://commons.wikimedia.org/wiki/File:Beeldhouwwerk_Pluto_en_Proserpina_ROMA._Galleria_Borghese_-_Ratto_di_Proserpina._(Bernini.)_(titel_op_object),_RP-F-F01141-EU_(cropped).jpg",
   "edits": "cropped, one tone for the set"
  }
-} };
-/* Real 3D scans, played from Sketchfab (needs a signal). Only scans of the actual statue: check each one by eye before adding it. */
-window.ROME_SCANS = { borghese: {
-  apollo: { id: "28f019be2e1143ec84af9ec7ca5be008", by: "egiptologo91", note: "The leaves are rougher than the real ones." },
-  proserpina: { id: "dd671b1fc15c481b8592284e155cd8cb", by: "egiptologo91" }
 } };
