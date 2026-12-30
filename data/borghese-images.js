@@ -9,7 +9,6 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY-SA 4.0",
   "by": "Alvesgaspar",
   "page": "https://commons.wikimedia.org/wiki/File:Rape_of_Prosepina_September_2015-2b.jpg",
-  "big": "img/cover-l.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -21,7 +20,6 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY-SA 4.0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:07-_Galleria_Borghese,_Sala_XIV,_Loggia_del_Lanfranco_-FG08.jpg",
-  "big": "img/inside-l.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -33,7 +31,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC0",
   "by": "Daderot",
   "page": "https://commons.wikimedia.org/wiki/File:Aeneas,_Anchises,_and_Ascanius_by_Bernini,_1618-1620,_marble,_view_1_-_Galleria_Borghese_-_Rome,_Italy_-_DSC04797.jpg",
-  "big": "img/aeneas-l.jpg",
+  "big": "img/aeneas-z.jpg",
   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "edits": "resized"
  },
@@ -45,7 +43,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Daderot",
   "page": "https://commons.wikimedia.org/wiki/File:The_Goat_Amalthea_with_the_Infant_Jupiter_and_a_Faun,_by_Gian_Lorenzo_Bernini,_1609-1615,_marble_-_Galleria_Borghese_-_Rome,_Italy_-_DSC04644.jpg",
-  "big": "img/amalthea-l.jpg",
+  "big": "img/amalthea-z.jpg",
   "edits": "resized"
  },
  "antonello": {
@@ -56,7 +54,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Sailko",
   "page": "https://commons.wikimedia.org/wiki/File:Antonello_da_messina,_ritratto_d%27uomo,_1474-75,_02.jpg",
-  "big": "img/antonello-l.jpg",
+  "big": "img/antonello-z.jpg",
   "edits": "resized"
  },
  "apollo": {
@@ -67,7 +65,6 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY-SA 4.0",
   "by": "Architas",
   "page": "https://commons.wikimedia.org/wiki/File:Apollo_and_Daphne_(Bernini)_(cropped).jpg",
-  "big": "img/apollo-l.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "cropped by Paul 012 on Commons; resized"
  },
@@ -79,7 +76,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Oursana",
   "page": "https://commons.wikimedia.org/wiki/File:Young_Sick_Bacchus-Caravaggio_(1593).jpg",
-  "big": "img/bacchus-l.jpg",
+  "big": "img/bacchus-z.jpg",
   "edits": "resized"
  },
  "baptist": {
@@ -90,7 +87,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Masur",
   "page": "https://commons.wikimedia.org/wiki/File:John_the_Baptist_(Galleria_Borghese)-Caravaggio_(1610).jpg",
-  "big": "img/baptist-l.jpg",
+  "big": "img/baptist-z.jpg",
   "edits": "resized"
  },
  "barocci": {
@@ -112,7 +109,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Daderot",
   "page": "https://commons.wikimedia.org/wiki/File:Venus_and_Cupid_with_honeycomb,_by_Lucas_Cranach_the_Elder,_c._1531,_oil_on_panel_-_Galleria_Borghese_-_Rome,_Italy_-_DSC04626.jpg",
-  "big": "img/cranach-l.jpg",
+  "big": "img/cranach-z.jpg",
   "edits": "resized"
  },
  "danae": {
@@ -123,7 +120,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY 3.0",
   "by": "Sailko",
   "page": "https://commons.wikimedia.org/wiki/File:Correggio,_danae,_1530-31,_01.jpg",
-  "big": "img/danae-l.jpg",
+  "big": "img/danae-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by/3.0",
   "edits": "resized"
  },
@@ -135,7 +132,6 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY-SA 4.0",
   "by": "Burkhard Mücke (Pimpinellus)",
   "page": "https://commons.wikimedia.org/wiki/File:Bernini%27s_David_02.jpg",
-  "big": "img/david-l.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -147,7 +143,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Sailko",
   "page": "https://commons.wikimedia.org/wiki/File:Raffaello,_pala_baglioni,_deposizione.jpg",
-  "big": "img/deposition-l.jpg",
+  "big": "img/deposition-z.jpg",
   "edits": "resized"
  },
  "diana": {
@@ -158,7 +154,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY 3.0",
   "by": "Sailko",
   "page": "https://commons.wikimedia.org/wiki/File:Domenichino,_la_caccia_di_diana,_1616-17,_01.jpg",
-  "big": "img/diana-l.jpg",
+  "big": "img/diana-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by/3.0",
   "edits": "resized"
  },
@@ -170,7 +166,8 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Torvindus~commonswiki",
   "page": "https://commons.wikimedia.org/wiki/File:Minerva_dressing_by_Lavinia_Fontana_(1613).jpg",
-  "edits": "resized"
+  "edits": "resized",
+  "big": "img/fontana-l.jpg"
  },
  "fruit": {
   "src": "img/fruit-m.jpg",
@@ -180,7 +177,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Masur",
   "page": "https://commons.wikimedia.org/wiki/File:Boy_with_a_Basket_of_Fruit-Caravaggio_(1593).jpg",
-  "big": "img/fruit-l.jpg",
+  "big": "img/fruit-z.jpg",
   "edits": "resized"
  },
  "goliath": {
@@ -191,7 +188,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Masur",
   "page": "https://commons.wikimedia.org/wiki/File:David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg",
-  "big": "img/goliath-l.jpg",
+  "big": "img/goliath-z.jpg",
   "edits": "resized"
  },
  "hermaphrodite": {
@@ -202,7 +199,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Daderot",
   "page": "https://commons.wikimedia.org/wiki/File:Sleeping_Hermaphroditus,_Roman_copy_of_the_original,_2nd_century_AD,_marble_-_Galleria_Borghese_-_Rome,_Italy_-_DSC04771.jpg",
-  "big": "img/hermaphrodite-l.jpg",
+  "big": "img/hermaphrodite-z.jpg",
   "edits": "resized"
  },
  "jerome": {
@@ -213,7 +210,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Masur",
   "page": "https://commons.wikimedia.org/wiki/File:Saint_Jerome_Writing-Caravaggio_(1605-6).jpg",
-  "big": "img/jerome-l.jpg",
+  "big": "img/jerome-z.jpg",
   "edits": "resized"
  },
  "mosaic": {
@@ -224,7 +221,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Daderot",
   "page": "https://commons.wikimedia.org/wiki/File:Gladiators,_fragment,_Roman,_300-400_AD,_marble_and_limestone_mosaic_-_Galleria_Borghese_-_Rome,_Italy_-_DSC04941.jpg",
-  "big": "img/mosaic-l.jpg",
+  "big": "img/mosaic-z.jpg",
   "edits": "resized"
  },
  "palafrenieri": {
@@ -235,7 +232,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Masur",
   "page": "https://commons.wikimedia.org/wiki/File:Madonna_and_Child_with_St._Anne-Caravaggio_(c._1605-6).jpg",
-  "big": "img/palafrenieri-l.jpg",
+  "big": "img/palafrenieri-z.jpg",
   "edits": "resized"
  },
  "paolina": {
@@ -246,7 +243,6 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY-SA 4.0",
   "by": "Architas",
   "page": "https://commons.wikimedia.org/wiki/File:Paolina_Borghese_(Canova).jpg",
-  "big": "img/paolina-l.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -258,7 +254,6 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY-SA 4.0",
   "by": "Alvesgaspar",
   "page": "https://commons.wikimedia.org/wiki/File:Rape_of_Prosepina_September_2015-3a.jpg",
-  "big": "img/proserpina-l.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -270,7 +265,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Meidosensei",
   "page": "https://commons.wikimedia.org/wiki/File:Tiziano_-_Amor_Sacro_y_Amor_Profano_(Galer%C3%ADa_Borghese,_Roma,_1514).jpg",
-  "big": "img/sacred-l.jpg",
+  "big": "img/sacred-z.jpg",
   "edits": "resized"
  },
  "scipione": {
@@ -281,7 +276,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Daderot",
   "page": "https://commons.wikimedia.org/wiki/File:Scipione_Borghese_by_Gian_Lorenzo_Bernini,_item_CCLXVI,_1632,_marble_-_Galleria_Borghese_-_Rome,_Italy_-_DSC04641.jpg",
-  "big": "img/scipione-l.jpg",
+  "big": "img/scipione-z.jpg",
   "edits": "resized"
  },
  "truth": {
@@ -292,7 +287,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Daderot",
   "page": "https://commons.wikimedia.org/wiki/File:Truth_unveiled_by_Time_by_Bernini,_c._1645-1652,_marble_-_Galleria_Borghese_-_Rome,_Italy_-_DSC04788.jpg",
-  "big": "img/truth-l.jpg",
+  "big": "img/truth-z.jpg",
   "edits": "resized"
  },
  "unicorn": {
@@ -303,7 +298,8 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Oursana",
   "page": "https://commons.wikimedia.org/wiki/File:Lady_with_unicorn_by_Rafael_Santi.jpg",
-  "edits": "resized"
+  "edits": "resized",
+  "big": "img/unicorn-l.jpg"
  },
  "rossi": {
   "src": "img/rossi-m.jpg",
@@ -313,7 +309,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY-SA 4.0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:Mariano_Rossi,_Affreschi_della_volta_del_Salone_d%27ingresso_FG01.jpg",
-  "big": "img/rossi-l.jpg",
+  "big": "img/rossi-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -325,7 +321,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY-SA 4.0",
   "by": "Burkhard Mücke (Pimpinellus)",
   "page": "https://commons.wikimedia.org/wiki/File:Satyr_on_a_dolphin_01.jpg",
-  "big": "img/satyr-l.jpg",
+  "big": "img/satyr-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -337,7 +333,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY-SA 4.0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:30-_Giovanni_Battista_Benvenuti_l%27Ortolano,_Compianto_sul_Cristo_morto_-FG30.jpg",
-  "big": "img/ortolano-l.jpg",
+  "big": "img/ortolano-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -349,7 +345,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY-SA 4.0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:25-_Francesco_Raibolini_il_Francia,_Santo_Stefano,_circa_1475_-FG25.jpg",
-  "big": "img/francia-l.jpg",
+  "big": "img/francia-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -361,7 +357,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY-SA 4.0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:31-_Jacopo_Zucchi,_Amore_e_Psiche,_1589_-FG31.jpg",
-  "big": "img/zucchi-l.jpg",
+  "big": "img/zucchi-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -373,7 +369,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY-SA 4.0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:11-_Giovanni_Lanfranco,_Il_concilio_degli_Dei,_1624-25_-FG11.jpg",
-  "big": "img/lanfranco-l.jpg",
+  "big": "img/lanfranco-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -385,7 +381,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY-SA 4.0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:25-_Giovanni_Gerolamo_Savoldo,_Tobiolo_e_l%27Angelo,_1530_circa_-FG23.jpg",
-  "big": "img/savoldo-l.jpg",
+  "big": "img/savoldo-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -397,7 +393,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Platutitus",
   "page": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Deposition_(Galleria_Borghese).jpg",
-  "big": "img/lamentation-l.jpg",
+  "big": "img/lamentation-z.jpg",
   "edits": "resized"
  },
  "lotto": {
@@ -408,7 +404,7 @@ window.ROME_IMAGES.borghese = {
   "lic": "CC BY 3.0",
   "by": "Sailko",
   "page": "https://commons.wikimedia.org/wiki/File:Lorenzo_lotto,_ritratto_di_mercurio_bua,_1535_ca._01.jpg",
-  "big": "img/lotto-l.jpg",
+  "big": "img/lotto-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by/3.0",
   "edits": "resized"
  }

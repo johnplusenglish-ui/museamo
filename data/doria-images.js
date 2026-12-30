@@ -28,7 +28,7 @@ window.ROME_IMAGES.doria = {
  "lunette": {
   "src": "img/dp-lunette-m.jpg",
   "sm": "img/dp-lunette-s.jpg",
-  "big": "img/dp-lunette-l.jpg",
+  "big": "img/dp-lunette-z.jpg",
   "w": 960,
   "h": 502,
   "lic": "Public domain",
@@ -67,7 +67,7 @@ window.ROME_IMAGES.doria = {
  "innocent": {
   "src": "img/dp-innocent-m.jpg",
   "sm": "img/dp-innocent-s.jpg",
-  "big": "img/dp-innocent-l.jpg",
+  "big": "img/dp-innocent-z.jpg",
   "w": 960,
   "h": 1151,
   "lic": "Public domain",
@@ -80,7 +80,7 @@ window.ROME_IMAGES.doria = {
  "berninipope": {
   "src": "img/dp-berninipope-m.jpg",
   "sm": "img/dp-berninipope-s.jpg",
-  "big": "img/dp-berninipope-l.jpg",
+  "big": "img/dp-berninipope-z.jpg",
   "w": 960,
   "h": 1280,
   "lic": "CC BY 4.0",
@@ -91,20 +91,21 @@ window.ROME_IMAGES.doria = {
   "edits": "resized"
  },
  "mirrorhall": {
-  "src": "img/v-doria.jpg",
-  "sm": "img/v-doria.jpg",
-  "w": 900,
-  "h": 641,
+  "src": "img/dp-mirrorhall-m.jpg",
+  "sm": "img/dp-mirrorhall-s.jpg",
+  "w": 960,
+  "h": 684,
   "lic": "CC BY 3.0",
   "licurl": "https://creativecommons.org/licenses/by/3.0",
   "by": "Sailko",
   "page": "https://commons.wikimedia.org/wiki/File:Palazzo_doria_pamphili,_galleria_degli_specchi_01.jpg",
-  "edits": "resized"
+  "edits": "resized",
+  "big": "img/dp-mirrorhall-z.jpg"
  },
  "flight": {
   "src": "img/dp-flight-m.jpg",
   "sm": "img/dp-flight-s.jpg",
-  "big": "img/dp-flight-l.jpg",
+  "big": "img/dp-flight-z.jpg",
   "w": 960,
   "h": 774,
   "lic": "Public domain",
@@ -117,7 +118,7 @@ window.ROME_IMAGES.doria = {
  "magdalene": {
   "src": "img/dp-magdalene-m.jpg",
   "sm": "img/dp-magdalene-s.jpg",
-  "big": "img/dp-magdalene-l.jpg",
+  "big": "img/dp-magdalene-z.jpg",
   "w": 960,
   "h": 1173,
   "lic": "Public domain",
@@ -130,7 +131,7 @@ window.ROME_IMAGES.doria = {
  "youngbaptist": {
   "src": "img/dp-youngbaptist-m.jpg",
   "sm": "img/dp-youngbaptist-s.jpg",
-  "big": "img/dp-youngbaptist-l.jpg",
+  "big": "img/dp-youngbaptist-z.jpg",
   "w": 960,
   "h": 1297,
   "lic": "Public domain",
@@ -156,7 +157,7 @@ window.ROME_IMAGES.doria = {
  "naples": {
   "src": "img/dp-naples-m.jpg",
   "sm": "img/dp-naples-s.jpg",
-  "big": "img/dp-naples-l.jpg",
+  "big": "img/dp-naples-z.jpg",
   "w": 960,
   "h": 548,
   "lic": "Public domain",
@@ -195,7 +196,7 @@ window.ROME_IMAGES.doria = {
  "double": {
   "src": "img/dp-double-m.jpg",
   "sm": "img/dp-double-s.jpg",
-  "big": "img/dp-double-l.jpg",
+  "big": "img/dp-double-z.jpg",
   "w": 960,
   "h": 643,
   "lic": "Public domain",
@@ -221,7 +222,7 @@ window.ROME_IMAGES.doria = {
  "centaur": {
   "src": "img/dp-centaur-m.jpg",
   "sm": "img/dp-centaur-s.jpg",
-  "big": "img/dp-centaur-l.jpg",
+  "big": "img/dp-centaur-z.jpg",
   "w": 960,
   "h": 1176,
   "lic": "CC BY 3.0",
@@ -273,7 +274,7 @@ window.ROME_IMAGES.doria = {
  "lamentation": {
   "src": "img/dp-lamentation-m.jpg",
   "sm": "img/dp-lamentation-s.jpg",
-  "big": "img/dp-lamentation-l.jpg",
+  "big": "img/dp-lamentation-z.jpg",
   "w": 960,
   "h": 1257,
   "lic": "Public domain",
@@ -286,7 +287,7 @@ window.ROME_IMAGES.doria = {
  "olimpia": {
   "src": "img/dp-olimpia-m.jpg",
   "sm": "img/dp-olimpia-s.jpg",
-  "big": "img/dp-olimpia-l.jpg",
+  "big": "img/dp-olimpia-z.jpg",
   "w": 960,
   "h": 1458,
   "lic": "CC BY 3.0",
@@ -312,7 +313,7 @@ window.ROME_IMAGES.doria = {
  "jerome": {
   "src": "img/dp-jerome-m.jpg",
   "sm": "img/dp-jerome-s.jpg",
-  "big": "img/dp-jerome-l.jpg",
+  "big": "img/dp-jerome-z.jpg",
   "w": 960,
   "h": 1206,
   "lic": "Public domain",

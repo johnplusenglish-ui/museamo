@@ -662,6 +662,12 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
 .ph.whole{background:#F0EADE}
 .hl .ph.whole img{width:100%;height:100%;object-fit:contain;object-position:100% 100%}
 
+/* covers and artwork pages show the photograph's own colour, so a close-up always matches the picture it's cut from */
+.hero picture img,.ph.hero picture img,.plate.artwork-photo img{filter:none}
+.ph picture,.p-hero picture,.cov picture{display:block;width:100%;height:100%}
+.ph picture img,.p-hero picture img{width:100%;height:100%;object-fit:cover}
+.mus .hero .ph picture img{object-position:50% 50%}
+
 /* ---------- phones: the app's look. Pale plaster, dark ink, EB Garamond titles, fine rules.
    Red belongs to one thing only: the main action on the screen. ---------- */
 html.phone{--gut:26px;--bar:68px;--top:54px;--red:#8C352E;--mat:#ECE6DA;--shade:#E5DDCE;--line:#CFC5B4;--soft:#5A5249;--ground:#15120F;
@@ -878,6 +884,7 @@ p.p-for:active{opacity:1}
 <div class="vtools"><button id="vout" aria-label="Zoom out"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/></svg></button><button id="vin" aria-label="Zoom in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5v14"/></svg></button><button id="vx" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <p class="vcap" hidden></p></div>
 <script>window.ROME_HERO = {"borghese": {"w": 1424, "h": 2100, "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "by": "Alvesgaspar", "page": "https://commons.wikimedia.org/wiki/File:Rape_of_Prosepina_September_2015-3a.jpg", "edits": "lamp colour removed, turned black and white, room darkened, cropped", "src": "img/v-proserpina-zoom.jpg", "crop": [50, 1, 1], "alt": "Bernini's Rape of Proserpina in black and white: Pluto's grip, both faces and her raised hand", "status": "approved"}, "barberini": {"w": 960, "h": 707, "lic": "CC BY-SA 4.0", "by": "Alvesgaspar", "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Barberini_May_2022-1.jpg", "src": "img/bb-inside-m.jpg", "alt": "Inside Palazzo Barberini", "status": "carried over from the earlier design, not yet reviewed"}, "vatican": {"w": 960, "h": 704, "lic": "CC BY-SA 4.0", "by": "Alvesgaspar", "page": "https://commons.wikimedia.org/wiki/File:Galleria_delle_carte_geografiche_(Vatican_Museums)_September_2015-1a.jpg", "src": "img/va-inside-m.jpg", "alt": "Inside the Vatican Museums", "status": "carried over from the earlier design, not yet reviewed"}, "capitoline": {"src": "img/v-capitoline.jpg", "sm": "img/v-capitoline.jpg", "w": 900, "h": 757, "lic": "CC0", "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "by": "Jebulon", "page": "https://commons.wikimedia.org/wiki/File:Equestrian_statue_Marcus_Aurelius_replica,_Capitole,_Rome,_Italy.jpg", "edits": "resized", "alt": "The copy of Marcus Aurelius on horseback in the Piazza del Campidoglio", "status": "on the approved list in assets.csv"}, "doria": {"src": "img/v-doria.jpg", "sm": "img/v-doria.jpg", "w": 900, "h": 641, "lic": "CC BY 3.0", "licurl": "https://creativecommons.org/licenses/by/3.0", "by": "Sailko", "page": "https://commons.wikimedia.org/wiki/File:Palazzo_doria_pamphili,_galleria_degli_specchi_01.jpg", "edits": "resized", "alt": "The Hall of Mirrors in the Galleria Doria Pamphilj", "status": "on the approved list in assets.csv"}};</script>
+<script src="data/pictures.js"></script>
 <script src="data/highlights.js"></script>
 <script src="data/floorplans.js"></script>
 <script src="data/borghese-images.js"></script>
@@ -898,7 +905,11 @@ p.p-for:active{opacity:1}
 <script src="data/doria-spots.js"></script>
 <script>
 (function(){
-  var ROME = window.ROME, IMGS = window.ROME_IMAGES || {}, HL = window.ROME_HIGHLIGHTS || {}, PLATES = window.ROME_PLATES || {};
+  var ROME = window.ROME, IMGS = window.ROME_IMAGES || {}, HL = window.ROME_HIGHLIGHTS || {}, PLATES = window.ROME_PLATES || {}, PICS = window.ROME_PICS || {}, COVERS = window.ROME_COVERS || {};
+  /* each picture knows its sizes: src (960 wide), l (artwork page), z (only when zoom is opened), d (close-ups), c (card) */
+  Object.keys(PICS).forEach(function(mid){ Object.keys(PICS[mid]).forEach(function(id){ var o = (IMGS[mid] || {})[id], P = PICS[mid][id], v; if (!o) return;
+    if (P.main){ v = window.ROME_VISITS[mid].works[id]; var c = v.credits[0]; (PLATES[mid] = PLATES[mid] || {})[id] = { src: P.main[0], w: P.main[1], h: P.main[2], sm: P.sm, z: P.z, d: P.d, c: P.c, own: 1, by: c.by, lic: c.lic, licurl: c.licurl, page: c.url, via: c.via, edits: c.edits.toLowerCase() }; }
+    else ['k', 'l', 'z', 'd', 'c'].forEach(function(k){ if (P[k]) o[k] = P[k]; }); }); });
   var app = document.getElementById('app');
   var state = { filter: 'all', scroll: {}, lvl: {}, zone: null };
   var KEY = 'rome-museums-seen-v1';
@@ -926,8 +937,16 @@ p.p-for:active{opacity:1}
   var LOADED = ' decoding="async" onload="this.classList.add(\'on\')" onerror="this.classList.add(\'on\')"';
   function imgTag(o, small, alt, eager){
     if (!o) return '';
-    return '<img src="' + esc(small ? o.sm : o.src) + '" width="' + o.w + '" height="' + o.h + '" alt="' + esc(alt) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + LOADED + '>';
+    return '<img src="' + esc(small ? o.sm : o.src) + '"' + (eager ? slot(o) : '') + ' width="' + o.w + '" height="' + o.h + '" alt="' + esc(alt) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + LOADED + '>';
   }
+  /* the artwork page: tell the browser how big the picture will really be, and let it choose */
+  function slot(o){ var a = (o.w / o.h).toFixed(4); var b = o.k || o.l; return b ? ' srcset="' + esc(o.src) + ' ' + o.w + 'w, ' + esc(b[0]) + ' ' + b[1] + 'w" sizes="' + (phone ? 'min(100vw, calc(78svh * ' + a + '))' : '(min-width:960px) min(42vw, 533px, calc(min(100svh - 222px, 822px) * ' + a + ')), min(calc(100vw - 40px), calc(66svh * ' + a + '))') + '"' : ''; }
+  function files(o){ return [o.sm, o.src].concat(o.k ? [o.k[0]] : [], o.l ? [o.l[0]] : [], o.z ? [o.z[0]] : [], (o.d || []).filter(Boolean)); }
+  /* a close-up, already cut from the best photograph we have */
+  function shot(m, id, n){ var o = face(m, id), f = o && (o.d || [])[n]; return f ? '<span class="ph"><img src="' + esc(f) + '" alt="" loading="lazy"' + LOADED + '></span>' : ''; }
+  /* a museum's cover, cropped for the place it's used in */
+  function coverTag(m, place, sizes, alt, eager, wide){ var C = COVERS[m.id], a = C && C[place]; if (!a) return ''; var b = a[a.length - 1], set = function(x){ return x.map(function(f){ return f[0] + ' ' + f[1] + 'w'; }).join(', '); };
+    return '<picture>' + (wide && C.wide ? '<source media="' + wide + '" srcset="' + set(C.wide) + '" sizes="' + sizes + '">' : '') + '<img src="' + a[0][0] + '" srcset="' + set(a) + '" sizes="' + sizes + '" width="' + b[1] + '" height="' + b[2] + '" alt="' + esc(alt) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + LOADED + '></picture>'; }
   /* a crop is the real photograph, enlarged and moved inside its frame. ar = frame width / height */
   function cropTag(o, sp, ar, big){
     var x = sp[0] / 100, y = sp[1] / 100, k = (o.h / o.w) * ar, s = Math.max(1, sp[2], 1 / k), t = s * k;
@@ -967,12 +986,12 @@ p.p-for:active{opacity:1}
       '<p class="cap"><b>' + esc(w.title) + '</b>' + esc(w.artist) + ', ' + esc(w.date) + '. ' + esc(b.name) + '.</p></section>' +
       '<section class="wrap sec solo"><div class="guides">' + ready.map(function(m){
         var k = counts(m);
-        return '<a class="guide" href="#/' + m.id + '"><div class="ph hero">' + imgTag(img(m, m.cover), false, m.name) + '</div><h3>' + esc(m.name) + '</h3><p>' + esc(m.tagline) + '</p>' +
+        return '<a class="guide" href="#/' + m.id + '"><div class="ph hero">' + (COVERS[m.id] ? coverTag(m, 'home', m.id === 'borghese' ? 'min(100vw, 1144px)' : '(min-width:1240px) 571px, 48vw', COVERS[m.id].alt, false, m.id === 'borghese' ? '(min-width:640px)' : '') : imgTag(img(m, m.cover), false, m.name)) + '</div><h3>' + esc(m.name) + '</h3><p>' + esc(m.tagline) + '</p>' +
           '<div class="guide-row"><small>' + k.works + ' works in ' + k.rooms + ' rooms' + (k.seen ? ', ' + k.seen + ' seen' : '') + '</small><span class="btn">Go in ' + I.fwd + '</span></div></a>';
       }).join('') + '</div>' + (later.length ? '<ul class="venues mt">' : '') + later.map(function(m){
         return '<li class="venue later"><div><h3>' + esc(m.name) + '</h3><p>' + esc(m.tagline) + '</p></div><small>Later</small></li>';
       }).join('') + (later.length ? '</ul>' : '') + '</section>' +
-      '<footer class="wrap"><div class="foot"><details class="credits"><summary>Photo credits</summary><ul>' + creditLi('Apollo and Daphne', c) + ready.map(function(m){ return creditLi(m.name, img(m, m.cover)); }).join('') + '</ul></details></div></footer></main></div>';
+      '<footer class="wrap"><div class="foot"><details class="credits"><summary>Photo credits</summary><ul>' + creditLi('Apollo and Daphne', c) + ready.map(function(m){ return creditLi(m.name, COVERS[m.id] || img(m, m.cover)); }).join('') + '</ul></details></div></footer></main></div>';
     return h;
   }
   function frame(t, num){ return '<div class="frame">' + (num ? '<b>' + esc(num) + '</b>' : '') + '<span>' + esc(t) + '</span><small>Picture to come</small></div>'; }
@@ -982,8 +1001,8 @@ p.p-for:active{opacity:1}
   /* ---------- museum ---------- */
   var SEEN = '<span class="seen-t">' + I.check + 'Seen</span>';
   function tone(m, id){ return m.works[id] && m.works[id].type === 'Painting' ? ' artwork-photo' : ''; }
-  /* on computers the Capitoline's marble and bronze are black and white, by the same rule phones use. Gilding, red marble, mosaics and paintings keep their colour. */
-  function bw(m, id){ return !phone && m.id === 'capitoline' && stone(m, id) ? ' mono' : ''; }
+  /* on computers marble and plain bronze are black and white, by the same rule phones use. Gilding, red marble, mosaics and paintings keep their colour. */
+  function bw(m, id){ return !phone && !plate(m, id) && stone(m, id) ? ' mono' : ''; }
   function thumb(m, id){ if (phone) return mat(m, id, true); return '<div class="ph' + tone(m, id) + '">' + imgTag(face(m, id), true, '') + '</div>'; }
   function row(m, id, c){
     var w = m.works[id], at = window.ROME_VISITS && window.ROME_VISITS[m.id] ? '/' + (c || 'works') : '';
@@ -996,7 +1015,7 @@ p.p-for:active{opacity:1}
     var k = counts(m), o = (window.ROME_HERO || {})[m.id], nth = numeral(m);
     return bar('#/', 'All places') + '<section class="wrap mus' + (VISITS[m.id] ? ' door' : '') + '"><div><h1 tabindex="-1">' + esc(m.name) + '</h1><p class="facts">' + (m.roomCount || k.rooms) + ' rooms \u00b7 ' + (highlights(m).length ? highlights(m).length + ' essential works \u00b7 ' : '') + k.works + ' in all' + ((HL[m.id] || {}).time ? ' \u00b7 ' + esc(HL[m.id].time) : '') + '</p><p class="intro">' + esc(m.intro) + '</p>' +
       (VISITS[m.id] ? '<p class="to-six"><button class="btn" data-jump="six">See the ' + NUM[highlights(m).length] + ' essential works</button></p>' : '') + tickets(m) + '<div class="prog"><span>' + k.seen + ' of ' + k.works + ' seen</span><div><b style="width:' + (100 * k.seen / k.works).toFixed(1) + '%"></b></div></div></div>' +
-      '<figure class="hero">' + (o && o.src ? '<div class="ph"><img src="' + esc(o.src) + '" alt="' + esc(o.alt || m.name) + '" width="' + o.w + '" height="' + o.h + '"' + LOADED + (o.crop ? ' style="object-position:' + o.crop[0] + '% ' + o.crop[1] + '%;transform:scale(' + o.crop[2] + ');transform-origin:' + o.crop[0] + '% ' + o.crop[1] + '%"' : '') + '></div>' : frame(m.name, nth)) + '</figure></section>' + tabs(m, on);
+      '<figure class="hero">' + (COVERS[m.id] ? '<div class="ph">' + coverTag(m, 'hero', '(min-width:960px) min(38vw, 450px), calc(100vw - 72px)', COVERS[m.id].alt, true, VISITS[m.id] ? '(min-width:640px) and (max-width:959px)' : '') + '</div>' : o && o.src ? '<div class="ph"><img src="' + esc(o.src) + '" alt="' + esc(o.alt || m.name) + '" width="' + o.w + '" height="' + o.h + '"' + LOADED + (o.crop ? ' style="object-position:' + o.crop[0] + '% ' + o.crop[1] + '%;transform:scale(' + o.crop[2] + ');transform-origin:' + o.crop[0] + '% ' + o.crop[1] + '%"' : '') + '></div>' : frame(m.name, nth)) + '</figure></section>' + tabs(m, on);
   }
   /* only ever from the museum's own data: no ticketUrl, no button */
   function tickets(m){ return m.ticketUrl ? '<p class="tickets"><a class="btn line" href="' + esc(m.ticketUrl) + '" target="_blank" rel="noopener">Official Tickets \u2197</a>' + (m.bookingNote ? '<span>' + esc(m.bookingNote) + '</span>' : '') + '</p>' : ''; }
@@ -1005,7 +1024,7 @@ p.p-for:active{opacity:1}
     var h = '<div class="view">' + head(m, 'hl') + '<main class="wrap">' + toggle(m, false) + '<div class="sec-t" id="six"><h2 tabindex="-1">Essential works</h2><p>' + esc(HL[m.id].note) + '</p></div><ol class="stops-h">';
     hs.forEach(function(o){
       var w = m.works[o.id], e = hl(m, o.id), p = face(m, o.id);
-      h += '<li><a class="hl' + (isSeen(m.id, o.id) ? ' seen' : '') + bw(m, o.id) + '" href="#/' + m.id + '/' + o.id + (VISITS[m.id] ? '/visit' : '') + '">' + (p ? (e.whole ? '<div class="ph whole">' + imgTag(p, false, '') + '</div>' : e.crop ? cropTag(p, e.crop, .75, true) : '<div class="ph">' + imgTag(p, false, '') + '</div>') : frame(w.title, o.room.num || numeral(m))) +
+      h += '<li><a class="hl' + (isSeen(m.id, o.id) ? ' seen' : '') + bw(m, o.id) + '" href="#/' + m.id + '/' + o.id + (VISITS[m.id] ? '/visit' : '') + '">' + (p ? (e.whole ? '<div class="ph whole">' + imgTag(p, false, '') + '</div>' : p.c ? '<div class="ph"><img src="' + esc(p.c) + '" alt="" loading="lazy"' + LOADED + '></div>' : e.crop ? cropTag(p, e.crop, .75, true) : '<div class="ph">' + imgTag(p, false, '') + '</div>') : frame(w.title, o.room.num || numeral(m))) +
         '<div class="tx"><p class="wh">' + esc(roomLabel(o.room)) + '</p><h3>' + esc(w.title) + '</h3><p class="by">' + esc(w.artist) + '</p><p class="why">' + esc(e.why || w.lead) + '</p>' + SEEN + '</div></a></li>';
     });
     return h + '</ol><div class="more"><a class="btn line" href="#/' + m.id + '/~rooms">' + (VISITS[m.id] ? 'Browse ' + counts(m).works + ' works by room' : 'See all ' + counts(m).rooms + ' rooms') + '</a></div>' +
@@ -1047,7 +1066,7 @@ p.p-for:active{opacity:1}
   }
   function visitView(m){
     return sub(m, 'visit', 'Before you go in', esc(m.name), tickets(m) + '<div class="tl">' + m.visit.map(function(s){ return '<div class="tip"><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>'; }).join('') + '</div><details class="credits"><summary>Photo credits</summary><ul>' +
-      [m.cover].concat(order(m).map(function(o){ return o.id; })).map(function(k){ return creditLi(m.works[k] ? m.works[k].title : 'Cover photo', img(m, k)) + creditLi((m.works[k] || {}).title + ' (studio photo)', plate(m, k)); }).join('') + ((window.ROME_HERO || {})[m.id] && !/studio/.test(window.ROME_HERO[m.id].src || '') ? creditLi('Photo at the top of the page', window.ROME_HERO[m.id]) : '') + '</ul></details>');
+      [m.cover].concat(order(m).map(function(o){ return o.id; })).map(function(k){ return creditLi(m.works[k] ? m.works[k].title : 'Cover photo', plate(m, k) || (k === m.cover && COVERS[m.id]) || img(m, k)); }).join('') + '</ul></details>');
   }
   /* ---------- map: the supplied SVG, with numbered pins from the data on top. Nothing else is drawn. ---------- */
   function roomsOf(m){ var o = {}; m.floors.forEach(function(f){ f.rooms.forEach(function(r){ o[r.id] = r; }); }); return o; }
@@ -1178,13 +1197,13 @@ p.p-for:active{opacity:1}
   }
   /* marble and plain bronze are shown in black and white. Coloured stone, gilding, mosaics and paint keep their colour. */
   function stone(m, id){ var w = m.works[id]; return !!w && !(img(m, id) || {}).baked && w.type !== 'Painting' && !/Staircase/.test(w.title) && /marble|bronze|stone|granite/i.test(w.medium) && !/mosaic|colour|paint|gild|red|stucco|architect|tufa/i.test(w.medium); }
-  function ppic(m, id){ var s = mine(m, id); return s && s.pic ? s.pic : img(m, id); }
+  function ppic(m, id){ return face(m, id); }
   function mono(m, id){ var s = mine(m, id); return !(s && s.pic) && stone(m, id) ? ' mono' : ''; }
   function mat(m, id, small, alt){
     var o = ppic(m, id); if (!o) return '<span class="mat none"><span>' + esc(m.works[id].title) + '</span></span>';
     return '<span class="mat' + mono(m, id) + '"><img src="' + esc(small ? o.sm : o.src) + '" width="' + o.w + '" height="' + o.h + '" alt="' + esc(alt || '') + '"' + (small ? ' loading="lazy"' : '') + LOADED + '></span>';
   }
-  function cover(m){ var o = img(m, m.cover); return '<span class="cov">' + (o ? '<img src="' + esc(o.sm) + '" alt="" loading="lazy"' + LOADED + '>' : '') + '</span>'; }
+  function cover(m){ var o = img(m, m.cover); return '<span class="cov">' + (COVERS[m.id] ? coverTag(m, 'row', '84px', '') : o ? '<img src="' + esc(o.sm) + '" alt="" loading="lazy"' + LOADED + '>' : '') + '</span>'; }
   function prow(href, pic, title, lines, end){ return '<a class="prow" href="' + href + '">' + pic + '<span class="tx"><b>' + esc(title) + '</b>' + lines.filter(Boolean).map(function(l){ return '<small>' + l + '</small>'; }).join('') + '</span>' + (end ? '<span class="num">' + esc(end) + '</span>' : '') + '</a>'; }
   function lead(m){ return m.id === 'borghese' ? 'proserpina' : null; }
 
@@ -1195,7 +1214,7 @@ p.p-for:active{opacity:1}
       '<a class="p-lead" href="#/borghese">' + mat(b, 'proserpina', false, 'Bernini\'s Rape of Proserpina') + '<h2>' + esc(b.name) + '</h2></a><p class="ui p-n">' + routeLine('borghese') + '.</p>' +
       pbtn(startLabel(v), 'start', 'next') + '<div class="mid">' + plink('About this place and tickets', '#/borghese') + '</div>' +
       '<section class="psec"><h2>More museums</h2>' + rest.map(function(m){ var c = counts(m); return prow('#/' + m.id, cover(m), m.name, [esc(m.tagline), c.works + ' works in ' + c.rooms + ' rooms' + (c.seen ? ', ' + c.seen + ' seen' : '')]); }).join('') + '</section>' + installTip() +
-      '<details class="credits"><summary>Photo credits</summary><ul>' + mine(b, 'proserpina').credits.slice(0, 1).map(function(c){ return '<li>The Rape of Proserpina: ' + pcredit(c) + '</li>'; }).join('') + rest.map(function(m){ return creditLi(m.name, img(m, m.cover)); }).join('') + '</ul></details></main>' + ptabs('explore') + '<div class="pad-b"></div></div>';
+      '<details class="credits"><summary>Photo credits</summary><ul>' + mine(b, 'proserpina').credits.slice(0, 1).map(function(c){ return '<li>The Rape of Proserpina: ' + pcredit(c) + '</li>'; }).join('') + rest.map(function(m){ return creditLi(m.name, COVERS[m.id] || img(m, m.cover)); }).join('') + '</ul></details></main>' + ptabs('explore') + '<div class="pad-b"></div></div>';
   }
   function startLabel(v){ return !v ? 'Start visit' : leftOf(v).length ? 'Resume visit' : 'Start the visit again'; }
   function standalone(){ return navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches; }
@@ -1222,11 +1241,11 @@ p.p-for:active{opacity:1}
     var st = stopsOf(m.id), v = visitNow(), L = lead(m), o = (window.ROME_HERO || {})[m.id], k = counts(m), hs = highlights(m);
     var list = st.length ? '<h2>Eight works, in walking order</h2>' + st.map(function(s){ return prow('#/' + m.id + '/' + s.id, mat(m, s.id, true), m.works[s.id].title, [esc(s.why)], s.room.num); }).join('')
       : hs.length ? '<h2>Essential works</h2>' + hs.map(function(x){ var w = m.works[x.id]; return prow('#/' + m.id + '/' + x.id, mat(m, x.id, true), w.title, [esc((hl(m, x.id) || {}).why || w.lead)], x.room.num || ''); }).join('') : '';
-    return '<div class="view pv"><div class="p-top">' + (L ? mat(m, L, false, m.works[L].title) : o && o.src ? '<span class="p-hero"><img src="' + esc(o.src) + '" alt="' + esc(o.alt || m.name) + '"' + LOADED + (o.crop ? ' style="object-position:' + o.crop[0] + '% ' + o.crop[1] + '%"' : '') + '></span>' : '') +
+    return '<div class="view pv"><div class="p-top">' + (L ? mat(m, L, false, m.works[L].title) : COVERS[m.id] ? '<span class="p-hero">' + coverTag(m, 'top', '100vw', COVERS[m.id].alt, true) + '</span>' : o && o.src ? '<span class="p-hero"><img src="' + esc(o.src) + '" alt="' + esc(o.alt || m.name) + '"' + LOADED + (o.crop ? ' style="object-position:' + o.crop[0] + '% ' + o.crop[1] + '%"' : '') + '></span>' : '') +
       '<div class="p-over">' + backBtn('#/') + ribbon('places', m.id, m.name) + '</div></div><main class="pw"><h1 tabindex="-1">' + esc(m.name) + '</h1><p class="p-text">' + esc(m.intro) + '</p>' + (st.length ? '<p class="ui off" data-offline="' + m.id + '"></p>' : '') +
       '<section class="psec">' + list + '</section><section class="psec"><h2>The whole museum</h2><p class="ui">' + k.works + ' works in ' + k.rooms + ' rooms' + (k.seen ? ', ' + k.seen + ' seen' : '') + '</p>' + go('All the works, room by room', '#/' + m.id + '/~rooms') + (hasPlan(m) ? go('Floor plan', '#/' + m.id + '/~map') : '') + go('How it all got here', '#/' + m.id + '/~story') + '</section>' +
       '<section class="psec"><h2>Before you go in</h2>' + (m.bookingNote ? '<p class="ui">' + esc(m.bookingNote) + '</p>' : '') + (m.ticketUrl ? '<a class="pbtn quiet" href="' + esc(m.ticketUrl) + '" target="_blank" rel="noopener"><span>Official tickets</span>' + pi('out', 20, 2) + '</a>' : '') +
-      m.visit.map(function(t){ return '<div class="p-fact"><h3>' + esc(t.title) + '</h3><p>' + esc(t.text) + '</p></div>'; }).join('') + '</section>' + (L ? '' : '<details class="credits"><summary>Photo credits</summary><ul>' + creditLi(m.name, o && o.by ? o : img(m, m.cover)) + '</ul></details>') + '</main>' +
+      m.visit.map(function(t){ return '<div class="p-fact"><h3>' + esc(t.title) + '</h3><p>' + esc(t.text) + '</p></div>'; }).join('') + '</section>' + (L ? '' : '<details class="credits"><summary>Photo credits</summary><ul>' + creditLi(m.name, COVERS[m.id] || (o && o.by ? o : img(m, m.cover))) + '</ul></details>') + '</main>' +
       (st.length ? '<div class="pact">' + pbtn(v && v.placeId === m.id ? 'Carry on with your visit' : 'Start visit', 'start', 'next') + '</div><div class="pad-a"></div>' : ptabs('explore') + '<div class="pad-b"></div>') + '</div>';
   }
   function go(label, href, note){ return '<a class="pgo" href="' + href + '"><span>' + esc(label) + (note ? '<small>' + esc(note) + '</small>' : '') + '</span>' + pi('next', 20) + '</a>'; }
@@ -1291,15 +1310,15 @@ p.p-for:active{opacity:1}
   /* ---------- one work ---------- */
   function pcredit(c){ return esc(c.by) + ', ' + (c.licurl ? '<a href="' + esc(c.licurl) + '" target="_blank" rel="noopener">' + esc(c.lic) + '</a>' : esc(c.lic)) + ', via <a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.via) + '</a>. ' + esc(c.edits) + '.' + (/SA/.test(c.lic) ? ' Our edited version is under the same licence.' : ''); }
   function pWork(m, id){
-    var w = m.works[id], o = order(m).filter(function(x){ return x.id === id; })[0], s = mine(m, id), c = fromOf(m), vis = VISITS[m.id], first = s && s.look ? s.first : s ? s.first : -1, shot1 = '', pic = ppic(m, id), spots = spotsOf(m, id), num = o.room.num, looks = '';
+    var w = m.works[id], o = order(m).filter(function(x){ return x.id === id; })[0], s = mine(m, id), c = fromOf(m), vis = VISITS[m.id], first = s && s.look ? s.first : s ? s.first : -1, shot1 = '', pic = ppic(m, id), num = o.room.num, looks = '';
     w.look.forEach(function(l, n){
-      var own = s && s.look && s.look[n], shot = own ? '<span class="sq"><img src="' + esc(own.src) + '" alt="" loading="lazy"' + LOADED + '></span>' : !(s && s.pic) && spots[n] ? '<span class="sq' + mono(m, id) + '">' + cropTag(img(m, id), tile(spots[n]), 1, true) + '</span>' : '';
-      if (n === first && shot){ shot1 = shot; return; }
-      looks += shot ? '<button class="p-look" data-act="look:' + n + '" aria-label="' + esc(l) + ' See it close up">' + shot + '<span>' + esc(l) + '</span></button>' : '<p class="p-word">' + esc(l) + '</p>';
+      var cut = shot(m, id, n), box = cut ? '<span class="sq' + mono(m, id) + '">' + cut + '</span>' : '';
+      if (n === first && box){ shot1 = box; return; }
+      looks += box ? '<button class="p-look" data-act="look:' + n + '" aria-label="' + esc(l) + ' See it close up">' + box + '<span>' + esc(l) + '</span></button>' : '<p class="p-word">' + esc(l) + '</p>';
     });
     return '<div class="view pv work-p"><header class="pbar">' + backBtn(upOf(m, c)) + '<a class="pbar-t" href="' + (vis && stopOf(m, id) ? '#/~map/' + id : '#/' + m.id + '/@' + o.room.id) + '">' + (num ? '<b>Room</b> <span class="num">' + esc(num) + '</span> ' : '<b>' + esc(o.room.name) + '</b> ') + (num ? '<small>' + esc(o.floor.name) + '</small>' : '') + '</a>' + ribbon('works', m.id + '/' + id, w.title) + '</header>' +
       '<main><div class="pw p-title"><h1 tabindex="-1">' + esc(w.title) + '</h1><p class="ui">' + esc(w.artist) + (vis ? ', ' + esc(w.date) : '') + '</p>' + (s ? (shot1 ? '<button class="p-for" data-act="look:' + first + '"><span><b>Look for</b> ' + esc(s.lookFor) + '</span>' + shot1 + '</button>' : '<p class="p-for"><span><b>Look for</b> ' + esc(s.lookFor) + '</span></p>') : '') + '</div>' +
-      (pic ? '<button class="p-pic' + mono(m, id) + (vis && pic.h > pic.w * 1.15 ? ' tall' : '') + '" data-act="zoom" aria-label="' + esc(w.title + ' by ' + w.artist + '. Zoom in') + '"><img src="' + esc(pic.src) + '" width="' + pic.w + '" height="' + pic.h + '" alt="' + esc(w.title + ' by ' + w.artist) + '" fetchpriority="high"' + LOADED + '><span class="p-zoom">' + pi('zoom', 20) + 'Zoom in</span></button>' : '<div class="p-none">Picture to come</div>') +
+      (pic ? '<button class="p-pic' + mono(m, id) + (vis && pic.h > pic.w * 1.15 ? ' tall' : '') + '" data-act="zoom" aria-label="' + esc(w.title + ' by ' + w.artist + '. Zoom in') + '"><img src="' + esc(pic.src) + '"' + slot(pic) + ' width="' + pic.w + '" height="' + pic.h + '" alt="' + esc(w.title + ' by ' + w.artist) + '" fetchpriority="high"' + LOADED + '><span class="p-zoom">' + pi('zoom', 20) + 'Zoom in</span></button>' : '<div class="p-none">Picture to come</div>') +
       '<div class="pw"><p class="ui p-n">' + esc((vis ? '' : w.date.replace(/^./, function(c){ return c.toUpperCase(); }) + '. ') + low(w.medium).replace(/^./, function(c){ return c.toUpperCase(); }) + '.') + '</p>' + (w.roomNote ? '<p class="ui p-warn">' + esc(w.roomNote) + '</p>' : '') + '<p class="p-text">' + esc(w.lead) + '</p>' + (vis && !c && stopOf(m, id) ? pquiet('View in the ' + (m.short || m.name) + ' visit', 'join') : '') + (looks ? '<section class="psec"><h2>' + (shot1 ? 'More to look for' : 'Look closer') + '</h2>' + looks + '</section>' : '') +
       '<section class="psec"><h2>The story</h2>' + w.facts.map(function(f){ return '<div class="p-fact">' + (f.k === 'The story' ? '' : '<h3>' + esc(f.k) + '</h3>') + '<p>' + esc(f.t) + '</p></div>'; }).join('') + '</section>' +
       (s && s.credits ? '<div class="p-cred">' + s.credits.map(function(c){ return '<p>' + esc(c['for']) + ': ' + pcredit(c) + '</p>'; }).join('') + '</div>' : pic ? '<div class="p-cred"><p>Photograph: ' + creditText(pic) + (mono(m, id) ? '. Shown in black and white' : '') + '.</p></div>' : '') + '</div></main><div class="pact" id="pact" aria-live="polite">' + pAct(m, id) + '</div><div class="pad-a tall"></div></div>';
@@ -1316,7 +1335,7 @@ p.p-for:active{opacity:1}
   }
 
   /* ---------- does the visit work without internet yet? It says so plainly. ---------- */
-  function visitPics(pid){ var m = museum(pid), out = []; stopsOf(pid).forEach(function(s){ var p = ppic(m, s.id); if (p){ out.push(p.sm, p.src); if (p.big) out.push(p.big); } (s.look || []).forEach(function(l){ if (l) out.push(l.src); }); }); return out; }
+  function visitPics(pid){ var m = museum(pid), out = []; stopsOf(pid).forEach(function(s){ var p = ppic(m, s.id); if (p) out = out.concat(files(p)); }); return out; }
   var offT = 0;
   function offline(){
     clearTimeout(offT); var els = app.querySelectorAll('[data-offline]'); if (!els.length || !('caches' in window) || !navigator.serviceWorker) return;
@@ -1372,7 +1391,7 @@ p.p-for:active{opacity:1}
     else if (a[0] === 'save'){ var on = toggleSaved(b.getAttribute('data-kind'), b.getAttribute('data-key')); if (current === '~saved') route(); else { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } }
     else if (a[0] === 'zoom' || a[0] === 'look') viewer.classList.toggle('mono', !!mono(m, id));
     if (a[0] === 'zoom') openViewer(ppic(m, id), m.works[id].title, null, '', b);
-    else if (a[0] === 'look'){ var s = mine(m, id), own = s && s.look && s.look[+a[1]], cap = m.works[id].look[+a[1]]; if (own) openViewer(own, m.works[id].title, null, cap, b); else openViewer(img(m, id), m.works[id].title, spotsOf(m, id)[+a[1]], cap, b); }
+    else if (a[0] === 'look') look(m, id, +a[1], b);
     else if (a[0] === 'install' && askInstall){ askInstall.prompt(); askInstall = null; var t = document.getElementById('tip'); if (t) t.outerHTML = '<div id="tip"></div>'; }
   });
   /* the phone's own Back button closes the zoom instead of leaving the page */
@@ -1383,9 +1402,9 @@ p.p-for:active{opacity:1}
   function seenLabel(on){ return on ? I.check + '<span>Seen</span>' : '<span>Mark as seen</span>'; }
   function workView(m, id){
     var V = VISITS[m.id], c = V ? fromOf(m) : '', st = V ? stopsOf(m.id, 'essential') : [], k = st.map(function(s){ return s.id; }).indexOf(id), own = V && mine(m, id); if (c === 'visit' && k < 0) c = '';
-    var w = m.works[id], ord = order(m), i = ord.map(function(o){ return o.id; }).indexOf(id), o = ord[i], pic = img(m, id), main = face(m, id), old = plate(m, id);
+    var w = m.works[id], ord = order(m), i = ord.map(function(o){ return o.id; }).indexOf(id), o = ord[i], pic = img(m, id), main = face(m, id), old = (plate(m, id) || {}).own ? null : plate(m, id);
     function hop(x){ return x && ord.filter(function(q){ return q.id === x.id; })[0]; }
-    var prev = c === 'visit' ? hop(st[k - 1]) : ord[i - 1], next = c === 'visit' ? hop(st[k + 1]) : ord[i + 1], seen = isSeen(m.id, id), spots = spotsOf(m, id), mini = null, e = hl(m, id) || {};
+    var prev = c === 'visit' ? hop(st[k - 1]) : ord[i - 1], next = c === 'visit' ? hop(st[k + 1]) : ord[i + 1], seen = isSeen(m.id, id), spots = main ? (main.d || []) : [], mini = null, e = hl(m, id) || {};
     var lead1 = own ? own.first : e.first != null ? e.first : w.look.findIndex(function(l, n){ return spots[n]; });
     var alt = w.title + ' by ' + w.artist;
     var h = '<div class="view">' + bar(V ? upOf(m, c) : '#/' + m.id, c === 'works' ? 'All works' : c === 'map' ? 'Map' : m.short || m.name) + '<main class="wrap' + bw(m, id) + '"><div class="work"><figure class="plate' + (old ? ' studio' : '') + tone(m, id) + '">' + (pic ?
@@ -1393,20 +1412,19 @@ p.p-for:active{opacity:1}
       : frame(w.title, o.room.num || numeral(m))) + '</figure><div class="tomb"><h1 tabindex="-1">' + esc(w.title) + '</h1><p class="artist">' + esc(w.artist) + '</p><p class="meta">' + esc(w.date + ', ' + low(w.medium)) + '</p>' +
       '<a class="where' + (mini ? '' : ' solo') + '" ' + (mini ? 'data-zone="' + mini.z + '" data-lvl="' + mini.l + '" href="#/' + m.id + '/~map"' : 'href="#/' + m.id + '/@' + o.room.id + '"') + '><span><b>' + esc(roomLabel(o.room)) + '</b><span>' + esc((o.room.num ? o.room.name + ', ' : '') + (o.floor.where || low(o.floor.name))) + '</span><span class="nth">' + (c === 'visit' ? 'Stop ' + (k + 1) + ' of ' + st.length : 'Work ' + (i + 1) + ' of ' + ord.length) + '</span><u>' + (mini ? 'Show on the map' : 'Show the room') + '</u></span>' + (mini ? mini.svg : '') + '</a>' +
       (w.roomNote ? '<p class="warn">' + esc(w.roomNote) + '</p>' : '') + '<p class="lead">' + esc(w.lead) + '</p>' + (V && !c && k > -1 ? '<p class="join"><a href="#/' + m.id + '/' + id + '/visit">View in the ' + esc(m.short) + ' visit</a></p>' : '');
-    if (lead1 > -1) h += '<button class="first-look spot' + (spots[lead1] ? '' : ' noimg-l') + '" data-spot="' + lead1 + '"><span class="tx"><b>' + (own ? 'Look for' : 'Look closer') + '</b><span>' + esc(own ? big(own.lookFor) : w.look[lead1]) + '</span></span>' + (spots[lead1] ? cropTag(pic, tile(spots[lead1]), 1, true) : '') + '</button>';
+    if (lead1 > -1) h += '<button class="first-look spot' + (spots[lead1] ? '' : ' noimg-l') + '" data-spot="' + lead1 + '"><span class="tx"><b>' + (own ? 'Look for' : 'Look closer') + '</b><span>' + esc(own ? big(own.lookFor) : w.look[lead1]) + '</span></span>' + shot(m, id, lead1) + '</button>';
     h += '<button class="btn seen-btn' + (seen ? ' on' : '') + '" data-seen aria-pressed="' + seen + '">' + seenLabel(seen) + '</button><section class="story"><h2>The story</h2>' +
       w.facts.map(function(f){ return '<div class="fact">' + (f.k === 'The story' ? '' : '<h3>' + esc(f.k) + '</h3>') + '<p>' + esc(f.t) + '</p></div>'; }).join('') + '</section></div></div>';
     var pics = '', words = '';
-    var left = w.look.map(function(l, n){ return n; }).filter(function(n){ return n !== lead1 && spots[n]; }), narrow = window.matchMedia('(max-width:639px)').matches;
-    w.look.forEach(function(l, n){
+        w.look.forEach(function(l, n){
       if (n === lead1) return;
-      if (spots[n]) pics += '<button class="detail spot" data-spot="' + n + '">' + cropTag(pic, tile(spots[n]), narrow && left.length % 2 && n === left[left.length - 1] ? 4 / 3 : 1, true) + '<span>' + esc(l) + '</span></button>';
+      if (spots[n]) pics += '<button class="detail spot" data-spot="' + n + '">' + shot(m, id, n) + '<span>' + esc(l) + '</span></button>';
       else words += '<li>' + esc(l) + '</li>';
     });
     if (pics || words) h += '<section class="closer"><h2>More details</h2><div class="details" style="--n:' + Math.min(4, Math.max(3, (pics.match(/data-spot/g) || []).length)) + '">' + pics + (words ? '<div class="words"><h3>' + (pics ? 'Also worth finding when you\'re there' : 'Worth finding when you\'re there') + '</h3><ul>' + words + '</ul></div>' : '') + '</div></section>';
     function pn(x, dir, cls){ return x ? '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="#/' + m.id + '/' + x.id + (c === 'visit' ? '/visit' : V ? '/works' : '') + '">' + dir(m.works[x.id].title) + '</a>' : '<a class="off" aria-hidden="true"></a>'; }
     h += '<nav class="turn" aria-label="Next and previous works">' + pn(prev, function(t){ return I.back + '<span><small>Before</small><b>' + esc(t) + '</b></span>'; }) + pn(next, function(t){ return '<span><small>' + (c === 'visit' ? 'Next stop' + (next.room.num ? ', Room ' + next.room.num : '') : 'Next') + '</small><b>' + esc(t) + '</b></span>' + I.fwd; }) + '</nav>' +
-      (pic ? '<p class="credit">Image: ' + creditText(main) + (old ? '. Close-ups: ' + creditText(pic) : '') + (bw(m, id) ? '. Shown in black and white' : '') + '</p>' : '') + '</main><div class="pad-b"></div><div class="dock"><div class="dock-in">' +
+      (pic ? '<p class="credit">Image: ' + creditText(main) + (bw(m, id) ? '. Shown in black and white' : '') + '</p>' : '') + '</main><div class="pad-b"></div><div class="dock"><div class="dock-in">' +
       pn(prev, function(t){ return I.back + '<span class="vh">Before: ' + esc(t) + '</span>'; }) + '<a class="rm" href="#/' + m.id + '/@' + o.room.id + '"><span>' + esc(o.room.num ? 'Room ' + o.room.num : 'This room') + '</span></a>' +
       '<button class="sb' + (seen ? ' on' : '') + '" data-seen aria-pressed="' + seen + '">' + seenLabel(seen) + '</button>' + pn(next, function(t){ return I.fwd + '<span class="vh">Next: ' + esc(t) + '</span>'; }) + '</div></div></div>';
     return h;
@@ -1461,6 +1479,8 @@ p.p-for:active{opacity:1}
     if (m && s.charAt(0) === '@'){ var r = document.getElementById('room-' + s.slice(1)); if (r) r.scrollIntoView(); }
     booted = true;
   }
+  /* open one close-up. If it's cut from the main picture, open that picture at the right place. If it has its own photograph, open the close-up. */
+  function look(m, id, n, from){ var o = face(m, id), sp = !o.own && spotsOf(m, id)[n], cap = m.works[id].look[n]; if (sp) openViewer(o, m.works[id].title, sp, cap, from); else if ((o.d || [])[n]) openViewer({ src: o.d[n], w: 1200, h: 1200, crop: 1 }, m.works[id].title, null, cap, from); }
   function bind(m, s){
     var chips = document.getElementById('chips');
     if (chips) chips.addEventListener('click', function(e){
@@ -1472,14 +1492,16 @@ p.p-for:active{opacity:1}
     var sb = app.querySelectorAll('[data-seen]');
     [].forEach.call(sb, function(b){ b.addEventListener('click', function(){ var on = toggleSeen(m.id, s); [].forEach.call(sb, function(x){ x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); x.innerHTML = seenLabel(on); }); }); });
     [].forEach.call(app.querySelectorAll('.spot'), function(b){ b.addEventListener('click', function(){
-      viewer.classList.toggle('mono', !!bw(m, s)); var n = +b.getAttribute('data-spot'), sp = spotsOf(m, s)[n]; if (sp) openViewer(img(m, s), m.works[s].title, sp, m.works[s].look[n], b); }); });
+      viewer.classList.toggle('mono', !!bw(m, s)); look(m, s, +b.getAttribute('data-spot'), b); }); });
     var pc = document.getElementById('piece'); if (pc) pc.addEventListener('click', function(){ viewer.classList.toggle('mono', !!bw(m, s)); openViewer(face(m, s), m.works[s].title, null, '', pc); });
     var wh = app.querySelector('.where[data-zone]'); if (wh) wh.addEventListener('click', function(){ state.zone = wh.getAttribute('data-zone'); state.lvl[m.id] = +wh.getAttribute('data-lvl'); });
   }
 
   /* ---------- zoom viewer: tap, pinch, buttons, wheel or keys ---------- */
   var viewer = document.getElementById('viewer'), vimg = viewer.querySelector('img'), sc = viewer.querySelector('.scroller'), vcap = viewer.querySelector('.vcap');
-  var vin = document.getElementById('vin'), vout = document.getElementById('vout'), vx = document.getElementById('vx'), v = { z: 1, max: 6, o: null, from: null, h: 0 };
+  var vin = document.getElementById('vin'), vout = document.getElementById('vout'), vx = document.getElementById('vx'), v = { z: 1, max: 6, o: null, from: null, h: 0, nat: 0, want: null };
+  /* never enlarge past what the photograph holds. A fine phone screen can stretch one pixel over two dots before it looks soft; a plain monitor can't. */
+  function limit(){ var d = window.devicePixelRatio || 1, k = d >= 2.5 ? 2 : d >= 1.5 ? 1.5 : 1.25; v.max = Math.max(1, v.nat * k / (d * v.o.w * fit())); }
   function fit(){ var ch = vcap.hidden ? 0 : vcap.offsetHeight; sc.style.bottom = ch + 'px'; return Math.min(sc.clientWidth / v.o.w, sc.clientHeight / v.o.h); }
   /* keep the picture point (fx, fy) under the screen point (cx, cy) */
   function setZ(z, fx, fy, cx, cy){
@@ -1489,13 +1511,15 @@ p.p-for:active{opacity:1}
   }
   function at(cx, cy){ var r = vimg.getBoundingClientRect(); return [Math.max(0, Math.min(1, (cx - r.left) / r.width)), Math.max(0, Math.min(1, (cy - r.top) / r.height))]; }
   function step(k){ var cx = sc.clientWidth / 2, cy = sc.clientHeight / 2, a = at(cx, cy); setZ(v.z * k, a[0], a[1], cx, cy); }
+  function aim(){ var sp = v.want; if (sp) setZ(sp[2], sp[0] / 100, sp[1] / 100, sc.clientWidth / 2, sc.clientHeight / 2); else setZ(1, .5, .5, 0, 0); }
   function openViewer(o, alt, sp, cap, from){
     if (!o) return;
-    v.o = o; v.from = from; v.max = Math.max(6, sp ? sp[2] * 1.5 : 0); vimg.src = o.src; vimg.alt = alt; vcap.textContent = cap || ''; vcap.hidden = !cap;
-    if (o.big){ var hi = new Image(); hi.onload = function(){ if (v.o === o) vimg.src = o.big; }; hi.src = o.big; }
+    v.o = o; v.from = from; var big = o.z || o.l || [o.src, o.w]; v.nat = big[1]; v.want = sp; var there = !o.crop && app.querySelector('#piece img,.p-pic img'); vimg.src = there && there.currentSrc || o.src;   /* start with the copy that's already on the page */ vimg.alt = alt; vcap.textContent = cap || ''; vcap.hidden = !cap;
     viewer.classList.add('open'); document.body.style.overflow = 'hidden'; app.setAttribute('inert', '');
     if (phone){ history.pushState({ zoom: 1 }, ''); v.h = 1; }
-    if (sp) setZ(sp[2], sp[0] / 100, sp[1] / 100, sc.clientWidth / 2, sc.clientHeight / 2); else setZ(1, .5, .5, 0, 0);
+    limit(); aim();
+    if (vimg.src.split('/').pop() !== big[0].split('/').pop()){ var hi = new Image(); hi.onload = function(){ if (v.o === o){ vimg.src = big[0]; } }; hi.onerror = function(){ if (v.o === o){ v.nat = vimg.naturalWidth || o.w; limit(); aim(); } }; hi.src = big[0]; }
+    else if (o.crop) vimg.onload = function(){ vimg.onload = null; if (v.o === o){ v.nat = vimg.naturalWidth; limit(); setZ(v.z, .5, .5, sc.clientWidth / 2, sc.clientHeight / 2); } };
     vx.focus({ preventScroll: true });
   }
   function closeViewer(quiet){
@@ -1514,7 +1538,7 @@ p.p-for:active{opacity:1}
   sc.addEventListener('wheel', function(e){ if (e.ctrlKey || e.metaKey){ e.preventDefault(); var a = at(e.clientX, e.clientY); setZ(v.z * Math.exp(-e.deltaY / 220), a[0], a[1], e.clientX, e.clientY); } }, { passive: false });
   vimg.addEventListener('click', function(e){ if (Date.now() - pinched < 350) return; var a = at(e.clientX, e.clientY); if (v.z > 1.01) setZ(1, .5, .5, 0, 0); else setZ(2.6, a[0], a[1], e.clientX, e.clientY); });
   sc.addEventListener('click', function(e){ if (e.target === sc) closeViewer(); });
-  window.addEventListener('resize', function(){ if (v.o){ var a = at(sc.clientWidth / 2, sc.clientHeight / 2); setZ(v.z, a[0], a[1], sc.clientWidth / 2, sc.clientHeight / 2); } });
+  window.addEventListener('resize', function(){ if (v.o){ var a = at(sc.clientWidth / 2, sc.clientHeight / 2); limit(); setZ(v.z, a[0], a[1], sc.clientWidth / 2, sc.clientHeight / 2); } });
   document.addEventListener('keydown', function(e){
     if (!viewer.classList.contains('open')) return;
     var k = e.key, d = { ArrowLeft: [-90, 0], ArrowRight: [90, 0], ArrowUp: [0, -90], ArrowDown: [0, 90] }[k];

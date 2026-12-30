@@ -15,7 +15,7 @@ window.ROME_IMAGES.capitoline = {
  "colossus": {
   "src": "img/cp-colossus-m.jpg",
   "sm": "img/cp-colossus-s.jpg",
-  "big": "img/cp-colossus-l.jpg",
+  "big": "img/cp-colossus-z.jpg",
   "w": 960,
   "h": 1440,
   "lic": "CC0",
@@ -28,7 +28,7 @@ window.ROME_IMAGES.capitoline = {
  "horatii": {
   "src": "img/cp-horatii-m.jpg",
   "sm": "img/cp-horatii-s.jpg",
-  "big": "img/cp-horatii-l.jpg",
+  "big": "img/cp-horatii-z.jpg",
   "w": 960,
   "h": 715,
   "lic": "Public domain",
@@ -41,7 +41,7 @@ window.ROME_IMAGES.capitoline = {
  "urban": {
   "src": "img/cp-urban-m.jpg",
   "sm": "img/cp-urban-s.jpg",
-  "big": "img/cp-urban-l.jpg",
+  "big": "img/cp-urban-z.jpg",
   "w": 960,
   "h": 626,
   "lic": "CC0",
@@ -54,7 +54,7 @@ window.ROME_IMAGES.capitoline = {
  "spinario": {
   "src": "img/cp-spinario-pale-m.jpg",
   "sm": "img/cp-spinario-pale-s.jpg",
-  "big": "img/cp-spinario-pale-l.jpg",
+  "big": "img/cp-spinario-pale-z.jpg",
   "w": 960,
   "h": 640,
   "lic": "CC0",
@@ -68,7 +68,7 @@ window.ROME_IMAGES.capitoline = {
  "brutus": {
   "src": "img/cp-brutus-m.jpg",
   "sm": "img/cp-brutus-s.jpg",
-  "big": "img/cp-brutus-l.jpg",
+  "big": "img/cp-brutus-z.jpg",
   "w": 960,
   "h": 1324,
   "lic": "Public domain",
@@ -81,7 +81,7 @@ window.ROME_IMAGES.capitoline = {
  "wolf": {
   "src": "img/cp-wolf-pale-m.jpg",
   "sm": "img/cp-wolf-pale-s.jpg",
-  "big": "img/cp-wolf-pale-l.jpg",
+  "big": "img/cp-wolf-pale-z.jpg",
   "w": 960,
   "h": 768,
   "lic": "CC BY-SA 4.0",
@@ -95,7 +95,7 @@ window.ROME_IMAGES.capitoline = {
  "medusa": {
   "src": "img/cp-medusa-pale-m.jpg",
   "sm": "img/cp-medusa-pale-s.jpg",
-  "big": "img/cp-medusa-pale-l.jpg",
+  "big": "img/cp-medusa-pale-z.jpg",
   "w": 960,
   "h": 1192,
   "lic": "CC0",
@@ -109,7 +109,7 @@ window.ROME_IMAGES.capitoline = {
  "artemis": {
   "src": "img/cp-artemis-m.jpg",
   "sm": "img/cp-artemis-s.jpg",
-  "big": "img/cp-artemis-l.jpg",
+  "big": "img/cp-artemis-z.jpg",
   "w": 960,
   "h": 2112,
   "lic": "Public domain",
@@ -122,7 +122,7 @@ window.ROME_IMAGES.capitoline = {
  "commodus": {
   "src": "img/cp-commodus-pale-m.jpg",
   "sm": "img/cp-commodus-pale-s.jpg",
-  "big": "img/cp-commodus-pale-l.jpg",
+  "big": "img/cp-commodus-pale-z.jpg",
   "w": 960,
   "h": 1248,
   "lic": "CC0",
@@ -136,7 +136,7 @@ window.ROME_IMAGES.capitoline = {
  "esquiline": {
   "src": "img/cp-esquiline-m.jpg",
   "sm": "img/cp-esquiline-s.jpg",
-  "big": "img/cp-esquiline-l.jpg",
+  "big": "img/cp-esquiline-z.jpg",
   "w": 960,
   "h": 1663,
   "lic": "CC BY-SA 4.0",
@@ -162,7 +162,7 @@ window.ROME_IMAGES.capitoline = {
  "bronze": {
   "src": "img/cp-bronze-m.jpg",
   "sm": "img/cp-bronze-s.jpg",
-  "big": "img/cp-bronze-l.jpg",
+  "big": "img/cp-bronze-z.jpg",
   "w": 960,
   "h": 1569,
   "lic": "CC0",
@@ -175,7 +175,7 @@ window.ROME_IMAGES.capitoline = {
  "lionhorse": {
   "src": "img/cp-lionhorse-pale-m.jpg",
   "sm": "img/cp-lionhorse-pale-s.jpg",
-  "big": "img/cp-lionhorse-pale-l.jpg",
+  "big": "img/cp-lionhorse-pale-z.jpg",
   "w": 960,
   "h": 613,
   "lic": "CC0",
@@ -189,7 +189,7 @@ window.ROME_IMAGES.capitoline = {
  "hercules": {
   "src": "img/cp-hercules-m.jpg",
   "sm": "img/cp-hercules-s.jpg",
-  "big": "img/cp-hercules-l.jpg",
+  "big": "img/cp-hercules-z.jpg",
   "w": 960,
   "h": 1760,
   "lic": "Public domain",
@@ -202,7 +202,7 @@ window.ROME_IMAGES.capitoline = {
  "baptism": {
   "src": "img/cp-baptism-m.jpg",
   "sm": "img/cp-baptism-s.jpg",
-  "big": "img/cp-baptism-l.jpg",
+  "big": "img/cp-baptism-z.jpg",
   "w": 960,
   "h": 1262,
   "lic": "CC0",
@@ -215,7 +215,7 @@ window.ROME_IMAGES.capitoline = {
  "europa": {
   "src": "img/cp-europa-m.jpg",
   "sm": "img/cp-europa-s.jpg",
-  "big": "img/cp-europa-l.jpg",
+  "big": "img/cp-europa-z.jpg",
   "w": 960,
   "h": 612,
   "lic": "Public domain",
@@ -228,7 +228,7 @@ window.ROME_IMAGES.capitoline = {
  "sebastian": {
   "src": "img/cp-sebastian-m.jpg",
   "sm": "img/cp-sebastian-s.jpg",
-  "big": "img/cp-sebastian-l.jpg",
+  "big": "img/cp-sebastian-z.jpg",
   "w": 960,
   "h": 1297,
   "lic": "Public domain",
@@ -241,7 +241,7 @@ window.ROME_IMAGES.capitoline = {
  "fortune": {
   "src": "img/cp-fortune-m.jpg",
   "sm": "img/cp-fortune-s.jpg",
-  "big": "img/cp-fortune-l.jpg",
+  "big": "img/cp-fortune-z.jpg",
   "w": 960,
   "h": 724,
   "lic": "Public domain",
@@ -254,7 +254,7 @@ window.ROME_IMAGES.capitoline = {
  "baptist": {
   "src": "img/cp-baptist-m.jpg",
   "sm": "img/cp-baptist-s.jpg",
-  "big": "img/cp-baptist-l.jpg",
+  "big": "img/cp-baptist-z.jpg",
   "w": 960,
   "h": 1306,
   "lic": "Public domain",
@@ -267,7 +267,7 @@ window.ROME_IMAGES.capitoline = {
  "burial": {
   "src": "img/cp-burial-m.jpg",
   "sm": "img/cp-burial-s.jpg",
-  "big": "img/cp-burial-l.jpg",
+  "big": "img/cp-burial-z.jpg",
   "w": 960,
   "h": 1675,
   "lic": "Public domain",
@@ -280,7 +280,7 @@ window.ROME_IMAGES.capitoline = {
  "romulus": {
   "src": "img/cp-romulus-m.jpg",
   "sm": "img/cp-romulus-s.jpg",
-  "big": "img/cp-romulus-l.jpg",
+  "big": "img/cp-romulus-z.jpg",
   "w": 960,
   "h": 970,
   "lic": "Public domain",
@@ -293,7 +293,7 @@ window.ROME_IMAGES.capitoline = {
  "sibyl": {
   "src": "img/cp-sibyl-m.jpg",
   "sm": "img/cp-sibyl-s.jpg",
-  "big": "img/cp-sibyl-l.jpg",
+  "big": "img/cp-sibyl-z.jpg",
   "w": 960,
   "h": 1250,
   "lic": "CC0",
@@ -306,7 +306,7 @@ window.ROME_IMAGES.capitoline = {
  "veiovis": {
   "src": "img/cp-veiovis-m.jpg",
   "sm": "img/cp-veiovis-s.jpg",
-  "big": "img/cp-veiovis-l.jpg",
+  "big": "img/cp-veiovis-z.jpg",
   "w": 960,
   "h": 1440,
   "lic": "CC BY-SA 3.0",
@@ -345,7 +345,7 @@ window.ROME_IMAGES.capitoline = {
  "oldwoman": {
   "src": "img/cp-oldwoman-m.jpg",
   "sm": "img/cp-oldwoman-s.jpg",
-  "big": "img/cp-oldwoman-l.jpg",
+  "big": "img/cp-oldwoman-z.jpg",
   "w": 960,
   "h": 1360,
   "lic": "CC BY-SA 3.0",
@@ -358,7 +358,7 @@ window.ROME_IMAGES.capitoline = {
  "dovemosaic": {
   "src": "img/cp-dovemosaic-m.jpg",
   "sm": "img/cp-dovemosaic-s.jpg",
-  "big": "img/cp-dovemosaic-l.jpg",
+  "big": "img/cp-dovemosaic-z.jpg",
   "w": 960,
   "h": 828,
   "lic": "Public domain",
@@ -384,7 +384,7 @@ window.ROME_IMAGES.capitoline = {
  "fonseca": {
   "src": "img/cp-fonseca-m.jpg",
   "sm": "img/cp-fonseca-s.jpg",
-  "big": "img/cp-fonseca-l.jpg",
+  "big": "img/cp-fonseca-z.jpg",
   "w": 960,
   "h": 1290,
   "lic": "CC BY-SA 2.0",
@@ -397,7 +397,7 @@ window.ROME_IMAGES.capitoline = {
  "homer": {
   "src": "img/cp-homer-m.jpg",
   "sm": "img/cp-homer-s.jpg",
-  "big": "img/cp-homer-l.jpg",
+  "big": "img/cp-homer-z.jpg",
   "w": 960,
   "h": 1310,
   "lic": "CC BY 3.0",
@@ -423,7 +423,7 @@ window.ROME_IMAGES.capitoline = {
  "faun": {
   "src": "img/cp-faun-m.jpg",
   "sm": "img/cp-faun-s.jpg",
-  "big": "img/cp-faun-l.jpg",
+  "big": "img/cp-faun-z.jpg",
   "w": 960,
   "h": 1264,
   "lic": "CC0",
@@ -449,7 +449,6 @@ window.ROME_IMAGES.capitoline = {
  "cupid": {
   "src": "img/cp-cupid-m.jpg",
   "sm": "img/cp-cupid-s.jpg",
-  "big": "img/cp-cupid-l.jpg",
   "w": 860,
   "h": 1460,
   "lic": "CC0",

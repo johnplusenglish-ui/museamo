@@ -9,7 +9,6 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC BY 2.0",
   "by": "Jean-Pierre Dalbéra",
   "page": "https://commons.wikimedia.org/wiki/File:Le_Palais_Barberini_(Rome)_(5969782827).jpg",
-  "big": "img/bb-cover-l.jpg",
   "licurl": "https://creativecommons.org/licenses/by/2.0",
   "edits": "resized"
  },
@@ -21,7 +20,6 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC BY-SA 4.0",
   "by": "Alvesgaspar",
   "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Barberini_May_2022-1.jpg",
-  "big": "img/bb-inside-l.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -33,7 +31,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:Madonna_Advocata,_di_pittore_romano_dell%27XI_sec.,_1050-1075_circa._Galleria_Barberini_-FG.jpg",
-  "big": "img/bb-advocata-l.jpg",
+  "big": "img/bb-advocata-z.jpg",
   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "edits": "resized"
  },
@@ -45,7 +43,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "Public domain",
   "by": "File Upload Bot (Eloquence)",
   "page": "https://commons.wikimedia.org/wiki/File:Filippo_Lippi_Nostra_Senyora_de_Tarquinia.jpg",
-  "big": "img/bb-tarquinia-l.jpg",
+  "big": "img/bb-tarquinia-z.jpg",
   "edits": "resized"
  },
  "stairs": {
@@ -56,7 +54,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC BY 4.0",
   "by": "Repuli",
   "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Barberini,_scala_elicoidale.jpg",
-  "big": "img/bb-stairs-l.jpg",
+  "big": "img/bb-stairs-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by/4.0",
   "edits": "resized"
  },
@@ -68,7 +66,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:Antonio_Corradini,_La_vestale_Tuccia_(La_Velata),_1743_circa._Galleria_Barberini_-FG1.jpg",
-  "big": "img/bb-velata-l.jpg",
+  "big": "img/bb-velata-z.jpg",
   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "edits": "resized"
  },
@@ -80,7 +78,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC BY-SA 4.0",
   "by": "Ricardalovesmonuments",
   "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Barberini_(Rome)_Festsaal-D%27fresko.jpg",
-  "big": "img/bb-providence-l.jpg",
+  "big": "img/bb-providence-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -92,7 +90,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:Piero_di_Cosimo,_Maria_Maddalena,_1495-1500._Galleria_Barberini_-FG.jpg",
-  "big": "img/bb-magdalene-l.jpg",
+  "big": "img/bb-magdalene-z.jpg",
   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "edits": "resized"
  },
@@ -104,7 +102,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "Public domain",
   "by": "Trzęsacz",
   "page": "https://commons.wikimedia.org/wiki/File:Lorenzo_Lotto_-_Matrimonio_mistico_di_Santa_Caterina_e_santi_(1524).jpg",
-  "big": "img/bb-catherine-l.jpg",
+  "big": "img/bb-catherine-z.jpg",
   "edits": "resized"
  },
  "fornarina": {
@@ -115,7 +113,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "Public domain",
   "by": "BotMultichillT",
   "page": "https://commons.wikimedia.org/wiki/File:Raffaello_(1483-1520)_-_La_Fornarina_-_2333_-_Galleria_Nazionale_d%27Arte_Antica.jpg",
-  "big": "img/bb-fornarina-l.jpg",
+  "big": "img/bb-fornarina-z.jpg",
   "edits": "resized"
  },
  "henry": {
@@ -126,7 +124,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC BY-SA 4.0",
   "by": "Alvesgaspar",
   "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Barberini_(Hans_Holbein)_May_2022-1a.jpg",
-  "big": "img/bb-henry-l.jpg",
+  "big": "img/bb-henry-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "edits": "resized"
  },
@@ -149,7 +147,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "Public domain",
   "by": "Trzęsacz",
   "page": "https://commons.wikimedia.org/wiki/File:Angelo_Bronzino_-_Ritratto_di_Stefano_IV_Colonna_(1546).jpg",
-  "big": "img/bb-colonna-l.jpg",
+  "big": "img/bb-colonna-z.jpg",
   "edits": "resized"
  },
  "goliath": {
@@ -160,7 +158,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:Daniele_Ricciarelli_da_Volterra,_Davide_e_Golia,_1550_circa._Galleria_Barberini_-FG.jpg",
-  "big": "img/bb-goliath-l.jpg",
+  "big": "img/bb-goliath-z.jpg",
   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "edits": "resized"
  },
@@ -172,7 +170,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC BY 3.0",
   "by": "Sailko",
   "page": "https://commons.wikimedia.org/wiki/File:Andrea_sacchi,_allegoria_della_divina_sapienza,_1629-33,_02.JPG",
-  "big": "img/bb-wisdom-l.jpg",
+  "big": "img/bb-wisdom-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by/3.0",
   "edits": "resized"
  },
@@ -184,7 +182,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC BY-SA 3.0",
   "by": "sailko",
   "page": "https://commons.wikimedia.org/wiki/File:Bust_of_Pope_Urban_VIII_by_Bernini.jpg",
-  "big": "img/bb-urban-l.jpg",
+  "big": "img/bb-urban-z.jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
   "edits": "resized"
  },
@@ -207,7 +205,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:El_Greco,_Battesimo_di_Cristo,_bozzetto_per_polittico,_1596-97._Galleria_Barberini_-FG.jpg",
-  "big": "img/bb-elgreco-l.jpg",
+  "big": "img/bb-elgreco-z.jpg",
   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "edits": "resized"
  },
@@ -219,7 +217,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:Giovanni_Baglione,_Amor_sacro_e_profano,_1602._Galleria_Barberini_-FG.jpg",
-  "big": "img/bb-baglione-l.jpg",
+  "big": "img/bb-baglione-z.jpg",
   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "edits": "resized"
  },
@@ -231,7 +229,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:Simon_Vouet,_La_buona_ventura,_1617._Galleria_Barberini_-FG.jpg",
-  "big": "img/bb-vouet-l.jpg",
+  "big": "img/bb-vouet-z.jpg",
   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "edits": "resized"
  },
@@ -243,7 +241,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "Public domain",
   "by": "Hohum",
   "page": "https://commons.wikimedia.org/wiki/File:Narcissus-Caravaggio_(1594-96)_edited.jpg",
-  "big": "img/bb-narcissus-l.jpg",
+  "big": "img/bb-narcissus-z.jpg",
   "edits": "resized"
  },
  "judith": {
@@ -254,7 +252,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "Public domain",
   "by": "Masur",
   "page": "https://commons.wikimedia.org/wiki/File:Judith_Beheading_Holofernes-Caravaggio_(c.1598-9).jpg",
-  "big": "img/bb-judith-l.jpg",
+  "big": "img/bb-judith-z.jpg",
   "edits": "resized"
  },
  "francis": {
@@ -265,7 +263,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "CC0",
   "by": "Fabrizio Garrisi",
   "page": "https://commons.wikimedia.org/wiki/File:Michelangelo_Merisi_il_Caravaggio,_San_Francesco_in_meditazione,_1606._Galleria_Barberini_-FG.jpg",
-  "big": "img/bb-francis-l.jpg",
+  "big": "img/bb-francis-z.jpg",
   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "edits": "resized"
  },
@@ -277,7 +275,7 @@ window.ROME_IMAGES.barberini = {
   "lic": "Public domain",
   "by": "Masur",
   "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Maffeo_Barberini-Caravaggio_(c._1598).jpg",
-  "big": "img/bb-maffeo-l.jpg",
+  "big": "img/bb-maffeo-z.jpg",
   "edits": "resized"
  }
 };

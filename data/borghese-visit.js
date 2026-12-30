@@ -138,8 +138,8 @@ window.ROME_VISITS.borghese = {
    "look": [
     {
      "src": "img/v-apollo-look-0.jpg",
-     "w": 1193,
-     "h": 1193
+     "w": 992,
+     "h": 992
     },
     {
      "src": "img/v-apollo-look-1.jpg",
