@@ -434,17 +434,18 @@ window.ROME_IMAGES.capitoline = {
   "edits": "cropped or adjusted, resized"
  },
  "gaul": {
-  "src": "img/cp-gaul-m.jpg",
-  "sm": "img/cp-gaul-s.jpg",
-  "big": "img/cp-gaul-l.jpg",
+  "src": "img/cp-gaul-marble-m.jpg",
+  "sm": "img/cp-gaul-marble-s.jpg",
+  "big": "img/cp-gaul-marble-z.jpg",
   "w": 960,
-  "h": 603,
-  "lic": "CC0",
-  "licurl": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "by": "James Anderson, 1859",
-  "via": "Getty Museum",
-  "page": "https://www.getty.edu/art/collection/object/1095E2",
-  "edits": "cropped, one tone for the set"
+  "h": 641,
+  "lic": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "by": "BeBo86",
+  "via": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Dying_Gaul.jpg",
+  "edits": "yellow lamplight reduced, black background extended at both ends, resized",
+  "baked": true
  },
  "cupid": {
   "src": "img/cp-cupid-m.jpg",

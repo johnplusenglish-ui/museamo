@@ -78,16 +78,20 @@ window.ROME_VISITS.borghese = {
    },
    "pic": {
     "src": "img/v-david-full.jpg",
-    "w": 1500,
-    "h": 1843,
+    "w": 1456,
+    "h": 2100,
     "big": "img/v-david-zoom.jpg",
-    "sm": "img/v-david-s.jpg"
+    "sm": "img/v-david-s.jpg",
+    "m": [
+     "img/v-david-m.jpg",
+     800
+    ]
    },
    "look": [
     {
      "src": "img/v-david-look-0.jpg",
-     "w": 925,
-     "h": 925
+     "w": 519,
+     "h": 519
     },
     {
      "src": "img/v-david-look-1.jpg",
@@ -113,7 +117,7 @@ window.ROME_VISITS.borghese = {
      "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
      "url": "https://commons.wikimedia.org/wiki/File:34-_Gian_Lorenzo_Bernini,_David,_1623-24_-FG34.jpg",
      "via": "Wikimedia Commons",
-     "edits": "Turned black and white, room darkened, cropped"
+     "edits": "Lamp colour removed, room darkened, cropped"
     }
    ]
   },
@@ -133,13 +137,17 @@ window.ROME_VISITS.borghese = {
     "w": 1249,
     "h": 2100,
     "big": "img/v-apollo-zoom.jpg",
-    "sm": "img/v-apollo-s.jpg"
+    "sm": "img/v-apollo-s.jpg",
+    "m": [
+     "img/v-apollo-m.jpg",
+     800
+    ]
    },
    "look": [
     {
      "src": "img/v-apollo-look-0.jpg",
-     "w": 992,
-     "h": 992
+     "w": 630,
+     "h": 630
     },
     {
      "src": "img/v-apollo-look-1.jpg",
@@ -166,7 +174,7 @@ window.ROME_VISITS.borghese = {
      "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
      "url": "https://commons.wikimedia.org/wiki/File:Apollo_and_Daphne_(Bernini)_(cropped).jpg",
      "via": "Wikimedia Commons",
-     "edits": "Turned black and white, room darkened"
+     "edits": "Lamp colour removed, room darkened"
     }
    ]
   },
@@ -186,13 +194,17 @@ window.ROME_VISITS.borghese = {
     "w": 1424,
     "h": 2100,
     "big": "img/v-proserpina-zoom.jpg",
-    "sm": "img/v-proserpina-s.jpg"
+    "sm": "img/v-proserpina-s.jpg",
+    "m": [
+     "img/v-proserpina-m.jpg",
+     800
+    ]
    },
    "look": [
     {
      "src": "img/v-proserpina-look-0.jpg",
-     "w": 1200,
-     "h": 1200
+     "w": 1026,
+     "h": 1026
     },
     {
      "src": "img/v-proserpina-look-1.jpg",
@@ -223,7 +235,7 @@ window.ROME_VISITS.borghese = {
      "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
      "url": "https://commons.wikimedia.org/wiki/File:Rape_of_Prosepina_September_2015-3a.jpg",
      "via": "Wikimedia Commons",
-     "edits": "Lamp colour removed, turned black and white, room darkened, cropped"
+     "edits": "Lamp colour removed, room darkened, cropped"
     }
    ]
   },
@@ -242,7 +254,7 @@ window.ROME_VISITS.borghese = {
   "deposition": {
    "id": "deposition",
    "why": "Raphael painted it for a mother whose son was murdered. A cardinal had it taken at night.",
-   "lookFor": "the strain in the necks and legs of the men carrying him.",
+   "lookFor": "the strain in this man's neck and arm as he leans back against the weight.",
    "first": 1,
    "room": {
     "id": "r9",
@@ -279,7 +291,11 @@ window.ROME_VISITS.borghese = {
     "w": 1500,
     "h": 837,
     "big": "img/v-paolina-zoom.jpg",
-    "sm": "img/v-paolina-s.jpg"
+    "sm": "img/v-paolina-s.jpg",
+    "m": [
+     "img/v-paolina-m.jpg",
+     800
+    ]
    },
    "look": [
     {
@@ -298,7 +314,7 @@ window.ROME_VISITS.borghese = {
      "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
      "url": "https://commons.wikimedia.org/wiki/File:Paolina_Borghese_(Canova).jpg",
      "via": "Wikimedia Commons",
-     "edits": "Turned black and white, room darkened"
+     "edits": "Lamp colour removed, room darkened"
     }
    ]
   },
