@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Museamo</title>
 <meta name="description" content="Where to go in Rome, and what to look at when you get there. Guides to the Galleria Borghese, Palazzo Barberini and the Vatican Museums, with close-ups of the works. Works offline.">
-<meta name="theme-color" content="#F6F2E9">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -22,17 +22,17 @@
 @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/source-sans-3-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/source-sans-3-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-/* Museamo. A printed exhibition catalogue on a screen: travertine paper, espresso ink,
+/* Museamo. A printed exhibition catalogue on a screen: white paper, black ink,
    hairline rules, square corners, inscription capitals for places and rooms. */
-:root{--glass:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2326231F' stroke-width='2'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E");
+:root{--glass:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E");
   /* surfaces */
-  --bg-page:#F6F2E9; --bg-surface:#FAF7F2; --bg-elevated:#EFE9DE;
+  --bg-page:#FFFFFF; --bg-surface:#FFFFFF; --bg-elevated:#F2F2F2;
   /* ink */
-  --ink-primary:#26231F; --ink-secondary:#5C554C; --ink-muted:#8A8175;
+  --ink-primary:#141414; --ink-secondary:#4A4A4A; --ink-muted:#6B6B6B;
   /* lines */
-  --border-hairline:#DDD5C7; --border-strong:#C2B8A7;
+  --border-hairline:#DCDCDC; --border-strong:#B4B4B4;
   /* accents, used sparingly */
-  --accent-terracotta:#8C352E; --accent-gold:#8A6D3B;
+  --accent-terracotta:#B02A21; --accent-gold:#8A6D3B;
   --font-display:"Cinzel","Trajan Pro","Times New Roman",serif;
   --font-serif:"EB Garamond","Garamond","Georgia",serif;
   --font-sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
@@ -257,7 +257,7 @@ h1:focus{outline:none}
 .plan svg.map{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}
 .pm{fill:var(--bg-elevated);stroke:var(--ink-primary);stroke-width:.4;stroke-linejoin:round;fill-rule:evenodd}
 .pm.line{fill:none;pointer-events:none}
-.pg{fill:#E7E2D3}
+.pg{fill:#EDEDED}
 .pc{fill:var(--bg-page);stroke:var(--ink-primary);stroke-width:.25;stroke-linejoin:round}
 .pl{fill:none;stroke:var(--ink-primary);stroke-width:.2}
 .po{fill:var(--bg-elevated);stroke:var(--ink-primary);stroke-width:.5}
@@ -293,7 +293,7 @@ h1:focus{outline:none}
 .plan-note{font-size:15px;margin-top:16px;color:var(--ink-secondary)}
 .sheet{position:fixed;inset:0;z-index:40;visibility:hidden;transition:visibility 0s .24s}
 .sheet.open{visibility:visible;transition:none}
-.sheet-bg{position:absolute;inset:0;width:100%;height:100%;background:rgba(38,35,31,.5);opacity:0;transition:opacity .24s cubic-bezier(.22,1,.36,1)}
+.sheet-bg{position:absolute;inset:0;width:100%;height:100%;background:rgba(20,20,20,.5);opacity:0;transition:opacity .24s cubic-bezier(.22,1,.36,1)}
 .sheet.open .sheet-bg{opacity:1}
 .sheet-card{position:absolute;left:0;right:0;bottom:0;max-width:620px;margin:0 auto;max-height:76dvh;display:flex;flex-direction:column;background:var(--bg-page);transform:translateY(102%);transition:transform .24s cubic-bezier(.22,1,.36,1)}
 .sheet.open .sheet-card{transform:none}
@@ -327,7 +327,7 @@ h1:focus{outline:none}
 .vt .view{animation:none}
 @media (hover:hover){
   .guide:hover h3,.hl:hover h3,.row:hover h3,.way:hover b,.stop:hover b{color:var(--accent-terracotta)}
-  .btn:hover,.dock .sb:hover{background:#72301F}
+  .btn:hover,.dock .sb:hover{background:#8E2018}
   .btn.line:hover{background:var(--accent-terracotta);color:var(--bg-surface)}
   .seen-btn.on:hover,.dock .sb.on:hover{background:#6F5730}
 }
@@ -531,8 +531,8 @@ h1,h2,h3{font-family:var(--font-serif);font-weight:500;letter-spacing:0}
 a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-bezier(.22,1,.36,1)}
 .btn:active,.hl:active,.row:active,.guide:active,.way:active,.stop:active,.detail:active,.first-look:active,.chip:active,.tab:active,.toggle a:active{transform:scale(.985)}
 .pz path,.pin circle.c{transition:opacity .24s cubic-bezier(.22,1,.36,1)}
-.viewer,.viewer .vcap{background:#161412}
-.sheet-bg{background:rgba(22,20,18,.5)}
+.viewer,.viewer .vcap{background:#111111}
+.sheet-bg{background:rgba(17,17,17,.5)}
 /* a plate that hasn't arrived yet breathes very slightly */
 .ph::before{content:"";position:absolute;inset:0;background:var(--bg-surface);opacity:0;animation:wait 1.8s ease-in-out infinite}
 .ph:has(img.on)::before{animation:none}
@@ -659,7 +659,7 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
 @media (max-width:959px){ .mus.door .hero .ph{aspect-ratio:2/1} }
 @media (min-width:960px){ .mus.door{padding-top:28px} .mus.door + .tabs + main .toggle{margin-top:4px} }
 /* a wide statue shown whole, standing on the bottom of its frame. The frame is the same pale as the picture's ground. */
-.ph.whole{background:#F0EADE}
+.ph.whole{background:#FFFFFF}
 .hl .ph.whole img{width:100%;height:100%;object-fit:contain;object-position:100% 100%}
 
 /* covers and artwork pages show the photograph's own colour, so a close-up always matches the picture it's cut from */
@@ -668,10 +668,14 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
 .ph picture img,.p-hero picture img{width:100%;height:100%;object-fit:cover}
 .mus .hero .ph picture img{object-position:50% 50%}
 
+/* white ground: a picture on its own page stands straight on the page, and so do the cut-out statues everywhere */
+.plate,.plate.artwork-photo,.statue-cutout,.ph:has(img[src*="-pale-"]){background:var(--bg-page)}
+.plate .zoom{border:1px solid var(--border-strong)}
+
 /* ---------- phones: the app's look. Pale plaster, dark ink, EB Garamond titles, fine rules.
    Red belongs to one thing only: the main action on the screen. ---------- */
-html.phone{--gut:26px;--bar:68px;--top:54px;--red:#8C352E;--mat:#ECE6DA;--shade:#E5DDCE;--line:#CFC5B4;--soft:#5A5249;--ground:#15120F;
-  --accent-terracotta:#26231F;--ink-secondary:#5A5249;--ink-muted:#5A5249;--border-hairline:#CFC5B4;scroll-padding-top:calc(var(--safe-t) + 66px)}
+html.phone{--gut:26px;--bar:68px;--top:54px;--red:#B02A21;--mat:#F2F2F2;--shade:#E6E6E6;--line:#CFCFCF;--soft:#4A4A4A;--ground:#111111;
+  --accent-terracotta:#141414;--ink-secondary:#4A4A4A;--ink-muted:#4A4A4A;--border-hairline:#CFCFCF;scroll-padding-top:calc(var(--safe-t) + 66px)}
 .phone body{line-height:1.47;overscroll-behavior-y:none}
 .phone h1,.phone h2,.phone h3,.phone .page h1,.phone .floor h2,.phone .room-h,.phone .sheet-t h2,.phone .st b{font-family:var(--font-serif);font-weight:500;text-transform:none;letter-spacing:-.005em}
 .phone .pw{max-width:560px;margin:0 auto;padding:calc(var(--safe-t) + 14px) max(var(--gut),env(safe-area-inset-right,0px)) 0 max(var(--gut),env(safe-area-inset-left,0px))}
@@ -689,8 +693,8 @@ h1.ruled{padding-bottom:12px;border-bottom:1px solid var(--ink-primary)}
 .mid{display:flex;justify-content:center;margin-top:4px}
 
 /* the one main action, and the quiet ones */
-.pbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:8px 20px;border-radius:2px;background:var(--red);color:#F6F2E9;font-family:var(--font-sans);font-size:18px;font-weight:600;line-height:1.2;text-align:center}
-.pbtn:active{background:#722923}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:8px 20px;border-radius:2px;background:var(--red);color:#FFFFFF;font-family:var(--font-sans);font-size:18px;font-weight:600;line-height:1.2;text-align:center}
+.pbtn:active{background:#8E2018}
 .pbtn.quiet{background:none;border:1px solid var(--ink-primary);color:var(--ink-primary)}
 .pbtn.quiet:active{background:var(--shade)}
 .pbtn svg,.pquiet svg{flex:none}
@@ -837,17 +841,17 @@ p.p-for:active{opacity:1}
 .p-plan{position:relative;width:100%}
 .p-plan svg{display:block;width:100%;height:100%}
 .p-plan .rn,.p-plan .pl-t{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;line-height:1}
-.p-plan .rn{font-family:var(--font-display);font-weight:600;font-size:14px;color:#766D62}
+.p-plan .rn{font-family:var(--font-display);font-weight:600;font-size:14px;color:#616161}
 .p-plan .rn.sm{font-size:9px}
 .p-plan .rn.has{color:var(--ink-primary)}
-.p-plan .rn.on{color:#F6F2E9}
+.p-plan .rn.on{color:#FFFFFF}
 .p-plan .pl-t{font-family:var(--font-sans);font-size:11.5px;color:var(--soft)}
 .pp{position:absolute;width:34px;height:44px;margin:-22px 0 0 -17px;display:flex;align-items:center;justify-content:center;z-index:1}
-.pp span{display:flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;background:var(--ink-primary);color:#F6F2E9;font-family:var(--font-sans);font-size:15px;font-weight:600;line-height:1}
+.pp span{display:flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;background:var(--ink-primary);color:#FFFFFF;font-family:var(--font-sans);font-size:15px;font-weight:600;line-height:1}
 .pp.done span{background:var(--shade);color:var(--ink-primary);box-shadow:inset 0 0 0 1.5px var(--ink-primary)}
 .p-plan .rn.on{font-size:16px}
-.p-plan .rn.tag{font-family:var(--font-sans);font-size:12px;color:#F6F2E9}
-.pp.on span{background:#F6F2E9;color:var(--ink-primary)}
+.p-plan .rn.tag{font-family:var(--font-sans);font-size:12px;color:#FFFFFF}
+.pp.on span{background:#FFFFFF;color:var(--ink-primary)}
 .pp:active span{transform:scale(.9)}
 
 /* the site's own list, plan and history pages, in the same clothes */
@@ -875,6 +879,8 @@ p.p-for:active{opacity:1}
 .phone .pad-b{height:calc(var(--bar) + var(--safe-b) + 34px)}
 @media (max-width:359px){ html.phone{--gut:20px} .phone .pv h1{font-size:33px} .phone .pv h1.p-name{font-size:38px} }
 @media (max-width:389px){ .pbar-t{gap:6px} .pbar-t small{font-size:15px} }
+.mat:has(img[src*="-pale-"]){background:var(--bg-page)}
+.p-door .p-map-l{text-align:center}
 
 </style>
 </head>
@@ -1226,12 +1232,13 @@ p.p-for:active{opacity:1}
   window.addEventListener('beforeinstallprompt', function(e){ if (!phone) return; e.preventDefault(); askInstall = e; var t = document.getElementById('tip'); if (t) t.outerHTML = installTip(); });
 
   /* ---------- one museum ---------- */
+  function mapLink(m){ return hasPlan(m) ? '<div class="p-map-l">' + plink('Floor plan', '#/' + m.id + '/~map', 'map') + '</div>' : ''; }
   function pDoor(m){
     var st = stopsOf(m.id, 'essential'), v = visitNow(), k = counts(m), on = v && v.placeId === m.id ? v : null;
     return '<div class="view pv"><header class="pbar">' + backBtn('#/') + '<span class="pbar-t"></span>' + ribbon('places', m.id, m.name) + '</header><main class="pw p-door"><h1 tabindex="-1">' + esc(m.name) + '</h1><p class="p-text">' + esc(m.tagline) + '</p><p class="p-line">' + routeLine(m.id) + '.</p>' +
-      '<div id="go">' + pbtn(startLabel(on), 'start', 'next') + '</div><p class="ui off" data-offline="' + m.id + '"></p>' +
+      '<div id="go">' + pbtn(startLabel(on), 'start', 'next') + '</div>' + mapLink(m) + '<p class="ui off" data-offline="' + m.id + '"></p>' +
       '<section class="psec first-s"><h2>' + big(NUM[st.length]) + ' works, in walking order</h2>' + st.map(function(s){ return '<a class="prow door" href="#/' + m.id + '/' + s.id + '"><span class="tx"><span class="rm">Room <span class="num">' + esc(s.room.num) + '</span></span><b>' + esc(m.works[s.id].title) + '</b><small>' + esc(s.why) + '</small></span>' + mat(m, s.id, true) + '</a>'; }).join('') + '</section>' +
-      '<section class="psec"><h2>The whole museum</h2><p class="p-in">' + esc(m.intro) + '</p>' + go('Browse ' + k.works + ' works by room', '#/' + m.id + '/~rooms', k.seen ? k.seen + ' of ' + k.works + ' seen' : '') + (hasPlan(m) ? go('Map', '#/' + m.id + '/~map', 'Both floors, room by room') : '') + go('How it all got here', '#/' + m.id + '/~story', 'The history of the collection') +
+      '<section class="psec"><h2>The whole museum</h2><p class="p-in">' + esc(m.intro) + '</p>' + go('Browse ' + k.works + ' works by room', '#/' + m.id + '/~rooms', k.seen ? k.seen + ' of ' + k.works + ' seen' : '') + (hasPlan(m) ? go('Floor plan', '#/' + m.id + '/~map', 'Both floors, room by room') : '') + go('How it all got here', '#/' + m.id + '/~story', 'The history of the collection') +
       go('Before you go in', '#/' + m.id + '/~visit', 'Your ticket gives you up to two hours for the whole museum.') + '<a class="pgo" href="' + esc(m.ticketUrl) + '" target="_blank" rel="noopener"><span>Official tickets</span>' + pi('out', 20) + '</a></section></main>' +
       '<div class="pact late" id="late">' + pbtn(startLabel(on), 'start', 'next') + '</div><div class="pad-a"></div></div>';
   }
@@ -1242,7 +1249,7 @@ p.p-for:active{opacity:1}
     var list = st.length ? '<h2>Eight works, in walking order</h2>' + st.map(function(s){ return prow('#/' + m.id + '/' + s.id, mat(m, s.id, true), m.works[s.id].title, [esc(s.why)], s.room.num); }).join('')
       : hs.length ? '<h2>Essential works</h2>' + hs.map(function(x){ var w = m.works[x.id]; return prow('#/' + m.id + '/' + x.id, mat(m, x.id, true), w.title, [esc((hl(m, x.id) || {}).why || w.lead)], x.room.num || ''); }).join('') : '';
     return '<div class="view pv"><div class="p-top">' + (L ? mat(m, L, false, m.works[L].title) : COVERS[m.id] ? '<span class="p-hero">' + coverTag(m, 'top', '100vw', COVERS[m.id].alt, true) + '</span>' : o && o.src ? '<span class="p-hero"><img src="' + esc(o.src) + '" alt="' + esc(o.alt || m.name) + '"' + LOADED + (o.crop ? ' style="object-position:' + o.crop[0] + '% ' + o.crop[1] + '%"' : '') + '></span>' : '') +
-      '<div class="p-over">' + backBtn('#/') + ribbon('places', m.id, m.name) + '</div></div><main class="pw"><h1 tabindex="-1">' + esc(m.name) + '</h1><p class="p-text">' + esc(m.intro) + '</p>' + (st.length ? '<p class="ui off" data-offline="' + m.id + '"></p>' : '') +
+      '<div class="p-over">' + backBtn('#/') + ribbon('places', m.id, m.name) + '</div></div><main class="pw"><h1 tabindex="-1">' + esc(m.name) + '</h1><p class="p-text">' + esc(m.intro) + '</p>' + mapLink(m) + (st.length ? '<p class="ui off" data-offline="' + m.id + '"></p>' : '') +
       '<section class="psec">' + list + '</section><section class="psec"><h2>The whole museum</h2><p class="ui">' + k.works + ' works in ' + k.rooms + ' rooms' + (k.seen ? ', ' + k.seen + ' seen' : '') + '</p>' + go('All the works, room by room', '#/' + m.id + '/~rooms') + (hasPlan(m) ? go('Floor plan', '#/' + m.id + '/~map') : '') + go('How it all got here', '#/' + m.id + '/~story') + '</section>' +
       '<section class="psec"><h2>Before you go in</h2>' + (m.bookingNote ? '<p class="ui">' + esc(m.bookingNote) + '</p>' : '') + (m.ticketUrl ? '<a class="pbtn quiet" href="' + esc(m.ticketUrl) + '" target="_blank" rel="noopener"><span>Official tickets</span>' + pi('out', 20, 2) + '</a>' : '') +
       m.visit.map(function(t){ return '<div class="p-fact"><h3>' + esc(t.title) + '</h3><p>' + esc(t.text) + '</p></div>'; }).join('') + '</section>' + (L ? '' : '<details class="credits"><summary>Photo credits</summary><ul>' + creditLi(m.name, COVERS[m.id] || (o && o.by ? o : img(m, m.cover))) + '</ul></details>') + '</main>' +
@@ -1292,11 +1299,11 @@ p.p-for:active{opacity:1}
   function pPlan(L, st, seen, here, m, next){
     var vx = L.view[0], vy = L.view[1], vw = L.view[2], vh = L.view[3], hot = here && here.room.id, X = function(x){ return (100 * (x - vx) / vw).toFixed(2) + '%'; }, Y = function(y){ return (100 * (y - vy) / vh).toFixed(2) + '%'; };
     var s = '<svg viewBox="' + L.view.join(' ') + '" aria-hidden="true">', t = '';
-    L.rooms.forEach(function(r){ s += '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="' + (r.id && r.id === hot ? '#8C352E' : r.open ? 'none' : '#FCFAF5') + '"/>'; });
-    L.rooms.forEach(function(r){ s += '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="none" stroke="#26231F" stroke-width="5"' + (r.open ? ' stroke-dasharray="14 12"' : '') + '/>'; });
-    L.rooms.forEach(function(r){ if (r.id && r.id === hot) s += '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="none" stroke="#26231F" stroke-width="13"/>'; });
-    L.doors.forEach(function(d){ var hit = L.rooms.some(function(r){ return r.id && r.id === hot && d[0] >= r.x - 1 && d[0] <= r.x + r.w + 1 && d[1] >= r.y - 1 && d[1] <= r.y + r.h + 1; }); s += '<line x1="' + d[0] + '" y1="' + d[1] + '" x2="' + d[2] + '" y2="' + d[3] + '" stroke="#FCFAF5" stroke-width="' + (hit ? 15 : 9) + '"/>'; });
-    L.stairs.forEach(function(c){ s += '<g stroke="#26231F" stroke-width="2.5" fill="none"><circle cx="' + c.x + '" cy="' + c.y + '" r="' + c.r + '"/><circle cx="' + c.x + '" cy="' + c.y + '" r="12"/>'; for (var j = 0; j < 12; j++){ var a = j * Math.PI / 6; s += '<line x1="' + (c.x + Math.cos(a) * 12).toFixed(1) + '" y1="' + (c.y + Math.sin(a) * 12).toFixed(1) + '" x2="' + (c.x + Math.cos(a) * c.r).toFixed(1) + '" y2="' + (c.y + Math.sin(a) * c.r).toFixed(1) + '"/>'; } s += '</g>'; });
+    L.rooms.forEach(function(r){ s += '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="' + (r.id && r.id === hot ? '#B02A21' : r.open ? 'none' : '#FFFFFF') + '"/>'; });
+    L.rooms.forEach(function(r){ s += '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="none" stroke="#141414" stroke-width="5"' + (r.open ? ' stroke-dasharray="14 12"' : '') + '/>'; });
+    L.rooms.forEach(function(r){ if (r.id && r.id === hot) s += '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" fill="none" stroke="#141414" stroke-width="13"/>'; });
+    L.doors.forEach(function(d){ var hit = L.rooms.some(function(r){ return r.id && r.id === hot && d[0] >= r.x - 1 && d[0] <= r.x + r.w + 1 && d[1] >= r.y - 1 && d[1] <= r.y + r.h + 1; }); s += '<line x1="' + d[0] + '" y1="' + d[1] + '" x2="' + d[2] + '" y2="' + d[3] + '" stroke="#FFFFFF" stroke-width="' + (hit ? 15 : 9) + '"/>'; });
+    L.stairs.forEach(function(c){ s += '<g stroke="#141414" stroke-width="2.5" fill="none"><circle cx="' + c.x + '" cy="' + c.y + '" r="' + c.r + '"/><circle cx="' + c.x + '" cy="' + c.y + '" r="12"/>'; for (var j = 0; j < 12; j++){ var a = j * Math.PI / 6; s += '<line x1="' + (c.x + Math.cos(a) * 12).toFixed(1) + '" y1="' + (c.y + Math.sin(a) * 12).toFixed(1) + '" x2="' + (c.x + Math.cos(a) * c.r).toFixed(1) + '" y2="' + (c.y + Math.sin(a) * c.r).toFixed(1) + '"/>'; } s += '</g>'; });
     L.rooms.forEach(function(r){
       var mine = r.id ? st.filter(function(x){ return x.room.id === r.id; }) : [], on = r.id && r.id === hot;
       if (r.num && r.num !== 'H') t += '<span class="rn' + (mine.length ? ' has' : '') + (on ? ' on' : '') + (r.w < 120 ? ' sm' : '') + '" style="left:' + X(r.x + r.w / 2) + ';top:' + (mine.length ? 'calc(' + Y(r.y) + ' + 13px)' : Y(r.y + r.h / 2)) + '">' + esc(r.num) + '</span>';
