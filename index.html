@@ -26,11 +26,11 @@
    hairline rules, square corners, inscription capitals for places and rooms. */
 :root{--glass:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E");
   /* surfaces */
-  --bg-page:#FFFFFF; --bg-surface:#FFFFFF; --bg-elevated:#F2F2F2;
+  --bg-page:#FFFFFF; --bg-surface:#FFFFFF; --bg-elevated:#F6F3ED;
   /* ink */
   --ink-primary:#141414; --ink-secondary:#4A4A4A; --ink-muted:#6B6B6B;
   /* lines */
-  --border-hairline:#DCDCDC; --border-strong:#B4B4B4;
+  --border-hairline:#E3DED5; --border-strong:#B8B2A7;
   /* accents, used sparingly */
   --accent-terracotta:#B02A21; --accent-gold:#8A6D3B;
   --font-display:"Cinzel","Trajan Pro","Times New Roman",serif;
@@ -56,7 +56,6 @@ img{display:block;max-width:100%}
 h1:focus{outline:none}
 #app{min-height:100vh;min-height:100dvh}
 .wrap{width:100%;max-width:var(--page);margin:0 auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
-.view{animation:show .24s cubic-bezier(.22,1,.36,1) both}
 @keyframes show{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:var(--r);background:var(--accent-terracotta);color:var(--bg-surface);font-weight:600;font-size:17px;line-height:1.25}
@@ -247,11 +246,13 @@ h1:focus{outline:none}
 .viewer .vcap{position:absolute;left:0;right:0;bottom:0;z-index:2;background:var(--ink-primary);padding:14px var(--gut) calc(var(--safe-b) + 16px);font-size:17px;line-height:1.42}
 .viewer :focus-visible{outline-color:var(--accent-gold)}
 
-::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+/* the page itself changes at once: no cross-fade, so the old words never show through the new ones */
+::view-transition-old(root){display:none}
+::view-transition-new(root){animation:none}
+::view-transition{pointer-events:none}
 ::view-transition-group(piece){animation-duration:.32s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 ::view-transition-old(piece),::view-transition-new(piece){width:100%;height:100%;object-fit:cover}
 #piece img{view-transition-name:piece}
-.vt .view{animation:none}
 @media (hover:hover){
   .row:hover h3,.stop:hover b{color:var(--accent-terracotta)}
   .btn:hover,.dock .sb:hover{background:#8E2018}
@@ -317,7 +318,7 @@ h1:focus{outline:none}
 }
 @media (max-width:359px){ .tab > span{display:block} .tab > span::first-letter{text-transform:uppercase} .tab{font-size:14px} :root{--gut:16px} .dock a,.dock button{font-size:15px} }
 @media (max-height:480px) and (orientation:landscape){ .piece img,.plate.studio .piece img{max-height:86svh} }
-@media (prefers-reduced-motion:reduce){ *{animation:none !important;transition:none !important;scroll-behavior:auto !important} }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important} }
 
 /* ---------- catalogue type ---------- */
 /* inscription capitals: museum names, page titles, floors and rooms, numerals */
@@ -572,7 +573,8 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
   .mz-tall{grid-template-columns:minmax(0,max-content) auto;justify-content:start;column-gap:56px}
   .mz-tall .mz-l{width:0;min-width:100%}
   .mz-tall .mz-p .ph{height:clamp(320px,50svh,420px)}
-  .tabs{margin-top:26px}
+  .tabs{margin-top:22px}
+  .ws-h{margin-top:20px}
   .ws{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px}
   .ws.four{grid-template-columns:repeat(4,minmax(0,1fr))}
   .ws.four h3{font-size:23px}
@@ -608,10 +610,52 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
 .gc .btn,.gc .btn:active{transform:none!important;scale:none!important;filter:none!important}
 .gc .btn:active{background:var(--ink-primary);color:var(--bg-page)}
 
+/* ---------- the name comes first, then the picture ---------- */
+.gc-h{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.gc-h h3,.gc.two .gc-h h3{flex:1;min-width:0;margin:0;font-family:var(--font-serif);text-transform:none;letter-spacing:-.005em;font-size:28px;line-height:1.12}
+.gc.two .gc-h h3{font-size:32px}
+.gc-h .btn{flex:none;min-height:46px;padding:8px 18px;border:1px solid var(--ink-primary);color:var(--ink-primary)}
+.gc-h .btn::after{content:"";position:absolute;inset:0;z-index:1}
+.gc-h .btn:focus-visible{outline-offset:3px}
+.gc-l{margin:4px 0 14px;color:var(--ink-primary)}
+.gc-t{margin-top:8px;border-top:0}
+.gc-n{margin-top:10px;font-family:var(--font-sans);font-size:15px;line-height:1.35;color:var(--ink-secondary)}
+/* what to see: room and title, the picture, then why it matters */
+.wk-r{margin-top:0}
+.ws h3{margin:1px 0 12px}
+.ws .ph{aspect-ratio:1/1}
+.ws .wk-by{margin-top:10px}
+.wk-y{margin-top:5px}
+@media (min-width:640px){
+  .ws{row-gap:0}
+  .ws li,.ws .wk{display:grid;grid-template-rows:subgrid;row-gap:0}
+  .ws li{grid-row:span 6;margin-bottom:44px}
+  .ws .wk{grid-row:1/-1;align-content:start}
+  .ws .wk > *{min-width:0}
+}
+/* a picture on its own page hangs on pale plaster. The cut-out statues have white of their own, so they stay on white. */
+.plate{background:var(--bg-elevated)}
+.plate:has(img[src*="-pale-"]){background:var(--bg-page)}
+/* the opening: words, sculpture and label stand on one line */
+@media (min-width:960px){
+  .op{grid-template-columns:minmax(0,max-content) auto minmax(170px,1fr);column-gap:30px;align-items:end}
+  .op-t{align-self:end;padding-right:42px}
+  .op-t h1{font-size:clamp(64px,7vw,96px);line-height:1}
+  .motto{margin-top:16px}
+  .op-p img{height:clamp(300px,46svh,440px)}
+  .op-c{padding-bottom:1px}
+  .ix{padding-top:32px}
+}
+/* sites and churches still to come: short, and quieter than the five guides */
+.soon h3{font-size:20px}
+.soon p{font-size:17px;line-height:1.38}
+/* the key to a plan, before the plan */
+.map-key{margin:10px 0 4px;font-family:var(--font-sans);font-size:17px;line-height:1.45}
+
 /* ---------- phones: the app's look. Pale plaster, dark ink, EB Garamond titles, fine rules.
    Red belongs to one thing only: the main action on the screen. ---------- */
-html.phone{--gut:26px;--bar:68px;--top:54px;--red:#B02A21;--mat:#F2F2F2;--shade:#E6E6E6;--line:#CFCFCF;--soft:#4A4A4A;--ground:#111111;
-  --accent-terracotta:#141414;--ink-secondary:#4A4A4A;--ink-muted:#4A4A4A;--border-hairline:#CFCFCF;scroll-padding-top:calc(var(--safe-t) + 66px)}
+html.phone{--gut:26px;--bar:68px;--top:54px;--red:#B02A21;--mat:#F6F3ED;--shade:#EAE5DB;--line:#DDD7CC;--soft:#4A4A4A;--ground:#111111;
+  --accent-terracotta:#141414;--ink-secondary:#4A4A4A;--ink-muted:#4A4A4A;--border-hairline:#DDD7CC;scroll-padding-top:calc(var(--safe-t) + 66px)}
 .phone body{line-height:1.47;overscroll-behavior-y:none}
 .phone h1,.phone h2,.phone h3,.phone .page h1,.phone .floor h2,.phone .room-h,.phone .sheet-t h2,.phone .st b{font-family:var(--font-serif);font-weight:500;text-transform:none;letter-spacing:-.005em}
 .phone .pw{max-width:560px;margin:0 auto;padding:calc(var(--safe-t) + 14px) max(var(--gut),env(safe-area-inset-right,0px)) 0 max(var(--gut),env(safe-area-inset-left,0px))}
@@ -854,7 +898,7 @@ p.p-for:active{opacity:1}
 .phone .gc-t{margin-top:4px;border-top:0}
 .gc-n{margin-top:10px;font-family:var(--font-sans);font-size:15px;color:var(--ink-secondary)}
 .phone .gcs{gap:0;padding-top:12px}
-.phone .gc + .gc{margin-top:30px;padding-top:16px;border-top:1px solid var(--ink-primary)}
+.phone .gc + .gc{margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
 .phone .ix{padding-top:22px}
 .phone .ix-h{padding-top:10px}
 .phone .op .btn{margin-top:14px}
@@ -865,6 +909,23 @@ p.p-for:active{opacity:1}
 .p-dt{display:grid;grid-template-columns:minmax(0,1fr) 118px;column-gap:18px;align-items:start;margin-bottom:14px}
 .p-dc{display:block;aspect-ratio:900/1328}
 @media (max-width:359px){ .p-dt{grid-template-columns:minmax(0,1fr) 98px;column-gap:14px} }
+
+/* zoom is offered as the picture starts, above it and never on it */
+.p-zoom,.p-pic.tall .p-zoom{justify-content:flex-start;min-height:46px;padding:0 max(var(--gut),env(safe-area-inset-left,0px));border:0;border-top:1px solid var(--line);border-radius:0}
+.phone .p-title{padding-bottom:14px}
+.p-cue{display:flex;align-items:center;gap:7px;margin-top:9px;font-family:var(--font-sans);font-size:16px;font-weight:600;line-height:1.2}
+.p-cue u{text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--soft)}
+/* My visit: the map, skip and the main action together at the bottom */
+.pact.two{padding-top:2px}
+/* the map key, where you look first */
+.p-key{display:flex;flex-wrap:wrap;gap:4px 24px;margin:14px 0 2px;font-family:var(--font-sans);font-size:16px;line-height:1.4}
+.p-key span{display:inline-flex;align-items:center;gap:8px}
+.p-key .num{font-size:18px}
+.kn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;background:var(--ink-primary);color:#FFFFFF;font-family:var(--font-sans);font-size:15px;font-weight:600;line-height:1}
+.prow.st1{gap:14px;align-items:center;padding:11px 0}
+.pp.nx span{box-shadow:0 0 0 1.5px #FFFFFF,0 0 0 3px var(--ink-primary)}
+.pp.nx::after{content:"Next";position:absolute;top:38px;font-family:var(--font-sans);font-size:12px;font-weight:600;line-height:1;color:var(--ink-primary)}
+.phone .gc-h h3{letter-spacing:0}
 
 </style>
 </head>
@@ -993,12 +1054,11 @@ p.p-for:active{opacity:1}
   function readyPlaces(){ return PLACES.filter(function(p){ return p.ready && museum(p.id); }).map(function(p){ return museum(p.id); }); }
   function guide(m, big){
     var k = counts(m), p = placeOf(m.id);
-    /* on a phone the name and the way in come first, then the picture */
-    if (phone) return '<article class="gc"><div class="gc-h"><h3>' + esc(m.name) + '</h3><a class="btn line" href="#/' + m.id + '" aria-label="Open guide, ' + esc(m.name) + '">Open guide</a></div><p class="gc-l">' + esc(m.tagline) + '</p><div class="ph">' + coverTag(m, COVERS[m.id].face ? 'face' : 'home', 'calc(100vw - 40px)', COVERS[m.id].alt) + '</div>' +
+    /* the name and the way in come first, then the picture, on every screen. go = a fuller reason to visit, for museums whose tagline only lists works. */
+    var place = phone && COVERS[m.id].face ? 'face' : 'home', from = phone ? COVERS[m.id] : COVERS[m.id].room || COVERS[m.id];
+    return '<article class="gc' + (big ? ' two' : '') + '"><div class="gc-h"><h3>' + esc(m.name) + '</h3><a class="btn line" href="#/' + m.id + '" aria-label="Open guide, ' + esc(m.name) + '">Open guide</a></div><p class="gc-l">' + esc(p.go || m.tagline) + '</p><div class="ph">' +
+      coverTag(m, place, phone ? 'calc(100vw - 40px)' : big ? '(min-width:1240px) 558px, (min-width:640px) 47vw, calc(100vw - 40px)' : '(min-width:1240px) 360px, (min-width:960px) 30vw, (min-width:640px) 47vw, calc(100vw - 40px)', from.alt) + '</div>' +
       '<ul class="gc-t">' + p.top.map(function(t){ return '<li>' + esc(t.t) + (t.by ? '<span>' + esc(t.by) + '</span>' : '') + '</li>'; }).join('') + '</ul><p class="gc-n">' + k.works + ' works in the guide' + (k.seen ? ', ' + k.seen + ' seen' : '') + '</p></article>';
-    return '<article class="gc' + (big ? ' two' : '') + '"><div class="ph">' + coverTag(m, 'home', big ? '(min-width:1240px) 558px, (min-width:640px) 47vw, calc(100vw - 40px)' : '(min-width:1240px) 360px, (min-width:960px) 30vw, (min-width:640px) 47vw, calc(100vw - 40px)', (COVERS[m.id].room || COVERS[m.id]).alt) + '</div><h3>' + esc(m.name) + '</h3><p class="gc-l">' + esc(m.tagline) + '</p>' +
-      '<ul class="gc-t">' + p.top.map(function(t){ return '<li>' + esc(t.t) + (t.by ? '<span>' + esc(t.by) + '</span>' : '') + '</li>'; }).join('') + '</ul>' +
-      '<div class="gc-f"><small>' + k.works + ' works in the guide' + (k.seen ? ', ' + k.seen + ' seen' : '') + '</small><a class="btn line" href="#/' + m.id + '" aria-label="Open guide, ' + esc(m.name) + '">Open guide</a></div></article>';
   }
   function home(){
     var b = museum('borghese'), c = face(b, 'apollo'), w = b.works.apollo, ready = readyPlaces(), v = phone && visitNow(), going = v && leftOf(v).length && (Object.keys(v.seen).length || Object.keys(v.skipped).length);
@@ -1031,7 +1091,7 @@ p.p-for:active{opacity:1}
   }
   function numeral(m){ return ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][ROME.museums.filter(function(x){ return x.ready; }).indexOf(m)] || ''; }
   function head(m, on){
-    if (phone) return pbar('#/' + m.id, m.name) + '<div class="wrap page"><h1 tabindex="-1">All the works</h1><p class="sub">' + counts(m).works + ' works in ' + counts(m).rooms + ' rooms</p></div>' + ptabs('explore');
+    if (phone) return pbar('#/' + m.id, m.name) + '<div class="wrap page"><h1 tabindex="-1">All the works</h1><p class="sub">' + counts(m).works + ' works in the guide</p></div>' + ptabs('explore');
     var k = counts(m), C = COVERS[m.id], whole = C && C.whole, n = highlights(m).length, p = placeOf(m.id);
     return bar('#/', 'All places') + '<section class="wrap mz' + (whole ? ' mz-tall' : '') + '"><div class="mz-t"><h1 tabindex="-1">' + esc(m.name) + '</h1><p class="mz-l">' + esc(m.tagline) + '</p>' + (p.know ? '<ul class="mz-k">' + p.know.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
       '<p class="mz-a">' + (n ? '<button class="btn" data-jump="six">See the ' + (NUM[n] || n) + ' essential works</button>' : '') + (m.ticketUrl ? '<a class="btn line" href="' + esc(m.ticketUrl) + '" target="_blank" rel="noopener">Official tickets \u2197</a>' : '') + '</p></div>' +
@@ -1043,8 +1103,8 @@ p.p-for:active{opacity:1}
     var hs = highlights(m), k = counts(m); if (!hs.length) return roomsView(m);
     return '<div class="view">' + head(m, 'hl') + '<main class="wrap"><div class="ws-h" id="six"><div><h2 tabindex="-1">What to see</h2><p>' + esc(HL[m.id].note) + '</p></div>' + toggle(m, false) + '</div><ol class="ws' + (hs.length > 6 ? ' four' : '') + '">' + hs.map(function(o){
       var w = m.works[o.id], e = hl(m, o.id), p = face(m, o.id);
-      return '<li><a class="wk' + (isSeen(m.id, o.id) ? ' seen' : '') + bw(m, o.id) + '" href="#/' + m.id + '/' + o.id + (VISITS[m.id] ? '/visit' : '') + '">' + (p ? (e.whole ? '<div class="ph whole' + (/marble/.test(p.src) ? ' dark' : '') + '">' + imgTag(p, false, '') + '</div>' : p.c ? '<div class="ph"><img src="' + esc(p.c) + '" alt="" loading="lazy"' + LOADED + '></div>' : '<div class="ph">' + imgTag(p, false, '').replace('<img ', '<img srcset="' + esc(p.sm) + ' 420w, ' + esc(p.src) + ' ' + p.w + 'w" sizes="' + (p.w > p.h ? '560px' : '(min-width:960px) 280px, 46vw') + '" ') + '</div>') : '<div class="ph">' + frame(w.title, o.room.num || numeral(m)) + '</div>') +
-        '<span class="wk-r">' + esc(roomLabel(o.room)) + '</span><h3>' + esc(w.title) + '</h3><p class="wk-by">' + esc(w.artist) + '</p><p class="wk-y">' + esc(e.why || w.lead) + '</p>' + SEEN + '</a></li>'; }).join('') + '</ol>' +
+      return '<li><a class="wk' + (isSeen(m.id, o.id) ? ' seen' : '') + bw(m, o.id) + '" href="#/' + m.id + '/' + o.id + (VISITS[m.id] ? '/visit' : '') + '"><span class="wk-r">' + esc(roomLabel(o.room)) + '</span><h3>' + esc(w.title) + '</h3>' + (p ? (e.whole ? '<div class="ph whole' + (/marble/.test(p.src) ? ' dark' : '') + '">' + imgTag(p, false, '') + '</div>' : p.c ? '<div class="ph"><img src="' + esc(p.c) + '" alt="" loading="lazy"' + LOADED + '></div>' : '<div class="ph">' + imgTag(p, false, '').replace('<img ', '<img srcset="' + esc(p.sm) + ' 420w, ' + esc(p.src) + ' ' + p.w + 'w" sizes="' + (p.w > p.h ? '560px' : '(min-width:960px) 280px, 46vw') + '" ') + '</div>') : '<div class="ph">' + frame(w.title, o.room.num || numeral(m)) + '</div>') +
+        '<p class="wk-by">' + esc(w.artist) + '</p><p class="wk-y">' + esc(e.why || w.lead) + '</p>' + SEEN + '</a></li>'; }).join('') + '</ol>' +
       '<div class="more"><a class="btn line" href="#/' + m.id + '/~rooms">Browse ' + k.works + ' works by room</a></div>' +
       '<section class="mz-m"><div><h2>The place</h2><p>' + esc(m.intro) + '</p><p class="mz-go"><a href="#/' + m.id + '/~story">How it all got here</a>' + (hasPlan(m) ? '<a href="#/' + m.id + '/~map">Floor plan</a>' : '') + '</p></div><div><h2>Before you go in</h2>' + (m.bookingNote ? '<p>' + esc(m.bookingNote) + '</p>' : '') +
       (VISITS[m.id] ? '<p>Those two hours are for the whole museum. We haven\'t walked and timed the six-stop route yet, so we don\'t say how long it takes.</p>' : '') + '<p class="mz-go"><a href="#/' + m.id + '/~visit">Everything to know before you go</a></p></div></section>' +
@@ -1075,7 +1135,7 @@ p.p-for:active{opacity:1}
   function roomsView(m){
     var fs = FILTERS.filter(function(f){ return f[0] === 'all' || f[0] === 'todo' || order(m).some(function(o){ return match(m, o.id, f[0]); }); });
     if (!fs.some(function(f){ return f[0] === state.filter; })) state.filter = 'all';
-    return '<div class="view">' + head(m, 'art') + '<main class="wrap">' + (phone ? '' : '<div class="ws-h"><div><h2>All works</h2><p>' + counts(m).works + ' works in ' + counts(m).rooms + ' rooms, ' + counts(m).seen + ' seen</p></div>' + (highlights(m).length ? toggle(m, true) : '') + '</div>') + '<div class="chips" id="chips">' + fs.map(function(f){ return '<button class="chip' + (state.filter === f[0] ? ' on" aria-pressed="true' : '" aria-pressed="false') + '" data-f="' + f[0] + '">' + f[1] + '</button>'; }).join('') +
+    return '<div class="view">' + head(m, 'art') + '<main class="wrap">' + (phone ? '' : '<div class="ws-h"><div><h2>All works</h2><p>' + counts(m).works + ' works in the guide, ' + counts(m).seen + ' seen</p></div>' + (highlights(m).length ? toggle(m, true) : '') + '</div>') + '<div class="chips" id="chips">' + fs.map(function(f){ return '<button class="chip' + (state.filter === f[0] ? ' on" aria-pressed="true' : '" aria-pressed="false') + '" data-f="' + f[0] + '">' + f[1] + '</button>'; }).join('') +
       '</div><div id="list">' + listHTML(m) + '</div><p class="note">Rooms follow the usual hang. Works do move for loans and restoration, so ask a guard if something isn\'t where it should be.</p></main><div class="pad-b"></div></div>';
   }
 
@@ -1096,7 +1156,7 @@ p.p-for:active{opacity:1}
   function pinCount(p, rooms){ if (p.id) return ''; var n = 0; p.rooms.forEach(function(id){ if (rooms[id]) n += rooms[id].works.length; }); return n + (n === 1 ? ' work' : ' works'); }
   function mapView(m){
     var P = planOf(m), rooms = roomsOf(m), lv = state.lvl[m.id] || 0;
-    var h = '<div class="view" id="mapv">' + bar('#/' + m.id, m.short || m.name) + '<main class="wrap page"><h1 tabindex="-1">' + esc(P.title || 'Floor plan') + '</h1><p class="sub">' + esc(m.name) + '</p>';
+    var h = '<div class="view" id="mapv">' + bar('#/' + m.id, m.short || m.name) + '<main class="wrap page"><h1 tabindex="-1">' + esc(P.title || 'Floor plan') + '</h1><p class="sub">' + esc(m.name) + '</p><p class="map-key">' + (m.id === 'borghese' ? 'Roman numerals are rooms. ' : '') + 'Each number in a square is a work. Press one to see it.</p>';
     if (P.levels.length > 1) h += '<div class="lvls">' + P.levels.map(function(L, i){ return '<button class="lvl' + (i === lv ? ' on' : '') + '" data-l="' + i + '">' + esc(L.name) + '</button>'; }).join('') + '</div>';
     h += '<div class="plans">';
     P.levels.forEach(function(L, li){
@@ -1267,8 +1327,7 @@ p.p-for:active{opacity:1}
     var m = museum(v.placeId), st = stopsOf(m.id), n = nextStop(v), still = leftOf(v), h = '', f = '';
     if (n){
       var w = m.works[n.id], hall = n.room.num === 'H';
-      h = '<section class="p-next"><h1 tabindex="-1" aria-label="' + esc(inRoom(n, 'Room ', 'Entrance hall') + ', ' + floorName(m.id, n)) + '"><span class="rn1">' + (hall ? 'Entrance' : 'Room') + ' <b>' + (hall ? 'Hall' : esc(n.room.num)) + '</b></span><span class="fl">' + esc(floorName(m.id, n)) + '</span></h1><h2>' + esc(w.title) + '</h2><p class="ui">' + esc(w.artist) + '</p><p class="p-way">' + esc(wayTo(v, n)) + '</p><div class="p-two">' +
-        plink('Show on map', '#/~map/' + n.id, 'map') + pquiet('Skip for now', 'skip:' + n.id) + '</div><a class="p-lead" href="#/' + m.id + '/' + n.id + '/visit">' + mat(m, n.id, false, w.title + ' by ' + w.artist) + '</a></section>';
+      h = '<section class="p-next"><h1 tabindex="-1" aria-label="' + esc(inRoom(n, 'Room ', 'Entrance hall') + ', ' + floorName(m.id, n)) + '"><span class="rn1">' + (hall ? 'Entrance' : 'Room') + ' <b>' + (hall ? 'Hall' : esc(n.room.num)) + '</b></span><span class="fl">' + esc(floorName(m.id, n)) + '</span></h1><h2>' + esc(w.title) + '</h2><p class="ui">' + esc(w.artist) + '</p><p class="p-way">' + esc(wayTo(v, n)) + '</p><a class="p-lead" href="#/' + m.id + '/' + n.id + '/visit">' + mat(m, n.id, false, w.title + ' by ' + w.artist) + '</a></section>';
     } else if (still.length){
       var one = still.length === 1;
       h = '<section class="p-end"><h1 tabindex="-1">' + (one ? 'One work left' : still.length + ' works left') + '</h1><p>You\'ve reached the end of the route. ' + (one ? 'There\'s one work you haven\'t seen. Go back in for it, or stop here.' : 'These are the ones you haven\'t seen. Go back in for any of them, or stop here.') + '</p>' +
@@ -1279,7 +1338,7 @@ p.p-for:active{opacity:1}
       return fl + prow('#/' + m.id + '/' + s.id + '/visit', mat(m, s.id, true), m.works[s.id].title, [esc(m.works[s.id].artist), note], s.room.num);
     }).join('');
     return '<div class="view pv"><main class="pw"><p class="p-prog"><span>' + esc(m.name) + '</span><span>' + (st.length - still.length) + ' of ' + st.length + ' seen</span></p>' + h + '<section class="psec"><h2>The route</h2>' + (VISITS[m.id].directionsChecked ? '' : '<p class="ui">We haven\'t walked these directions in the gallery yet. If one doesn\'t fit, go by the room number and the map.</p>') + list + '</section><p class="ui off" data-offline="' + m.id + '"></p>' + (v.route === 'earlier' ? pquiet('Start the new six-stop visit', 'restart') : '') + '</main>' +
-      (n ? '<div class="pact lifted"><a class="pbtn" href="#/' + m.id + '/' + n.id + '/visit"><span>View artwork</span>' + pi('next', 20, 2) + '</a></div><div class="pad-a"></div>' : '') + ptabs('visit') + '<div class="pad-b"></div></div>';
+      (n ? '<div class="pact lifted two"><div class="p-two">' + plink('Show on map', '#/~map/' + n.id, 'map') + pquiet('Skip for now', 'skip:' + n.id) + '</div><a class="pbtn" href="#/' + m.id + '/' + n.id + '/visit"><span>View artwork</span>' + pi('next', 20, 2) + '</a></div><div class="pad-a tall"></div>' : '') + ptabs('visit') + '<div class="pad-b"></div></div>';
   }
 
   /* ---------- Saved ---------- */
@@ -1287,7 +1346,7 @@ p.p-for:active{opacity:1}
     var s = savedNow(), ws = '', ps = '';
     s.works.forEach(function(key){ var k = key.split('/'), m = museum(k[0]), w = m && m.works[k[1]]; if (!w) return; var o = order(m).filter(function(x){ return x.id === k[1]; })[0];
       ws += '<div class="pline">' + prow('#/' + key + (VISITS[m.id] ? '/saved' : ''), mat(m, k[1], true), w.title, [esc(w.artist), esc(m.name + ', ' + roomLabel(o.room))]) + ribbon('works', key, w.title) + '</div>'; });
-    s.places.forEach(function(id){ var m = museum(id); if (m && m.ready) ps += '<div class="pline">' + prow('#/' + id, cover(m), m.name, [counts(m).works + ' works in ' + counts(m).rooms + ' rooms']) + ribbon('places', id, m.name) + '</div>'; });
+    s.places.forEach(function(id){ var m = museum(id); if (m && m.ready) ps += '<div class="pline">' + prow('#/' + id, cover(m), m.name, [counts(m).works + ' works in the guide']) + ribbon('places', id, m.name) + '</div>'; });
     return '<div class="view pv"><main class="pw"><h1 tabindex="-1" class="ruled">Saved</h1>' + (ws ? '<section><h2>Works</h2>' + ws + '</section>' : '') + (ps ? '<section><h2>Places</h2>' + ps + '</section>' : '') +
       (ws || ps ? '' : '<p class="p-text">Nothing here yet. Tap the ribbon on a work or a place and you\'ll find it here when you want to come back to it.</p>') + '</main>' + ptabs('saved') + '<div class="pad-b"></div></div>';
   }
@@ -1296,9 +1355,10 @@ p.p-for:active{opacity:1}
   function pMap(id){
     var v = visitNow(), pid = v ? v.placeId : 'borghese', m = museum(pid), st = stopsOf(pid), here = st.filter(function(s){ return s.id === id; })[0], seen = v ? v.seen : {};
     var levels = VISITS[pid].plan.slice().sort(function(a, b){ return here ? (b.id === here.room.floor) - (a.id === here.room.floor) : 0; });
-    return '<div class="view pv"><main class="pw"><div class="p-maph"><div>' + (here ? '<h1 tabindex="-1">' + (here.room.num === 'H' ? 'Entrance <b>Hall</b>' : 'Room <b>' + esc(here.room.num) + '</b>') + '</h1><p class="ui">' + esc(floorName(pid, here) + '. ' + m.works[here.id].title) + '</p>' : '<h1 tabindex="-1">' + esc(m.name) + '</h1>') + '</div><button class="pic-b" data-act="back" data-up="#/~visit" aria-label="Close the map">' + pi('close') + '</button></div>' +
-      levels.map(function(L){ return '<h2 class="p-lv">' + esc(L.name) + '</h2>' + pPlan(L, st, seen, here, m, v && nextStop(v)); }).join('') + '<p class="ui p-n">A schematic, not to scale. The numbers are the works on your route, shown in their room.</p></main></div>';
+    return '<div class="view pv"><main class="pw"><div class="p-maph"><div>' + (here ? '<h1 tabindex="-1">' + (here.room.num === 'H' ? 'Entrance <b>Hall</b>' : 'Room <b>' + esc(here.room.num) + '</b>') + '</h1><p class="ui">' + esc(floorName(pid, here) + '. ' + m.works[here.id].title) + '</p>' : '<h1 tabindex="-1">' + esc(m.name) + '</h1>') + '</div><button class="pic-b" data-act="back" data-up="#/~visit" aria-label="Close the map">' + pi('close') + '</button></div>' + mapKey() +
+      levels.map(function(L){ return '<h2 class="p-lv">' + esc(L.name) + '</h2>' + pPlan(L, st, seen, here, m, v && nextStop(v)); }).join('') + '<section class="psec"><h2>Your stops</h2>' + st.map(function(s){ var nx = v && nextStop(v); return '<a class="prow st1" data-stop href="#/' + m.id + '/' + s.id + '/map"><span class="kn">' + s.n + '</span><span class="tx"><b>' + esc(m.works[s.id].title) + '</b><small>' + (s.room.num === 'H' ? 'Entrance hall' : 'Room ' + esc(s.room.num)) + ', ' + esc(floorName(pid, s).toLowerCase()) + (seen[s.id] ? '. Seen' : nx && nx.id === s.id ? '. <strong>Next</strong>' : v && v.skipped[s.id] ? '. Skipped' : '') + '</small></span></a>'; }).join('') + '</section><p class="ui p-n">A simple plan, not to scale.</p></main></div>';
   }
+  function mapKey(){ return '<p class="p-key"><span><b class="num">IV</b> a room</span><span><b class="kn">3</b> a stop on your visit</span></p>'; }
   function pPlan(L, st, seen, here, m, next){
     var vx = L.view[0], vy = L.view[1], vw = L.view[2], vh = L.view[3], hot = here && here.room.id, X = function(x){ return (100 * (x - vx) / vw).toFixed(2) + '%'; }, Y = function(y){ return (100 * (y - vy) / vh).toFixed(2) + '%'; };
     var s = '<svg viewBox="' + L.view.join(' ') + '" aria-hidden="true">', t = '';
@@ -1310,8 +1370,8 @@ p.p-for:active{opacity:1}
     L.rooms.forEach(function(r){
       var mine = r.id ? st.filter(function(x){ return x.room.id === r.id; }) : [], on = r.id && r.id === hot;
       if (r.num && r.num !== 'H') t += '<span class="rn' + (mine.length ? ' has' : '') + (on ? ' on' : '') + (r.w < 120 ? ' sm' : '') + '" style="left:' + X(r.x + r.w / 2) + ';top:' + (mine.length ? 'calc(' + Y(r.y) + ' + 13px)' : Y(r.y + r.h / 2)) + '">' + esc(r.num) + '</span>';
-      if (on && mine.length) t += '<span class="rn tag" style="left:' + X(r.x + r.w / 2) + ';top:calc(' + Y(r.y + r.h) + ' - 9px)">' + (next && next.room.id === r.id ? 'Next' : 'Here') + '</span>';
-      mine.forEach(function(x, i){ var cur = here && x.id === here.id; t += '<a class="pp' + (cur ? ' on' : seen[x.id] ? ' done' : '') + '" href="#/' + m.id + '/' + x.id + '/map" aria-label="' + esc(x.n + ', ' + m.works[x.id].title + ', Room ' + x.room.num + (seen[x.id] ? ', seen' : '')) + '" style="left:calc(' + X(r.x + r.w / 2) + ' + ' + (i - (mine.length - 1) / 2) * 34 + 'px);top:calc(' + Y(r.y) + ' + 34px)"><span>' + x.n + '</span></a>'; });
+      if (on && mine.length) t += '<span class="rn tag" style="left:' + X(r.x + r.w / 2) + ';top:calc(' + Y(r.y + r.h) + ' - 9px)">' + (next && next.room.id === r.id ? 'Next' : 'Chosen') + '</span>';
+      mine.forEach(function(x, i){ var cur = here && x.id === here.id, nx = !on && next && next.id === x.id; t += '<a class="pp' + (cur ? ' on' : seen[x.id] ? ' done' : '') + (nx ? ' nx' : '') + '" href="#/' + m.id + '/' + x.id + '/map" aria-label="' + esc(x.n + ', ' + m.works[x.id].title + ', Room ' + x.room.num + (seen[x.id] ? ', seen' : nx ? ', next' : '')) + '" style="left:calc(' + X(r.x + r.w / 2) + ' + ' + (i - (mine.length - 1) / 2) * 34 + 'px);top:calc(' + Y(r.y) + ' + 34px)"><span>' + x.n + '</span></a>'; });
     });
     L.labels.forEach(function(l){ t += '<span class="pl-t" style="left:' + X(l.x) + ';top:' + Y(l.y) + '">' + esc(l.t.charAt(0) + l.t.slice(1).toLowerCase()) + '</span>'; });
     return '<div class="p-plan" style="aspect-ratio:' + vw + '/' + vh + '">' + s + '</svg>' + t + '</div>';
@@ -1327,8 +1387,8 @@ p.p-for:active{opacity:1}
       looks += box ? '<button class="p-look" data-act="look:' + n + '" aria-label="' + esc(l) + ' See it close up">' + box + '<span>' + esc(l) + '</span></button>' : '<p class="p-word">' + esc(l) + '</p>';
     });
     return '<div class="view pv work-p"><header class="pbar">' + backBtn(upOf(m, c)) + '<a class="pbar-t" href="' + (vis && stopOf(m, id) ? '#/~map/' + id : '#/' + m.id + '/@' + o.room.id) + '">' + (num && !o.room.label ? '<b>Room</b> <span class="num">' + esc(num) + '</span> ' : '<b>' + esc(roomLabel(o.room)) + '</b> ') + (num ? '<small>' + esc(o.floor.name) + '</small>' : '') + '</a>' + ribbon('works', m.id + '/' + id, w.title) + '</header>' +
-      '<main><div class="pw p-title"><h1 tabindex="-1">' + esc(w.title) + '</h1><p class="ui">' + esc(w.artist) + (vis ? ', ' + esc(w.date) : '') + '</p>' + (shot1 ? '<button class="p-for" data-act="look:' + first + '"><span><b>' + (s ? 'Look for' : 'Look closer') + '</b> ' + (s ? '' : '<br>') + esc(s ? s.lookFor : w.look[first]) + '</span>' + shot1 + '</button>' : s ? '<p class="p-for"><span><b>Look for</b> ' + esc(s.lookFor) + '</span></p>' : '') + '</div>' +
-      (pic ? '<button class="p-pic' + mono(m, id) + (vis && pic.h > pic.w * 1.15 ? ' tall' : '') + '" data-act="zoom" aria-label="' + esc(w.title + ' by ' + w.artist + '. Zoom in') + '"><img src="' + esc(pic.src) + '"' + slot(pic) + ' width="' + pic.w + '" height="' + pic.h + '" alt="' + esc(w.title + ' by ' + w.artist) + '" fetchpriority="high"' + LOADED + '><span class="p-zoom">' + pi('zoom', 20) + 'Zoom in</span></button>' : '<div class="p-none">Picture to come</div>') +
+      '<main><div class="pw p-title"><h1 tabindex="-1">' + esc(w.title) + '</h1><p class="ui">' + esc(w.artist) + (vis ? ', ' + esc(w.date) : '') + '</p>' + (shot1 ? '<button class="p-for" data-act="look:' + first + '"><span><b>' + (s ? 'Look for' : 'Look closer') + '</b> ' + (s ? '' : '<br>') + esc(s ? s.lookFor : w.look[first]) + '<small class="p-cue">' + pi('zoom', 18) + '<u>See it close up</u></small></span>' + shot1 + '</button>' : s ? '<p class="p-for"><span><b>Look for</b> ' + esc(s.lookFor) + '</span></p>' : '') + '</div>' +
+      (pic ? '<button class="p-pic' + mono(m, id) + (vis && pic.h > pic.w * 1.15 ? ' tall' : '') + '" data-act="zoom" aria-label="' + esc(w.title + ' by ' + w.artist + '. Zoom in') + '"><span class="p-zoom">' + pi('zoom', 20) + 'Zoom in on the whole work</span><img src="' + esc(pic.src) + '"' + slot(pic) + ' width="' + pic.w + '" height="' + pic.h + '" alt="' + esc(w.title + ' by ' + w.artist) + '" fetchpriority="high"' + LOADED + '></button>' : '<div class="p-none">Picture to come</div>') +
       '<div class="pw"><p class="ui p-n">' + esc((vis ? '' : w.date.replace(/^./, function(c){ return c.toUpperCase(); }) + '. ') + low(w.medium).replace(/^./, function(c){ return c.toUpperCase(); }) + '.') + '</p>' + (w.roomNote ? '<p class="ui p-warn">' + esc(w.roomNote) + '</p>' : '') + '<p class="p-text">' + esc(w.lead) + '</p>' + (vis && !c && stopOf(m, id) ? pquiet('View in the ' + (m.short || m.name) + ' visit', 'join') : '') + (looks ? '<section class="psec"><h2>' + (shot1 ? 'More to look for' : 'Look closer') + '</h2>' + looks + '</section>' : '') +
       '<section class="psec"><h2>The story</h2>' + w.facts.map(function(f){ return '<div class="p-fact">' + (f.k === 'The story' ? '' : '<h3>' + esc(f.k) + '</h3>') + '<p>' + esc(f.t) + '</p></div>'; }).join('') + '</section>' +
       (s && s.credits ? '<div class="p-cred">' + s.credits.map(function(c){ return '<p>' + esc(c['for']) + ': ' + pcredit(c) + '</p>'; }).join('') + '</div>' : pic ? '<div class="p-cred"><p>Photograph: ' + creditText(pic) + (mono(m, id) ? '. Shown in black and white' : '') + '.</p></div>' : '') + '</div></main><div class="pact" id="pact" aria-live="polite">' + pAct(m, id) + '</div><div class="pad-a tall"></div></div>';
@@ -1381,7 +1441,7 @@ p.p-for:active{opacity:1}
   /* change the page without adding a step, so Back still leads to the list */
   function swap(h){ history.replaceState({ n: here }, '', h); route(); window.scrollTo(0, 0); }
   app.addEventListener('click', function(e){
-    if (!phone) return; var pin = e.target.closest('a.pp'), rl = e.target.closest('a.pbar-t'), b = e.target.closest('[data-act]');
+    if (!phone) return; var pin = e.target.closest('a.pp,a[data-stop]'), rl = e.target.closest('a.pbar-t'), b = e.target.closest('[data-act]');
     /* a stop chosen on the map becomes the room the map is showing, so Back finds that floor and that room */
     if (pin){ var at = '~map/' + pin.getAttribute('href').split('/')[2]; history.replaceState({ n: here }, '', '#/' + at); way[here] = current = at; }
     /* the room at the top of a work you opened from the map: that's the map you came from */
@@ -1448,10 +1508,15 @@ p.p-for:active{opacity:1}
   /* ---------- router ---------- */
   var current = null;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, booted = false;
-  if (document.startViewTransition && !reduce) document.documentElement.classList.add('vt');
+  /* only a picture you press grows into the next page. Everything else changes at once, so two pages never show through each other. */
+  function named(){ return [].some.call(app.querySelectorAll('.row .ph,.wk .ph'), function(e){ return e.style.viewTransitionName; }) || !!document.getElementById('piece'); }
   function route(){
-    if (booted && document.startViewTransition && !reduce){ var t = document.startViewTransition(render); t.finished.then(unname, unname); if (t.ready) t.ready.catch(function(){}); }
+    if (booted && !phone && document.startViewTransition && !reduce && named()){ var t = document.startViewTransition(render); t.finished.then(unname, unname); if (t.ready) t.ready.catch(function(){}); }
     else render();
+  }
+  function linkTo(h){
+    var l = [].slice.call(app.querySelectorAll('main a[href^="#/"]')), k = function(x){ return x.split('/').slice(0, 2).join('/'); }, at = function(a){ return a.getAttribute('href').slice(2); };
+    return h ? l.filter(function(a){ return at(a) === h; })[0] || l.filter(function(a){ return h.indexOf('/') > 0 && k(at(a)) === k(h); })[0] : null;
   }
   function unname(){ [].forEach.call(app.querySelectorAll('.row .ph,.wk .ph'), function(e){ e.style.viewTransitionName = ''; }); }
   function render(){
@@ -1478,7 +1543,8 @@ p.p-for:active{opacity:1}
     }
     app.innerHTML = html;
     document.title = title === 'Museamo' ? title : title + ' | Museamo';
-    var h1 = app.querySelector('h1'); if (booted && h1) h1.focus({ preventScroll: true });
+    /* the keyboard starts at the heading of a new page. If you've come back, it goes to the link you left by. */
+    var h1 = app.querySelector('h1'), left = booted && back && linkTo(was); if (left) left.focus({ preventScroll: true }); else if (booted && h1) h1.focus({ preventScroll: true });
     window.scrollTo(0, list || back ? (state.scroll[hash] || 0) : 0);
     if (!m && p[0].charAt(0) === '~'){ var sec = document.getElementById('cat-' + p[0].slice(1)); if (sec && !state.scroll[hash]){ sec.scrollIntoView(); if (booted) sec.querySelector('h2').focus({ preventScroll: true }); } }
     /* moving between tabs of one museum: keep the tabs where they were instead of replaying the header */
@@ -1495,7 +1561,7 @@ p.p-for:active{opacity:1}
     booted = true; remember();
   }
   /* open one close-up. If it's cut from the main picture, open that picture at the right place. If it has its own photograph, open the close-up. */
-  function look(m, id, n, from){ var o = face(m, id), sp = !o.own && spotsOf(m, id)[n], cap = m.works[id].look[n]; if (sp) openViewer(o, m.works[id].title, sp, cap, from); else if ((o.d || [])[n]) openViewer({ src: o.d[n], w: 1200, h: 1200, crop: 1 }, m.works[id].title, null, cap, from); }
+  function look(m, id, n, from){ var o = face(m, id), sp = !o.own && spotsOf(m, id)[n], own = mine(m, id), cap = own && own.lookFor && own.first === n ? big(own.lookFor) : m.works[id].look[n]; if (sp) openViewer(o, m.works[id].title, sp, cap, from); else if ((o.d || [])[n]) openViewer({ src: o.d[n], w: 1200, h: 1200, crop: 1 }, m.works[id].title, null, cap, from); }
   function bind(m, s){
     var chips = document.getElementById('chips');
     if (chips) chips.addEventListener('click', function(e){

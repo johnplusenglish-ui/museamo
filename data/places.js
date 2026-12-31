@@ -2,6 +2,7 @@
    kind   museum, site or church. Each kind has its own part of the index.
    ready  true once there's a guide to open. Everything else says it's in preparation.
    top    two or three works to name on the card. id must exist in that museum's data, so a wrong one is caught when the page is built.
+   go     a reason to visit, for a museum whose own tagline only lists its works. Used on the front page and in the app. The words come from that museum's introduction.
    know   two short facts to have before you go. They come from that museum's own "Before you go in" page, so change both together.
    Inside a guide, rooms can be other things too. Give a room  label: 'Stop 3'  on an open site, or  label: 'Contarelli Chapel' / 'Left aisle' / 'North wall'  in a church. Works listed under it then say that instead of a room number. */
 window.ROME_PLACES = [
@@ -11,9 +12,9 @@ window.ROME_PLACES = [
     know: ['Book on the official site. Others copy its name and charge more.', 'Closed on Sundays, except the last one of the month.'] },
   { id: 'barberini', kind: 'museum', ready: true, top: [{ id: 'judith', t: 'Judith Beheading Holofernes', by: 'Caravaggio' }, { id: 'fornarina', t: 'La Fornarina', by: 'Raphael' }, { id: 'providence', t: 'The ceiling of the Gran Salone', by: 'Pietro da Cortona' }],
     know: ['One ticket also covers the Galleria Corsini.', 'Closed on Mondays. Open 10:00 to 19:00.'] },
-  { id: 'capitoline', kind: 'museum', ready: true, top: [{ id: 'marcus', t: 'Marcus Aurelius on Horseback', by: '' }, { id: 'wolf', t: 'The She-wolf', by: '' }, { id: 'gaul', t: 'The Dying Gaul', by: '' }],
+  { id: 'capitoline', kind: 'museum', ready: true, go: "Two palaces on Michelangelo's square, with the finest view of the Forum in Rome between them.", top: [{ id: 'marcus', t: 'Marcus Aurelius on Horseback', by: '' }, { id: 'wolf', t: 'The She-wolf', by: '' }, { id: 'gaul', t: 'The Dying Gaul', by: '' }],
     know: ['Open every day, 9:30 to 19:30.', 'You can also buy a ticket on the day.'] },
-  { id: 'doria', kind: 'museum', ready: true, top: [{ id: 'innocent', t: 'Pope Innocent X', by: 'Velázquez' }, { id: 'berninipope', t: 'Bust of Innocent X', by: 'Bernini' }, { id: 'mirrorhall', t: 'The Hall of Mirrors', by: '' }],
+  { id: 'doria', kind: 'museum', ready: true, go: 'The family still owns it, and the pictures hang the way they did in the 1700s: frame to frame, floor to ceiling.', top: [{ id: 'innocent', t: 'Pope Innocent X', by: 'Velázquez' }, { id: 'berninipope', t: 'Bust of Innocent X', by: 'Bernini' }, { id: 'mirrorhall', t: 'The Hall of Mirrors', by: '' }],
     know: ["Book ahead. You won't get in without a reservation.", 'Closed on Wednesdays.'] },
   { id: 'colosseum', kind: 'site', name: 'Colosseum', line: 'Look down as well as up. The cages and lifts for the animals were under the floor.' },
   { id: 'forum', kind: 'site', name: 'Roman Forum and Palatine', line: "The centre of the ancient city, with the emperors' palaces on the hill above it." },

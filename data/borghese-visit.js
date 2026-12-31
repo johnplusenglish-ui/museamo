@@ -90,8 +90,8 @@ window.ROME_VISITS.borghese = {
    "look": [
     {
      "src": "img/v-david-look-0.jpg",
-     "w": 519,
-     "h": 519
+     "w": 505,
+     "h": 505
     },
     {
      "src": "img/v-david-look-1.jpg",
@@ -146,8 +146,8 @@ window.ROME_VISITS.borghese = {
    "look": [
     {
      "src": "img/v-apollo-look-0.jpg",
-     "w": 630,
-     "h": 630
+     "w": 1017,
+     "h": 1017
     },
     {
      "src": "img/v-apollo-look-1.jpg",
@@ -254,7 +254,7 @@ window.ROME_VISITS.borghese = {
   "deposition": {
    "id": "deposition",
    "why": "Raphael painted it for a mother whose son was murdered. A cardinal had it taken at night.",
-   "lookFor": "the strain in this man's neck and arm as he leans back against the weight.",
+   "lookFor": "the man in red, leaning back. The strain shows in his neck and arm.",
    "first": 1,
    "room": {
     "id": "r9",
