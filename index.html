@@ -600,6 +600,10 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
 .ix{scroll-margin-top:-50px}
 @media (min-width:960px){ .ix{scroll-margin-top:-170px} }
 
+/* the whole museum card is one link. A pressed button must not move, or the link shrinks back to the button and the press is lost */
+.gc .btn,.gc .btn:active{transform:none!important;scale:none!important;filter:none!important}
+.gc .btn:active{background:var(--ink-primary);color:var(--bg-page)}
+
 /* ---------- phones: the app's look. Pale plaster, dark ink, EB Garamond titles, fine rules.
    Red belongs to one thing only: the main action on the screen. ---------- */
 html.phone{--gut:26px;--bar:68px;--top:54px;--red:#B02A21;--mat:#F2F2F2;--shade:#E6E6E6;--line:#CFCFCF;--soft:#4A4A4A;--ground:#111111;
@@ -813,7 +817,6 @@ p.p-for:active{opacity:1}
 .phone .pv .op-t h1{font-size:clamp(31px,9.2vw,37px);font-family:var(--font-display);text-transform:uppercase;letter-spacing:.04em}
 .phone .op .motto{font-size:20px}
 .phone .op .btn{background:var(--red);padding:8px 14px;width:100%}
-.phone .pv .gc h3{font-family:var(--font-serif);text-transform:none;letter-spacing:0;font-size:28px;margin-top:12px}
 .phone .gc-l{color:var(--ink-primary)}
 .phone .ix-h{padding-top:12px}
 .phone .ix .btn.line{min-height:50px}
@@ -836,6 +839,28 @@ p.p-for:active{opacity:1}
 .phone .ix{padding-top:26px}
 .phone .op-c{grid-row:3}
 .phone .op .btn{grid-row:4}
+
+/* the museum cards on a phone: name and Open guide first, then the picture */
+.gc-h{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.phone .pv .gc h3{flex:1;min-width:0;font-family:var(--font-serif);text-transform:none;letter-spacing:0;font-size:27px;line-height:1.12;margin:0}
+.phone .gc-h .btn.line{flex:none;min-height:48px;padding:8px 16px;font-size:17px}
+.gc-h .btn::after{content:"";position:absolute;inset:0;z-index:1}
+.gc-h .btn:focus-visible{outline-offset:3px}
+.phone .gc-l{margin:8px 0 12px}
+.phone .gc-t{margin-top:4px;border-top:0}
+.gc-n{margin-top:10px;font-family:var(--font-sans);font-size:15px;color:var(--ink-secondary)}
+.phone .gcs{gap:0;padding-top:12px}
+.phone .gc + .gc{margin-top:30px;padding-top:16px;border-top:1px solid var(--ink-primary)}
+.phone .ix{padding-top:22px}
+.phone .ix-h{padding-top:10px}
+.phone .op .btn{margin-top:14px}
+@media (max-width:359px){ .phone .op .motto{font-size:20px} .phone .op-p img{height:176px} .phone .op-c{font-size:14px} .phone .op-c b{font-size:18px} .phone .pv .gc h3{font-size:24px} .phone .ix-h p{font-size:15px} .phone .gc-h .btn.line{padding:8px 13px;font-size:16px} }
+@media (max-width:389px) and (max-height:700px){ .phone .op-p img{height:172px} .phone .op{padding-top:calc(var(--safe-t) + 12px)} }
+
+/* the Borghese page on a phone: the whole sculpture beside the name */
+.p-dt{display:grid;grid-template-columns:minmax(0,1fr) 118px;column-gap:18px;align-items:start;margin-bottom:14px}
+.p-dc{display:block;aspect-ratio:900/1328}
+@media (max-width:359px){ .p-dt{grid-template-columns:minmax(0,1fr) 98px;column-gap:14px} }
 
 </style>
 </head>
@@ -964,7 +989,10 @@ p.p-for:active{opacity:1}
   function readyPlaces(){ return PLACES.filter(function(p){ return p.ready && museum(p.id); }).map(function(p){ return museum(p.id); }); }
   function guide(m, big){
     var k = counts(m), p = placeOf(m.id);
-    return '<article class="gc' + (big ? ' two' : '') + '"><div class="ph">' + coverTag(m, 'home', big ? '(min-width:1240px) 558px, (min-width:640px) 47vw, calc(100vw - 40px)' : '(min-width:1240px) 360px, (min-width:960px) 30vw, (min-width:640px) 47vw, calc(100vw - 40px)', COVERS[m.id].alt) + '</div><h3>' + esc(m.name) + '</h3><p class="gc-l">' + esc(m.tagline) + '</p>' +
+    /* on a phone the name and the way in come first, then the picture */
+    if (phone) return '<article class="gc"><div class="gc-h"><h3>' + esc(m.name) + '</h3><a class="btn line" href="#/' + m.id + '" aria-label="Open guide, ' + esc(m.name) + '">Open guide</a></div><p class="gc-l">' + esc(m.tagline) + '</p><div class="ph">' + coverTag(m, COVERS[m.id].face ? 'face' : 'home', 'calc(100vw - 40px)', COVERS[m.id].alt) + '</div>' +
+      '<ul class="gc-t">' + p.top.map(function(t){ return '<li>' + esc(t.t) + (t.by ? '<span>' + esc(t.by) + '</span>' : '') + '</li>'; }).join('') + '</ul><p class="gc-n">' + k.works + ' works in the guide' + (k.seen ? ', ' + k.seen + ' seen' : '') + '</p></article>';
+    return '<article class="gc' + (big ? ' two' : '') + '"><div class="ph">' + coverTag(m, 'home', big ? '(min-width:1240px) 558px, (min-width:640px) 47vw, calc(100vw - 40px)' : '(min-width:1240px) 360px, (min-width:960px) 30vw, (min-width:640px) 47vw, calc(100vw - 40px)', (COVERS[m.id].room || COVERS[m.id]).alt) + '</div><h3>' + esc(m.name) + '</h3><p class="gc-l">' + esc(m.tagline) + '</p>' +
       '<ul class="gc-t">' + p.top.map(function(t){ return '<li>' + esc(t.t) + (t.by ? '<span>' + esc(t.by) + '</span>' : '') + '</li>'; }).join('') + '</ul>' +
       '<div class="gc-f"><small>' + k.works + ' works in the guide' + (k.seen ? ', ' + k.seen + ' seen' : '') + '</small><a class="btn line" href="#/' + m.id + '" aria-label="Open guide, ' + esc(m.name) + '">Open guide</a></div></article>';
   }
@@ -980,7 +1008,7 @@ p.p-for:active{opacity:1}
           (on.length ? '<div class="gcs">' + on.map(function(p, i){ return guide(museum(p.id), i < on.length % 3); }).join('') + '</div>' : '') +
           (off.length ? '<ul class="soon">' + off.map(function(p){ return '<li><h3>' + esc(p.name) + '</h3><p>' + esc(p.line) + '</p></li>'; }).join('') + '</ul>' : '') + '</section>';
       }).join('') + (phone ? '<div class="wrap">' + installTip() + '</div>' : '') +
-      '<footer class="wrap"><div class="foot"><details class="credits"><summary>Photo credits</summary><ul>' + creditLi('Apollo and Daphne', c) + ready.map(function(m){ return creditLi(m.name, COVERS[m.id]); }).join('') + '</ul></details></div></footer></main>' + (phone ? ptabs('explore') + '<div class="pad-b"></div>' : '') + '</div>';
+      '<footer class="wrap"><div class="foot"><details class="credits"><summary>Photo credits</summary><ul>' + creditLi('Apollo and Daphne', c) + ready.map(function(m){ return creditLi(m.name, phone ? COVERS[m.id] : COVERS[m.id].room || COVERS[m.id]); }).join('') + '</ul></details></div></footer></main>' + (phone ? ptabs('explore') + '<div class="pad-b"></div>' : '') + '</div>';
   }
   function frame(t, num){ return '<div class="frame">' + (num ? '<b>' + esc(num) + '</b>' : '') + '<span>' + esc(t) + '</span><small>Picture to come</small></div>'; }
   function creditText(o, edits){ return esc(o.by) + (o.lic ? ', ' + (o.licurl ? '<a href="' + esc(o.licurl) + '" target="_blank" rel="noopener">' + esc(o.lic) + '</a>' : esc(o.lic)) : '') + ', via <a href="' + esc(o.page) + '" target="_blank" rel="noopener">' + esc(o.via || 'Wikimedia Commons') + '</a>' + (edits || o.edits ? '. Edits: ' + esc(edits || o.edits) : ''); }
@@ -1003,7 +1031,7 @@ p.p-for:active{opacity:1}
     var k = counts(m), C = COVERS[m.id], whole = C && C.whole, n = highlights(m).length, p = placeOf(m.id);
     return bar('#/', 'All places') + '<section class="wrap mz' + (whole ? ' mz-tall' : '') + '"><div class="mz-t"><h1 tabindex="-1">' + esc(m.name) + '</h1><p class="mz-l">' + esc(m.tagline) + '</p>' + (p.know ? '<ul class="mz-k">' + p.know.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
       '<p class="mz-a">' + (n ? '<button class="btn" data-jump="six">See the ' + (NUM[n] || n) + ' essential works</button>' : '') + (m.ticketUrl ? '<a class="btn line" href="' + esc(m.ticketUrl) + '" target="_blank" rel="noopener">Official tickets \u2197</a>' : '') + '</p></div>' +
-      '<figure class="mz-p"><div class="ph">' + (C ? coverTag(m, whole ? 'whole' : 'hero', whole ? '(min-width:960px) 280px, 34vw' : '(min-width:960px) 500px, 44vw', C.alt, true) : frame(m.name, numeral(m))) + '</div></figure></section>' + tabs(m, on);
+      '<figure class="mz-p"><div class="ph">' + (C ? coverTag(m, whole ? 'whole' : 'hero', whole ? '(min-width:960px) 280px, 34vw' : '(min-width:960px) 500px, 44vw', C.alt_whole || C.alt, true) : frame(m.name, numeral(m))) + '</div></figure></section>' + tabs(m, on);
   }
   /* only ever from the museum's own data: no ticketUrl, no button */
   function tickets(m){ return m.ticketUrl ? '<p class="tickets"><a class="btn line" href="' + esc(m.ticketUrl) + '" target="_blank" rel="noopener">Official Tickets \u2197</a>' + (m.bookingNote ? '<span>' + esc(m.bookingNote) + '</span>' : '') + '</p>' : ''; }
@@ -1209,11 +1237,11 @@ p.p-for:active{opacity:1}
   function knows(m){ var k = placeOf(m.id).know; return k ? '<ul class="p-know">' + k.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : ''; }
   function pDoor(m){
     var st = stopsOf(m.id, 'essential'), v = visitNow(), k = counts(m), on = v && v.placeId === m.id ? v : null;
-    return '<div class="view pv"><header class="pbar">' + backBtn('#/') + '<span class="pbar-t"></span>' + ribbon('places', m.id, m.name) + '</header><main class="pw p-door"><h1 tabindex="-1">' + esc(m.name) + '</h1><p class="p-text">' + esc(m.tagline) + '</p><p class="p-line">' + routeLine(m.id) + '.</p>' +
+    return '<div class="view pv"><header class="pbar">' + backBtn('#/') + '<span class="pbar-t"></span>' + ribbon('places', m.id, m.name) + '</header><main class="pw p-door"><div class="p-dt"><div><h1 tabindex="-1">' + esc(m.name) + '</h1><p class="p-text">' + esc(m.tagline) + '</p></div><span class="p-dc ph">' + coverTag(m, 'whole', '118px', COVERS[m.id].alt_whole || COVERS[m.id].alt, true) + '</span></div><p class="p-line">' + routeLine(m.id) + '.</p>' +
       '<div id="go">' + pbtn(startLabel(on), 'start', 'next') + '</div>' + mapLink(m) + '<p class="ui off" data-offline="' + m.id + '"></p>' + knows(m) +
       '<section class="psec first-s"><h2>' + big(NUM[st.length]) + ' works, in walking order</h2>' + st.map(function(s){ return '<a class="prow door" href="#/' + m.id + '/' + s.id + '"><span class="tx"><span class="rm">Room <span class="num">' + esc(s.room.num) + '</span></span><b>' + esc(m.works[s.id].title) + '</b><small>' + esc(s.why) + '</small></span>' + mat(m, s.id, true) + '</a>'; }).join('') + '</section>' +
       '<section class="psec"><h2>The whole museum</h2><p class="p-in">' + esc(m.intro) + '</p>' + go('Browse ' + k.works + ' works by room', '#/' + m.id + '/~rooms', k.seen ? k.seen + ' of ' + k.works + ' seen' : '') + (hasPlan(m) ? go('Floor plan', '#/' + m.id + '/~map', 'Both floors, room by room') : '') + go('How it all got here', '#/' + m.id + '/~story', 'The history of the collection') +
-      go('Before you go in', '#/' + m.id + '/~visit', 'Your two-hour slot is for the whole museum. We haven\'t timed the six stops yet.') + '<a class="pgo" href="' + esc(m.ticketUrl) + '" target="_blank" rel="noopener"><span>Official tickets</span>' + pi('out', 20) + '</a></section></main>' +
+      go('Before you go in', '#/' + m.id + '/~visit', 'Your two-hour slot is for the whole museum. We haven\'t timed the six stops yet.') + '<a class="pgo" href="' + esc(m.ticketUrl) + '" target="_blank" rel="noopener"><span>Official tickets</span>' + pi('out', 20) + '</a></section><details class="credits"><summary>Photo credits</summary><ul>' + creditLi(m.name, COVERS[m.id]) + '</ul></details></main>' +
       '<div class="pact late" id="late">' + pbtn(startLabel(on), 'start', 'next') + '</div><div class="pad-a"></div></div>';
   }
   window.addEventListener('scroll', function(){ var l = document.getElementById('late'), g = document.getElementById('go'); if (l && g) l.classList.toggle('on', g.getBoundingClientRect().bottom < 54); }, { passive: true });
@@ -1313,7 +1341,7 @@ p.p-for:active{opacity:1}
   }
 
   /* ---------- does the visit work without internet yet? It says so plainly. ---------- */
-  function visitPics(pid){ var m = museum(pid), out = []; stopsOf(pid).forEach(function(s){ var p = ppic(m, s.id); if (p) out = out.concat(files(p)); }); return out; }
+  function visitPics(pid){ var m = museum(pid), out = []; stopsOf(pid).forEach(function(s){ var p = ppic(m, s.id); if (p) out = out.concat(files(p)); }); var w = (COVERS[pid] || {}).whole; return w ? out.concat(w[w.length - 1][0]) : out; }
   var offT = 0;
   function offline(){
     clearTimeout(offT); var els = app.querySelectorAll('[data-offline]'); if (!els.length || !('caches' in window) || !navigator.serviceWorker) return;
