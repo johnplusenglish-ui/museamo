@@ -1,0 +1,982 @@
+{
+ "id": "borghese",
+ "version": "864a454cf0",
+ "bytes": 29434868,
+ "files": [
+  {
+   "path": "visit.json",
+   "bytes": 90062,
+   "md5": "6c4eb2c538a87509875ea2d61cfcdd6c"
+  },
+  {
+   "path": "img/proserpina-browse.jpg",
+   "bytes": 168076,
+   "md5": "352861968753b46884ad1b0e0db0c392"
+  },
+  {
+   "path": "img/proserpina-full.jpg",
+   "bytes": 432349,
+   "md5": "7fc817718a31bbeab6e0ce238582301c"
+  },
+  {
+   "path": "img/proserpina-zoom.jpg",
+   "bytes": 948349,
+   "md5": "3ab8a14c0cc3cbbef2ef9f12c71787fc"
+  },
+  {
+   "path": "img/proserpina-look-0.jpg",
+   "bytes": 86745,
+   "md5": "f8a7b2e98d52fdabcc10daec085b2819"
+  },
+  {
+   "path": "img/proserpina-look-1.jpg",
+   "bytes": 103336,
+   "md5": "dded712f170664aea454c3015a7478b0"
+  },
+  {
+   "path": "img/proserpina-look-2.jpg",
+   "bytes": 145537,
+   "md5": "7dd80114cee2ddcb29620ba140f22f39"
+  },
+  {
+   "path": "img/proserpina-look-3.jpg",
+   "bytes": 162350,
+   "md5": "6c21dab4d14fbf035928e03a21897477"
+  },
+  {
+   "path": "img/proserpina-look-4.jpg",
+   "bytes": 161560,
+   "md5": "1a8c8fd8d7500737f3232617a3e8ab80"
+  },
+  {
+   "path": "img/apollo-browse.jpg",
+   "bytes": 123627,
+   "md5": "b5c3d84c1ce50a97494f534408e557ec"
+  },
+  {
+   "path": "img/apollo-full.jpg",
+   "bytes": 314338,
+   "md5": "35c4aefbbcf6ee51f02551109dd8f427"
+  },
+  {
+   "path": "img/apollo-zoom.jpg",
+   "bytes": 683598,
+   "md5": "76e809e195c07b0f5e438d70f1f19c7f"
+  },
+  {
+   "path": "img/apollo-look-0.jpg",
+   "bytes": 92455,
+   "md5": "f75a66cc9db326394bf2ff6e7a86a635"
+  },
+  {
+   "path": "img/apollo-look-1.jpg",
+   "bytes": 216868,
+   "md5": "4fdadca962a366419c2ca28e41706c8b"
+  },
+  {
+   "path": "img/apollo-look-2.jpg",
+   "bytes": 121848,
+   "md5": "f54188c327108b4223dfd738fac7331f"
+  },
+  {
+   "path": "img/apollo-look-3.jpg",
+   "bytes": 123745,
+   "md5": "256be10eda4243935ba29081fa83c9b4"
+  },
+  {
+   "path": "img/david-browse.jpg",
+   "bytes": 121504,
+   "md5": "7ffb434dc6df1a796e1bc0a74ee1eca7"
+  },
+  {
+   "path": "img/david-full.jpg",
+   "bytes": 292901,
+   "md5": "8bacf6f1f722c5cb226ae52ab4187bed"
+  },
+  {
+   "path": "img/david-zoom.jpg",
+   "bytes": 644547,
+   "md5": "f84d6b2ad82c1b68b26d7324cad8faa3"
+  },
+  {
+   "path": "img/david-look-0.jpg",
+   "bytes": 32852,
+   "md5": "ede8c732dd83b501b31865b2a25841fe"
+  },
+  {
+   "path": "img/david-look-1.jpg",
+   "bytes": 74965,
+   "md5": "cbd13eea96975991bb264c994bdef6d3"
+  },
+  {
+   "path": "img/david-look-2.jpg",
+   "bytes": 126525,
+   "md5": "f1fee311833db9b0989097e96f33684e"
+  },
+  {
+   "path": "img/david-look-3.jpg",
+   "bytes": 131304,
+   "md5": "48b3f7e4ecee61d97e5df5f61c3b3016"
+  },
+  {
+   "path": "img/paolina-browse.jpg",
+   "bytes": 105667,
+   "md5": "4f338ed2a65db0f1d195d6f4c3b9cd2e"
+  },
+  {
+   "path": "img/paolina-full.jpg",
+   "bytes": 155667,
+   "md5": "d4876e33cb6cb2496429da7a2dc2a157"
+  },
+  {
+   "path": "img/paolina-zoom.jpg",
+   "bytes": 664611,
+   "md5": "4b9e765bf40b502a41982dca6927f63e"
+  },
+  {
+   "path": "img/paolina-look-0.jpg",
+   "bytes": 169503,
+   "md5": "070526d38b35d01bb99b73c91522f8e9"
+  },
+  {
+   "path": "img/fruit-browse.jpg",
+   "bytes": 326107,
+   "md5": "e4ee05f4a11bc56804944cece1a1e622"
+  },
+  {
+   "path": "img/fruit-full.jpg",
+   "bytes": 738478,
+   "md5": "0edd98e8c0b61971fbe4598c9d773b59"
+  },
+  {
+   "path": "img/fruit-zoom.jpg",
+   "bytes": 655167,
+   "md5": "0d16a6924168c35ca36015ec0150ba35"
+  },
+  {
+   "path": "img/fruit-look-0.jpg",
+   "bytes": 101818,
+   "md5": "aa3d2fc757068bb12fbb374313435d04"
+  },
+  {
+   "path": "img/fruit-look-1.jpg",
+   "bytes": 165531,
+   "md5": "b7dc2390c76d5fc87b2dfe305f3cf6cf"
+  },
+  {
+   "path": "img/fruit-look-2.jpg",
+   "bytes": 285374,
+   "md5": "55e02339d0304758ffe19f93cbf61306"
+  },
+  {
+   "path": "img/goliath-browse.jpg",
+   "bytes": 144021,
+   "md5": "940951ba76b32308c14e7fbea035a6cd"
+  },
+  {
+   "path": "img/goliath-full.jpg",
+   "bytes": 487705,
+   "md5": "f75eccc0640a81f0cb86bd382a735df2"
+  },
+  {
+   "path": "img/goliath-zoom.jpg",
+   "bytes": 2307134,
+   "md5": "22e2c8faccf04bb479225876dcd13499"
+  },
+  {
+   "path": "img/goliath-look-0.jpg",
+   "bytes": 353603,
+   "md5": "4a6ec9bbd4c4a7d3565ac90412efc889"
+  },
+  {
+   "path": "img/goliath-look-1.jpg",
+   "bytes": 262430,
+   "md5": "fc3ca241d66276e8813828660810e3d1"
+  },
+  {
+   "path": "img/goliath-look-2.jpg",
+   "bytes": 329664,
+   "md5": "3ec984b325b1eb3543780f1614bed2d3"
+  },
+  {
+   "path": "img/goliath-look-3.jpg",
+   "bytes": 296686,
+   "md5": "01d4b26028bd917d0db6581f8bce9ce6"
+  },
+  {
+   "path": "img/deposition-browse.jpg",
+   "bytes": 261642,
+   "md5": "6b55839be491ef614561f49087268b1a"
+  },
+  {
+   "path": "img/deposition-full.jpg",
+   "bytes": 459116,
+   "md5": "05b610f652df313968a716cd0726d9d3"
+  },
+  {
+   "path": "img/deposition-zoom.jpg",
+   "bytes": 686179,
+   "md5": "bde34b73760d9e1c98adf743142bc532"
+  },
+  {
+   "path": "img/deposition-look-0.jpg",
+   "bytes": 46440,
+   "md5": "38738d5869ac799a1c9e9870d84dd07d"
+  },
+  {
+   "path": "img/deposition-look-1.jpg",
+   "bytes": 100767,
+   "md5": "948ff49790971f34e542ecc40e3cd7fe"
+  },
+  {
+   "path": "img/deposition-look-2.jpg",
+   "bytes": 89680,
+   "md5": "9e9994e27163a2f36454474e7c8235c4"
+  },
+  {
+   "path": "img/deposition-look-3.jpg",
+   "bytes": 47507,
+   "md5": "cef1ec7c4a4c5644e64eabeed6c60ebc"
+  },
+  {
+   "path": "img/sacred-browse.jpg",
+   "bytes": 122016,
+   "md5": "a1d2eb32ccb916083bae557b68965a8e"
+  },
+  {
+   "path": "img/sacred-full.jpg",
+   "bytes": 199715,
+   "md5": "5237e7c668523ad13a32f893ad1bbacd"
+  },
+  {
+   "path": "img/sacred-zoom.jpg",
+   "bytes": 1094973,
+   "md5": "367a00e44049b15f06b67ffc1b580f8f"
+  },
+  {
+   "path": "img/sacred-look-0.jpg",
+   "bytes": 313673,
+   "md5": "9132e69859d5dfe984cc4c354863aedf"
+  },
+  {
+   "path": "img/sacred-look-1.jpg",
+   "bytes": 321561,
+   "md5": "7abeb21da6051ebda7de8954d65cfaba"
+  },
+  {
+   "path": "img/sacred-look-2.jpg",
+   "bytes": 17057,
+   "md5": "67d91445d31c8ddd2030a7619530b090"
+  },
+  {
+   "path": "img/mosaic-browse.jpg",
+   "bytes": 37287,
+   "md5": "1d90fc3af6734f35d507e730cca0d336"
+  },
+  {
+   "path": "img/mosaic-full.jpg",
+   "bytes": 350283,
+   "md5": "caed4978e0b9bb12d92aba6c1f2cf792"
+  },
+  {
+   "path": "img/mosaic-look-0.jpg",
+   "bytes": 129487,
+   "md5": "eabb6020e7690826008755a2e414384c"
+  },
+  {
+   "path": "img/mosaic-look-1.jpg",
+   "bytes": 133108,
+   "md5": "96eb2fd720fc9291286b9b0a5f3162f4"
+  },
+  {
+   "path": "img/rossi-browse.jpg",
+   "bytes": 40797,
+   "md5": "00aab73cdf3db51fe48c54a503c891c4"
+  },
+  {
+   "path": "img/rossi-full.jpg",
+   "bytes": 290139,
+   "md5": "e12834321b8b90a546047a579b883f6f"
+  },
+  {
+   "path": "img/rossi-look-0.jpg",
+   "bytes": 81139,
+   "md5": "525ddd15f30becf84582bcb28eee92ec"
+  },
+  {
+   "path": "img/rossi-look-1.jpg",
+   "bytes": 98186,
+   "md5": "d36892fd634bf298c6a74e4a644e335b"
+  },
+  {
+   "path": "img/hermaphrodite-browse.jpg",
+   "bytes": 29513,
+   "md5": "90d6cff6ff96b88b0bb95951aad00dca"
+  },
+  {
+   "path": "img/hermaphrodite-full.jpg",
+   "bytes": 198189,
+   "md5": "73f3b10579940e13465683b9f7460a95"
+  },
+  {
+   "path": "img/hermaphrodite-look-0.jpg",
+   "bytes": 72866,
+   "md5": "3f0bd180592d47d46991588336ee5a36"
+  },
+  {
+   "path": "img/hermaphrodite-look-1.jpg",
+   "bytes": 77927,
+   "md5": "474f591cb339267ea3b3c772e1dff101"
+  },
+  {
+   "path": "img/aeneas-browse.jpg",
+   "bytes": 32649,
+   "md5": "a38380586e944912418c6828f686cff0"
+  },
+  {
+   "path": "img/aeneas-full.jpg",
+   "bytes": 206608,
+   "md5": "535be8cf987d939753b51e5d4cca1dbd"
+  },
+  {
+   "path": "img/aeneas-look-0.jpg",
+   "bytes": 76931,
+   "md5": "42f9e3116ced9f0c3ca780d6ad8e2531"
+  },
+  {
+   "path": "img/aeneas-look-1.jpg",
+   "bytes": 64264,
+   "md5": "da4532d0beef6071c39ff72726713b21"
+  },
+  {
+   "path": "img/truth-browse.jpg",
+   "bytes": 30528,
+   "md5": "dd4ee1cd9a9225f4112c9c51a8e94b93"
+  },
+  {
+   "path": "img/truth-full.jpg",
+   "bytes": 209504,
+   "md5": "27acb80dfe43f8c203ba69b43a92c59c"
+  },
+  {
+   "path": "img/truth-look-0.jpg",
+   "bytes": 71859,
+   "md5": "6ae3a2dcb295065d33acab2fc498868d"
+  },
+  {
+   "path": "img/truth-look-1.jpg",
+   "bytes": 75022,
+   "md5": "93bb3bf0c572c1298f9e1409d29217ba"
+  },
+  {
+   "path": "img/truth-look-2.jpg",
+   "bytes": 50086,
+   "md5": "e2dc797ab7fc7768bb2ce2bb841536eb"
+  },
+  {
+   "path": "img/satyr-browse.jpg",
+   "bytes": 25247,
+   "md5": "8226114a7830baed5b4b3dc16c254f6c"
+  },
+  {
+   "path": "img/satyr-full.jpg",
+   "bytes": 122938,
+   "md5": "914695151b489d4593379b768965d473"
+  },
+  {
+   "path": "img/satyr-look-0.jpg",
+   "bytes": 34782,
+   "md5": "6116b28dc1fe8fbc5045e494a4d0a0b6"
+  },
+  {
+   "path": "img/satyr-look-1.jpg",
+   "bytes": 42121,
+   "md5": "be69f5cdfce70107690a7e786432fa4b"
+  },
+  {
+   "path": "img/satyr-look-2.jpg",
+   "bytes": 51228,
+   "md5": "f0bf9c521a3f17e5cfee07d00754db2d"
+  },
+  {
+   "path": "img/bacchus-browse.jpg",
+   "bytes": 27314,
+   "md5": "70960fb8c7959549b85ca8014ec9a3fb"
+  },
+  {
+   "path": "img/bacchus-full.jpg",
+   "bytes": 231438,
+   "md5": "07bde2933e4a343c43ccce0f0ae32187"
+  },
+  {
+   "path": "img/bacchus-look-0.jpg",
+   "bytes": 85969,
+   "md5": "7822d8edc896e03d04aefcd420469a8a"
+  },
+  {
+   "path": "img/bacchus-look-1.jpg",
+   "bytes": 85492,
+   "md5": "3ed4b62a3f6f2cd34aee5d1a54a4af44"
+  },
+  {
+   "path": "img/bacchus-look-2.jpg",
+   "bytes": 76459,
+   "md5": "11aab153687df7e0294a03752f314b05"
+  },
+  {
+   "path": "img/bacchus-look-3.jpg",
+   "bytes": 86773,
+   "md5": "3154d8f8317f99cbc8ca02a8356f8d7e"
+  },
+  {
+   "path": "img/palafrenieri-browse.jpg",
+   "bytes": 22676,
+   "md5": "69fe4c8747e6aab2aa325eabc106f4d6"
+  },
+  {
+   "path": "img/palafrenieri-full.jpg",
+   "bytes": 159839,
+   "md5": "617ba6c34a7af0c5b9529b64bbf68bc7"
+  },
+  {
+   "path": "img/palafrenieri-look-0.jpg",
+   "bytes": 75276,
+   "md5": "44e796d90647dfec3a3c1db8c1335c7c"
+  },
+  {
+   "path": "img/palafrenieri-look-1.jpg",
+   "bytes": 70047,
+   "md5": "756e2f7200624a4aab94f61b271b217a"
+  },
+  {
+   "path": "img/palafrenieri-look-2.jpg",
+   "bytes": 45602,
+   "md5": "f6b90df748ec7d35d608b41b0b459c53"
+  },
+  {
+   "path": "img/palafrenieri-look-3.jpg",
+   "bytes": 106370,
+   "md5": "bd0166e74cf7d3a2cbf5fb78c9d4d25e"
+  },
+  {
+   "path": "img/jerome-browse.jpg",
+   "bytes": 20791,
+   "md5": "269d05412906e57e88f755497279932a"
+  },
+  {
+   "path": "img/jerome-full.jpg",
+   "bytes": 142133,
+   "md5": "6c35643e76b79af7840d9f803f169cfd"
+  },
+  {
+   "path": "img/jerome-look-0.jpg",
+   "bytes": 50808,
+   "md5": "073ed1199835aab8ed8cc74b172a5379"
+  },
+  {
+   "path": "img/jerome-look-1.jpg",
+   "bytes": 49326,
+   "md5": "68ac83d7c61b97f5fa5dd0fe908bbcfd"
+  },
+  {
+   "path": "img/baptist-browse.jpg",
+   "bytes": 27427,
+   "md5": "89b53cac4660d912c10037c7e4118620"
+  },
+  {
+   "path": "img/baptist-full.jpg",
+   "bytes": 220334,
+   "md5": "81e205262220c4fda00d1feaf985d36c"
+  },
+  {
+   "path": "img/baptist-look-0.jpg",
+   "bytes": 63350,
+   "md5": "2139bbf6fbc0104467ced205bf69decd"
+  },
+  {
+   "path": "img/baptist-look-1.jpg",
+   "bytes": 76902,
+   "md5": "c65cbec59385e3d976a3caab48a031d0"
+  },
+  {
+   "path": "img/baptist-look-2.jpg",
+   "bytes": 68935,
+   "md5": "73c5f0475f5ec8c849560582ddad79ce"
+  },
+  {
+   "path": "img/unicorn-browse.jpg",
+   "bytes": 31921,
+   "md5": "96a12f7883ed312818d8e947eb48e0e2"
+  },
+  {
+   "path": "img/unicorn-full.jpg",
+   "bytes": 189329,
+   "md5": "6fbd2e34c049f1a2170f9f875056ce2d"
+  },
+  {
+   "path": "img/unicorn-look-0.jpg",
+   "bytes": 46603,
+   "md5": "a55b5d9ce5021b6a3edd478faf6bb5d7"
+  },
+  {
+   "path": "img/unicorn-look-1.jpg",
+   "bytes": 42374,
+   "md5": "299d83a142c0228569fe38d8d090a12c"
+  },
+  {
+   "path": "img/unicorn-look-2.jpg",
+   "bytes": 73223,
+   "md5": "c6e006bf1911d07e5008099c98cf57e8"
+  },
+  {
+   "path": "img/unicorn-look-3.jpg",
+   "bytes": 37090,
+   "md5": "697accde447714906c7962580963c62e"
+  },
+  {
+   "path": "img/ortolano-browse.jpg",
+   "bytes": 39493,
+   "md5": "d0016ab8b819721f3d52cf5bc0520ccd"
+  },
+  {
+   "path": "img/ortolano-full.jpg",
+   "bytes": 293272,
+   "md5": "cc7b1128ec491a942fc5da6f8b579079"
+  },
+  {
+   "path": "img/ortolano-look-0.jpg",
+   "bytes": 71939,
+   "md5": "78df3fcd5ba6203ed0cac6e9e7db73b8"
+  },
+  {
+   "path": "img/ortolano-look-1.jpg",
+   "bytes": 87620,
+   "md5": "d153bd38d821e18d8aadf190be136379"
+  },
+  {
+   "path": "img/ortolano-look-2.jpg",
+   "bytes": 79409,
+   "md5": "de5e3f1fcae8e233af0aed2e0884981d"
+  },
+  {
+   "path": "img/ortolano-look-3.jpg",
+   "bytes": 92281,
+   "md5": "e31ef5d384a4f8085f2af8c92a1b98c2"
+  },
+  {
+   "path": "img/ortolano-look-4.jpg",
+   "bytes": 71408,
+   "md5": "5a318f0afbbc99e7b02b5ad513e7ac96"
+  },
+  {
+   "path": "img/francia-browse.jpg",
+   "bytes": 39031,
+   "md5": "95df323088e1b6c960c85b1eac6f3b80"
+  },
+  {
+   "path": "img/francia-full.jpg",
+   "bytes": 279626,
+   "md5": "c376d229a9f7a42cdd4c7c5e9b6e3e17"
+  },
+  {
+   "path": "img/francia-look-0.jpg",
+   "bytes": 82033,
+   "md5": "ce3790c82a02a14415e7acf5d0096332"
+  },
+  {
+   "path": "img/francia-look-1.jpg",
+   "bytes": 92797,
+   "md5": "781a2559ce0f2abf70eb636e5eb56fb6"
+  },
+  {
+   "path": "img/francia-look-2.jpg",
+   "bytes": 82147,
+   "md5": "1a603a0e29a0887401d57499e04539c3"
+  },
+  {
+   "path": "img/francia-look-3.jpg",
+   "bytes": 70625,
+   "md5": "e62b95bd2f8410a31d19ba28310353ac"
+  },
+  {
+   "path": "img/francia-look-4.jpg",
+   "bytes": 80898,
+   "md5": "7eae6cc9040ba5f1eba373418f65a9f9"
+  },
+  {
+   "path": "img/danae-browse.jpg",
+   "bytes": 38310,
+   "md5": "a4bccbf4b2fc4c9191471392711ac386"
+  },
+  {
+   "path": "img/danae-full.jpg",
+   "bytes": 254909,
+   "md5": "b63ba675bc5babc3b02fc1a9987ad417"
+  },
+  {
+   "path": "img/danae-look-0.jpg",
+   "bytes": 66839,
+   "md5": "65b9c165e3d76529bc4bb9d60c03e6c3"
+  },
+  {
+   "path": "img/danae-look-1.jpg",
+   "bytes": 68563,
+   "md5": "0affb7268fa406ffe3ce9c3150290636"
+  },
+  {
+   "path": "img/danae-look-2.jpg",
+   "bytes": 52607,
+   "md5": "95a97d1015754e1ea797131e729c62f0"
+  },
+  {
+   "path": "img/danae-look-3.jpg",
+   "bytes": 52980,
+   "md5": "3aaa3014a79c9730130a189ab0db9db5"
+  },
+  {
+   "path": "img/cranach-browse.jpg",
+   "bytes": 21357,
+   "md5": "97bfea134238603ce9f83411ed85a4d6"
+  },
+  {
+   "path": "img/cranach-full.jpg",
+   "bytes": 134455,
+   "md5": "9dd02550948d016ea9ddc0452d99501d"
+  },
+  {
+   "path": "img/cranach-look-0.jpg",
+   "bytes": 39451,
+   "md5": "0eeba70b4186c6b5381c55e2e0005bb2"
+  },
+  {
+   "path": "img/cranach-look-1.jpg",
+   "bytes": 43380,
+   "md5": "1c2c2ac15114928f7addbb1661c39014"
+  },
+  {
+   "path": "img/cranach-look-3.jpg",
+   "bytes": 36016,
+   "md5": "c8e84542cf84792a4f0a1c9a82dcedf8"
+  },
+  {
+   "path": "img/zucchi-browse.jpg",
+   "bytes": 35686,
+   "md5": "2ddd271a5317ee2110f5345f8e5fb128"
+  },
+  {
+   "path": "img/zucchi-full.jpg",
+   "bytes": 277293,
+   "md5": "62638db88e4a48573f061bc63dcd544d"
+  },
+  {
+   "path": "img/zucchi-look-0.jpg",
+   "bytes": 85387,
+   "md5": "047ad34fd09818a2a6ead49bb923a4ce"
+  },
+  {
+   "path": "img/zucchi-look-1.jpg",
+   "bytes": 78012,
+   "md5": "31cb790943aad49b31fb7004a3af8235"
+  },
+  {
+   "path": "img/zucchi-look-2.jpg",
+   "bytes": 92818,
+   "md5": "f83e4f60690054317d9de3118d5313e1"
+  },
+  {
+   "path": "img/zucchi-look-3.jpg",
+   "bytes": 94687,
+   "md5": "63114bd82e2d85596364797e36b5a8b9"
+  },
+  {
+   "path": "img/zucchi-look-4.jpg",
+   "bytes": 92524,
+   "md5": "c7b95d952dc32820c38fe5c9ee97ebdb"
+  },
+  {
+   "path": "img/zucchi-look-5.jpg",
+   "bytes": 65327,
+   "md5": "4a4fc08b382237dda844e77a825143f5"
+  },
+  {
+   "path": "img/lanfranco-browse.jpg",
+   "bytes": 34410,
+   "md5": "a67f012251d508901c916055f445fb07"
+  },
+  {
+   "path": "img/lanfranco-full.jpg",
+   "bytes": 277576,
+   "md5": "ad3a7f16dda888a006e39def989a3bda"
+  },
+  {
+   "path": "img/lanfranco-look-0.jpg",
+   "bytes": 110514,
+   "md5": "b34cb2ad5efd490a6d595a45bd909467"
+  },
+  {
+   "path": "img/lanfranco-look-1.jpg",
+   "bytes": 106916,
+   "md5": "1f285d4c9348810af611b4073d201a0e"
+  },
+  {
+   "path": "img/lanfranco-look-2.jpg",
+   "bytes": 109971,
+   "md5": "d400a048faacbe05e982992f83429d20"
+  },
+  {
+   "path": "img/scipione-browse.jpg",
+   "bytes": 26405,
+   "md5": "cc764f00785be020c715a4138cc9761e"
+  },
+  {
+   "path": "img/scipione-full.jpg",
+   "bytes": 167781,
+   "md5": "f45c2c54e2e5efdd76044db57dd6de01"
+  },
+  {
+   "path": "img/scipione-look-0.jpg",
+   "bytes": 42378,
+   "md5": "fc8a815ab3544793fbe950bb83b5b276"
+  },
+  {
+   "path": "img/scipione-look-1.jpg",
+   "bytes": 55937,
+   "md5": "03c010a7fccfb04ccdec759537e39ece"
+  },
+  {
+   "path": "img/scipione-look-2.jpg",
+   "bytes": 57440,
+   "md5": "d8ebf35346966a06557becb8e822c31f"
+  },
+  {
+   "path": "img/amalthea-browse.jpg",
+   "bytes": 33206,
+   "md5": "7f70b29ed3334adeb38d080610bb870e"
+  },
+  {
+   "path": "img/amalthea-full.jpg",
+   "bytes": 220455,
+   "md5": "d127dee516560a6173ecc25a667beff9"
+  },
+  {
+   "path": "img/amalthea-look-0.jpg",
+   "bytes": 69563,
+   "md5": "2aaf950f68d971765adf89c0f7a4e4a8"
+  },
+  {
+   "path": "img/amalthea-look-1.jpg",
+   "bytes": 56399,
+   "md5": "9c167d092b999bf501bc5b37dbf6f0ec"
+  },
+  {
+   "path": "img/amalthea-look-2.jpg",
+   "bytes": 67484,
+   "md5": "b061bc1b20cb4f0cebc7471c5060beee"
+  },
+  {
+   "path": "img/savoldo-browse.jpg",
+   "bytes": 47634,
+   "md5": "e8b657d304d5ea33dfd7b15779a7060e"
+  },
+  {
+   "path": "img/savoldo-full.jpg",
+   "bytes": 403514,
+   "md5": "0ce2581e73de18ba0bb501a45ebd30c6"
+  },
+  {
+   "path": "img/savoldo-look-0.jpg",
+   "bytes": 85633,
+   "md5": "bd2e7095ad549c20bc1ef31e5487267d"
+  },
+  {
+   "path": "img/savoldo-look-1.jpg",
+   "bytes": 97867,
+   "md5": "8d0c183ffcff0c6b40ed278d836b12b2"
+  },
+  {
+   "path": "img/savoldo-look-2.jpg",
+   "bytes": 107860,
+   "md5": "7825000cc772fe4f61cb261a79a2b089"
+  },
+  {
+   "path": "img/savoldo-look-3.jpg",
+   "bytes": 101614,
+   "md5": "6760bfffa97146fa2c6bfa8faa4c5a91"
+  },
+  {
+   "path": "img/savoldo-look-4.jpg",
+   "bytes": 124634,
+   "md5": "dc0190f93567f90f0f9600830ae841c3"
+  },
+  {
+   "path": "img/lamentation-browse.jpg",
+   "bytes": 28808,
+   "md5": "aa6b4b6fecc598b94ce09eef275206bc"
+  },
+  {
+   "path": "img/lamentation-full.jpg",
+   "bytes": 186970,
+   "md5": "c0e3de85a494029049efd2491c4d1e19"
+  },
+  {
+   "path": "img/lamentation-look-0.jpg",
+   "bytes": 44866,
+   "md5": "57312f51079ecb47d6de67d18ff18141"
+  },
+  {
+   "path": "img/lamentation-look-1.jpg",
+   "bytes": 53232,
+   "md5": "f8c6b61c184be97a3afddcaa8dd26b45"
+  },
+  {
+   "path": "img/lamentation-look-2.jpg",
+   "bytes": 55393,
+   "md5": "596a788621df2787d72aca5700bc2ff2"
+  },
+  {
+   "path": "img/lamentation-look-3.jpg",
+   "bytes": 58941,
+   "md5": "d6eed29a036466599fec51a5c184d350"
+  },
+  {
+   "path": "img/lamentation-look-4.jpg",
+   "bytes": 45646,
+   "md5": "e2a2573cc3c5777cee401e1d74930a99"
+  },
+  {
+   "path": "img/diana-browse.jpg",
+   "bytes": 37051,
+   "md5": "a759c6b6538eb51704c5c68678c93061"
+  },
+  {
+   "path": "img/diana-full.jpg",
+   "bytes": 243130,
+   "md5": "d8b7ce0c8b54afa527e955a10e28c768"
+  },
+  {
+   "path": "img/diana-look-0.jpg",
+   "bytes": 75037,
+   "md5": "83e9f427a504e3a7e71b4c946dacd33a"
+  },
+  {
+   "path": "img/diana-look-1.jpg",
+   "bytes": 84040,
+   "md5": "c9ede17b98c5238b355f719631163bd5"
+  },
+  {
+   "path": "img/diana-look-2.jpg",
+   "bytes": 68349,
+   "md5": "fd0f836c0c404d58f9473a475ea88836"
+  },
+  {
+   "path": "img/diana-look-3.jpg",
+   "bytes": 69898,
+   "md5": "237624679ec1fd9e01fbdb193e49dc62"
+  },
+  {
+   "path": "img/barocci-browse.jpg",
+   "bytes": 32821,
+   "md5": "697c6ce72b08ea3e47b41bd49f718379"
+  },
+  {
+   "path": "img/barocci-full.jpg",
+   "bytes": 129545,
+   "md5": "85a246ffc79cf089649e3cdf0bbccd3c"
+  },
+  {
+   "path": "img/barocci-look-1.jpg",
+   "bytes": 46537,
+   "md5": "218314e67e882380e13f39e722277abe"
+  },
+  {
+   "path": "img/barocci-look-2.jpg",
+   "bytes": 36646,
+   "md5": "4da829df3ae3bb804b2ccc4af9a4fe86"
+  },
+  {
+   "path": "img/barocci-look-3.jpg",
+   "bytes": 47897,
+   "md5": "c81d77d93e2a0bd661dac80e097d6fa8"
+  },
+  {
+   "path": "img/fontana-browse.jpg",
+   "bytes": 39009,
+   "md5": "d9877734c182bff9971863ad603ca953"
+  },
+  {
+   "path": "img/fontana-full.jpg",
+   "bytes": 161983,
+   "md5": "1859ca8bf420ee832e616eb9dd65233a"
+  },
+  {
+   "path": "img/fontana-look-0.jpg",
+   "bytes": 42295,
+   "md5": "472d818dbc8249db68aeacaeca968aa5"
+  },
+  {
+   "path": "img/fontana-look-1.jpg",
+   "bytes": 32574,
+   "md5": "a581c89ab2e9323500656632e39aa7ca"
+  },
+  {
+   "path": "img/fontana-look-2.jpg",
+   "bytes": 54980,
+   "md5": "799b2ace6bdd0e7823acaf6bb4a5912f"
+  },
+  {
+   "path": "img/antonello-browse.jpg",
+   "bytes": 18956,
+   "md5": "ee5a79481931f9d68a6e85a90aa52585"
+  },
+  {
+   "path": "img/antonello-full.jpg",
+   "bytes": 110775,
+   "md5": "56d3558f79e22fde033bcea4806e5c15"
+  },
+  {
+   "path": "img/antonello-look-0.jpg",
+   "bytes": 41057,
+   "md5": "f34c515e1f244b2b446120273bab37cf"
+  },
+  {
+   "path": "img/antonello-look-1.jpg",
+   "bytes": 36971,
+   "md5": "8a287108184bd3a71e3207f5ca5ecc29"
+  },
+  {
+   "path": "img/lotto-browse.jpg",
+   "bytes": 36103,
+   "md5": "7833812c35e66eb795c40512e75189de"
+  },
+  {
+   "path": "img/lotto-full.jpg",
+   "bytes": 253628,
+   "md5": "021fb733a212d3e7f1655286bc03cd33"
+  },
+  {
+   "path": "img/lotto-look-0.jpg",
+   "bytes": 26377,
+   "md5": "5721f8e830283b32c606abfdd6dc97ee"
+  },
+  {
+   "path": "img/lotto-look-1.jpg",
+   "bytes": 21370,
+   "md5": "9eee66fc2661fc5350a381fdde1d3198"
+  },
+  {
+   "path": "img/lotto-look-2.jpg",
+   "bytes": 56478,
+   "md5": "4eb7979dcfcd59c39577e09bb08dd73c"
+  },
+  {
+   "path": "img/lotto-look-3.jpg",
+   "bytes": 47614,
+   "md5": "b79fea52ae5d879162bcb1d37cea27a8"
+  },
+  {
+   "path": "img/lotto-look-4.jpg",
+   "bytes": 56098,
+   "md5": "3ae970cf5093824050c8f853db16a085"
+  }
+ ]
+}
