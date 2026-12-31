@@ -568,6 +568,10 @@ a,button{transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-
   .mz h1{font-size:clamp(38px,3.9vw,54px)}
   .mz-l{font-size:24px}
   .mz-p .ph{height:clamp(300px,42svh,380px)}
+  /* an upright cover stands beside the words: the text column ends where the title ends, and the picture follows it */
+  .mz-tall{grid-template-columns:minmax(0,max-content) auto;justify-content:start;column-gap:56px}
+  .mz-tall .mz-l{width:0;min-width:100%}
+  .mz-tall .mz-p .ph{height:clamp(320px,50svh,420px)}
   .tabs{margin-top:26px}
   .ws{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px}
   .ws.four{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1031,7 +1035,7 @@ p.p-for:active{opacity:1}
     var k = counts(m), C = COVERS[m.id], whole = C && C.whole, n = highlights(m).length, p = placeOf(m.id);
     return bar('#/', 'All places') + '<section class="wrap mz' + (whole ? ' mz-tall' : '') + '"><div class="mz-t"><h1 tabindex="-1">' + esc(m.name) + '</h1><p class="mz-l">' + esc(m.tagline) + '</p>' + (p.know ? '<ul class="mz-k">' + p.know.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
       '<p class="mz-a">' + (n ? '<button class="btn" data-jump="six">See the ' + (NUM[n] || n) + ' essential works</button>' : '') + (m.ticketUrl ? '<a class="btn line" href="' + esc(m.ticketUrl) + '" target="_blank" rel="noopener">Official tickets \u2197</a>' : '') + '</p></div>' +
-      '<figure class="mz-p"><div class="ph">' + (C ? coverTag(m, whole ? 'whole' : 'hero', whole ? '(min-width:960px) 280px, 34vw' : '(min-width:960px) 500px, 44vw', C.alt_whole || C.alt, true) : frame(m.name, numeral(m))) + '</div></figure></section>' + tabs(m, on);
+      '<figure class="mz-p"><div class="ph">' + (C ? coverTag(m, whole ? 'whole' : 'hero', whole ? '(min-width:960px) 285px, 34vw' : '(min-width:960px) 500px, 44vw', C.alt_whole || C.alt, true) : frame(m.name, numeral(m))) + '</div></figure></section>' + tabs(m, on);
   }
   /* only ever from the museum's own data: no ticketUrl, no button */
   function tickets(m){ return m.ticketUrl ? '<p class="tickets"><a class="btn line" href="' + esc(m.ticketUrl) + '" target="_blank" rel="noopener">Official Tickets \u2197</a>' + (m.bookingNote ? '<span>' + esc(m.bookingNote) + '</span>' : '') + '</p>' : ''; }
