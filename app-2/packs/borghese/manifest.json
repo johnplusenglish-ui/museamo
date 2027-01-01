@@ -1,12 +1,12 @@
 {
  "id": "borghese",
- "version": "98af73c512",
- "bytes": 49615698,
+ "version": "038c8c4241",
+ "bytes": 49603251,
  "files": [
   {
    "path": "visit.json",
-   "bytes": 225167,
-   "md5": "ae6a3005e42768d597c719b81c6aa9bc"
+   "bytes": 212720,
+   "md5": "841ecf812468d4006dbaf759434759c4"
   },
   {
    "path": "img/proserpina-browse.jpg",
